@@ -33,6 +33,7 @@
 | 19 | `lindoelio/my-agent-skills` (`bootstrap-5`, `admin-ui-svelte`) | https://github.com/lindoelio/my-agent-skills | `lindoelio` / comunidad | Licencia MIT declarada por el autor en el frontmatter; el repositorio no incluye archivo `LICENSE` (verificado el 2026-11-29) | 2026-11-29 | `master-bootstrap-5`, `master-ux-ui` | Idea y estructura adaptadas en español (0 líneas literales) | Conservada *(licencia no confirmada por archivo `LICENSE`; ver borrador de issue)* |
 | 20 | `astrolicious/agent-skills` (`astro`) | https://github.com/astrolicious/agent-skills | `astrolicious` / frontmatter `Astro Team` | Licencia MIT declarada por el autor en el frontmatter; el repositorio no incluye archivo `LICENSE` (verificado el 2026-11-29) | 2026-11-29 | `master-astro-dev` | Idea y guía adaptadas en español (0 líneas literales) | Conservada *(licencia no confirmada por archivo `LICENSE`; ver borrador de issue)* |
 | 21 | `ConversionKit/conversion-tracking` *(referencia indirecta en `marketingskills`)* | https://github.com/ConversionKit/conversion-tracking | `ConversionKit` | Sin licencia explícita en la fuente | 2026-11-29 | `master-tracking` *(indirecta)* | Referencia conceptual, sin texto copiado (vs. 72 archivos: 0 shingles de 8 palabras, 0 títulos, solo 1 línea estándar `window.dataLayer.push({`) | Conservada como referencia conceptual, sin texto copiado y sin licencia explícita en la fuente |
+| 22 | `gsap@3.15.1` *(software incluido en ejemplo estático)* | https://www.npmjs.com/package/gsap | GreenSock / Webflow (Jack Doyle) | `Standard 'no charge' license` (https://gsap.com/standard-license — propietario, no MIT) | 2026-11-29 | `examples/tayrona-travel/desarrollo/assets/vendor/gsap/` (`gsap.min.js`, `ScrollTrigger.min.js`) | Distribución sin modificar desde paquete npm oficial `gsap@3.15.1` | Software de terceros excluido de la licencia MIT del repositorio (ver Sección 3.5 y `assets/vendor/gsap/LICENSE.txt`) |
 
 ---
 
@@ -378,3 +379,17 @@ the Free Software Foundation; either version 2 of the License, or
 ```
 
 Texto completo de GPLv2: https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html
+
+---
+
+### 3.5 Software de terceros incluido en ejemplos — GSAP (`gsap@3.15.1`)
+
+Los archivos `examples/tayrona-travel/desarrollo/assets/vendor/gsap/gsap.min.js` y `ScrollTrigger.min.js` provienen del paquete npm oficial `gsap@3.15.1` (`shasum: 593af220d8bec874b30c4f4b2f459057bf6fe5a1`, verificado el `2026-11-29`) y **no están cubiertos por la licencia MIT** de este repositorio:
+
+```text
+GSAP 3.15.1
+Copyright (c) 2008-2026, GreenSock. All rights reserved.
+License: Standard 'no charge' license: https://gsap.com/standard-license.
+```
+
+Consulta el detalle del paquete y los avisos literales en [`examples/tayrona-travel/desarrollo/assets/vendor/gsap/README.md`](examples/tayrona-travel/desarrollo/assets/vendor/gsap/README.md) y [`LICENSE.txt`](examples/tayrona-travel/desarrollo/assets/vendor/gsap/LICENSE.txt).

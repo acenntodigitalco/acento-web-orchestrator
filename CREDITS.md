@@ -45,3 +45,9 @@ Si deseas proponer mejoras, corregir una atribución o reportar un error técnic
 - "Tayrona Travel" es una marca ficticia. Los datos de contacto, los precios y el número de WhatsApp (`573000000000`) son de demostración.
 - Las imágenes no son fotografías reales del Parque Tayrona ni de los servicios descritos, y no deben presentarse como tales.
 - La licencia MIT del repositorio cubre el código y los textos. Las imágenes se incluyen únicamente como material de demostración. Quien las reutilice comercialmente debe revisar los términos de uso de la herramienta que las generó.
+
+## Software de terceros incluido
+
+Los archivos de terceros empaquetados dentro de los ejemplos **no están cubiertos por la licencia MIT** de este repositorio y se rigen por sus propias licencias:
+
+- **GSAP (`gsap@3.15.1`)** — `gsap.min.js` y `ScrollTrigger.min.js` en [`examples/tayrona-travel/desarrollo/assets/vendor/gsap/`](examples/tayrona-travel/desarrollo/assets/vendor/gsap/README.md) (copiados desde el paquete npm oficial `gsap@3.15.1` el `2026-11-29`). **Licencia:** *Standard "No Charge" License* de GreenSock/Webflow ([https://gsap.com/standard-license](https://gsap.com/standard-license), ver [`LICENSE.txt`](examples/tayrona-travel/desarrollo/assets/vendor/gsap/LICENSE.txt) — no es MIT; gratuita para sitios web y proyectos comerciales, con restricción frente a constructores visuales de animación que compitan con Webflow).
