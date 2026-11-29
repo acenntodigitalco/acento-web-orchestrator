@@ -56,13 +56,22 @@ Detalle por requerimiento:
 - **Regla de originalidad:** el código final se escribe desde cero. Ninguna línea de la plantilla se reutiliza.
 - **Competencia o inspiración:** {{}}
 
-## 7. Entrega
+## 7. Referencias de animación
+- **Objetivo de conversión del sitio:** {{leads | WhatsApp | reservas | portafolio personal}}
+- **Presupuesto de animación:** {{mínimo | moderado | destacado}}
+- **Justificación de WebGL / 3D (solo si aplica):** {{ninguna | justificación escrita + carga diferida + alternativa estática}}
+
+| # | URL de referencia | Análisis | Animación aprobada (idea) | Página destino | Implementación prevista | Presupuesto |
+|---|---|---|---|---|---|---|
+| 1 | {{url}} | `referencias/analisis/web-{{slug}}.md` | {{efecto en palabras propias}} | {{Home / Servicios / otra}} | {{CSS/WAAPI / GSAP}} | {{mínimo / moderado / destacado}} |
+
+## 8. Entrega
 - **GitHub:** {{sí/no, repo, cuenta, visibilidad}}
 - **Dominio y hosting:** {{}}
 - **Fecha objetivo:** {{}}
 
-## 8. Pendientes
+## 9. Pendientes
 {{lista de datos marcados PENDIENTE}}
 
-## 9. Decisiones tomadas
+## 10. Decisiones tomadas
 {{registro corto: fecha, decisión}}

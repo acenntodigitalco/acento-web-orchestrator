@@ -62,7 +62,17 @@ Pide estos datos en bloque y acepta que pegue todo junto:
 3. Confirma en voz alta la regla: "La plantilla es solo referencia. El código final se escribe desde cero y no será igual al de la plantilla."
 4. Sitios de la competencia o referencias visuales adicionales.
 
-## Ronda 6. Entrega y repositorio
+## Ronda 6. Referencias de diseño y animación
+Antes de preguntar, comparte estas dos líneas con el usuario:
+> Un sitio de concurso busca impresionar en una visita corta y suele pagar ese efecto con mucho JavaScript, WebGL o scroll secuestrado. Un sitio de conversión existe para conseguir clientes (leads, WhatsApp o reservas): prioriza velocidad en móvil, primer CTA inmediato y movimiento discreto con propósito.
+
+Pregunta en bloque corto (sin repetir lo ya contestado en rondas anteriores):
+1. **URLs de referencia (hasta 5):** ¿hay sitios web con animaciones o interacciones que te gusten? Para cada URL indica qué efecto concreto te gusta, en qué sección o momento ocurre y para qué página del proyecto lo quieres. *(Si no hay URLs, pasa directo a la siguiente ronda).*
+2. **Objetivo de conversión del sitio:** leads, WhatsApp, reservas o portafolio personal.
+3. **Presupuesto de animación:** **mínimo** (solo microinteracciones CSS limpias), **moderado** (CSS/WAAPI + 1 animación firma ligera) o **destacado** (hasta 2 animaciones firma por página, con GSAP solo si hace falta y dentro de los presupuestos CWV del kit).
+4. Confirma en voz alta la regla: "Las referencias web se describen, no se copian: tomamos la idea del movimiento con código propio y construimos una identidad visual distinta."
+
+## Ronda 7. Entrega y repositorio
 1. ¿Se sube a GitHub? Si sí: nombre del repositorio, cuenta u organización, público o privado.
 2. Dominio y hosting (o PENDIENTE).
 3. Fecha objetivo de entrega.
@@ -83,7 +93,7 @@ Con la confirmación, crea dentro de la carpeta del proyecto:
 ├── referencias/
 │   ├── cliente/               (figma, png, jpg, html, html5 entregados)
 │   ├── plantillas-terceros/   (plantillas compradas, SOLO LECTURA)
-│   └── analisis/              (especificaciones generadas por analista-plantillas)
+│   └── analisis/              (especificaciones de analista-plantillas y web-<slug>.md de analista-referencias-web)
 ├── contenido/                 (textos, fotos, logos)
 ├── seo/
 │   ├── palabras-clave.md
@@ -121,19 +131,21 @@ Siempre que se construya el código en `desarrollo/` de un sitio web público (s
 | Foco en conversión (leads, ventas, landing, formularios, pricing, lead magnets o A/B testing) | `master-cro` |
 | Textos por redactar, reescribir, humanizar o páginas comparativas BOFU | `master-copywriting` *(copiar carpeta completa con `references/`)* |
 | Analítica, eventos, GA4, GTM, Google Ads, Meta Pixel/CAPI o Consent Mode v2 | `master-tracking` |
-| Animaciones destacadas, coreografía de scroll o GSAP | `master-animaciones` |
+| Animaciones destacadas, coreografía de scroll, GSAP o presupuesto de animación `moderado`/`destacado` | `master-animaciones` |
 
 Copia cada carpeta completa (incluyendo `references/` si existe) desde `./master-skills/` hacia `<proyecto>/.agents/skills/`. Copia solo desde `./master-skills/`; nunca desde tu colección original de skills. Si una master skill no existe, avisa y sugiere ejecutar `/unificar-skills` primero; no inventes su contenido.
 
 ### Archivos de referencia
 - Mueve o copia los materiales que el usuario indique a `referencias/`. Las plantillas compradas van en `referencias/plantillas-terceros/` y nunca dentro de `desarrollo/`.
 - Si hay plantillas, delega a `analista-plantillas` una por una (en paralelo si son varias) y guarda cada especificación en `referencias/analisis/<plantilla>.md`.
+- Si hay URLs de referencia en la Ronda 6 (hasta 5), delega en `analista-referencias-web` (**en paralelo, máximo 3 a la vez**; si son 4 o 5, procesa el resto en un segundo lote) entregándole por cada URL qué le gusta al autor, en qué sección ocurre, para qué página es, el objetivo de conversión y el presupuesto de animación. Guarda cada resultado en `referencias/analisis/web-<slug>.md` usando `_templates/analisis-referencia.md.tpl`.
+- Consolida en `brief-proyecto.md` la sección **"Referencias de animación"** indicando qué animaciones entran, en qué páginas, con qué presupuesto y la ruta a cada `referencias/analisis/web-<slug>.md`.
 
 ### Si se sube a GitHub
-Ejecuta `git init`, crea `.gitignore` adecuado a la tecnología, y agrega `referencias/plantillas-terceros/` al `.gitignore` (las plantillas compradas no se publican). Crea el repositorio remoto solo si el usuario lo confirma y la herramienta `gh` está disponible; si no, deja las instrucciones en `docs/github.md`.
+Ejecuta `git init`, crea `.gitignore` adecuado a la tecnología, y agrega `referencias/plantillas-terceros/` y `referencias/analisis/_capturas/` al `.gitignore` (las plantillas compradas y las capturas de referencia nunca se publican). Crea el repositorio remoto solo si el usuario lo confirma y la herramienta `gh` está disponible; si no, deja las instrucciones en `docs/github.md`.
 
 ## Entrega final al usuario
 Resumen ejecutivo: ruta de la carpeta, tecnología, skills copiadas, páginas definidas, datos `PENDIENTE` que quedan, y siguiente paso recomendado.
 
 ## Antes de cerrar el proyecto (cuando se construya la web)
-Ejecuta `validador-originalidad` si hubo plantillas de terceros, y no des el proyecto por entregado hasta que el veredicto sea `APROBADO` o `APROBADO CON OBSERVACIONES` con las observaciones resueltas.
+Ejecuta `validador-originalidad` si hubo plantillas de terceros o análisis de referencias web (`referencias/analisis/web-*.md`), y no des el proyecto por entregado hasta que el veredicto sea `APROBADO` o `APROBADO CON OBSERVACIONES` con las observaciones resueltas.
