@@ -55,6 +55,14 @@ description: Estándar de animaciones web CSS/WAAPI primero y GSAP profesional (
 - Nunca ejecutes `gsap.*` ni `ScrollTrigger.*` durante el renderizado en servidor (SSR).
 - Nunca despliegues `GSDevTools`, `MotionPathHelper` ni `markers: true` a producción.
 
+### 2.5 Presupuesto de animación y referencias
+- Limita cada página a un **máximo de 1 o 2 animaciones "firma"** (por ejemplo, el hero y una sección destacada más); mantén el resto de la página con movimiento discreto de estado y feedback.
+- Prohibido retrasar el `LCP` o la visibilidad e interactividad del primer CTA con preloaders, cortinas o coreografías de entrada.
+- Mantén el scroll nativo sin secuestro de scroll por defecto.
+- Usa WebGL o 3D únicamente con **justificación escrita en `brief-proyecto.md`**, carga diferida fuera de la ruta crítica, alternativa estática visible de inmediato y desactivación en dispositivos móviles débiles (`navigator.hardwareConcurrency < 4`, según `master-ux-ui`).
+- Cumple las metas de rendimiento ya definidas en el kit sin crear umbrales paralelos: `LCP ≤2.5s`, `INP ≤200ms`, `CLS ≤0.1`, `TBT ≤200ms`, `JS <200KB`, `CSS <50KB`, `fonts <100KB` y `Lighthouse ≥90` (`master-seo-tecnico`), más degradación adaptativa en `navigator.hardwareConcurrency < 4` (`master-ux-ui`).
+- **Las referencias se describen, no se copian:** implementa efectos a partir de análisis propios en `referencias/analisis/web-*.md` cambiando composición, paleta, tipografía y copy; nunca copies código, clases, IDs, shaders ni activos del sitio de referencia.
+
 ## 3. Mejores prácticas y arquitectura
 
 ### 3.1 Planificación y patrones CSS/WAAPI
@@ -170,4 +178,7 @@ useGSAP((_ctx, contextSafe) => {
 - [ ] `prefers-reduced-motion: reduce` verificado: sin movimiento espacial ni parallax, preservando fades, color y estado.
 - [ ] En GSAP: `npm install gsap` en proyectos con empaquetador o CDN con versión fija exacta + SRI calculado sobre el archivo real + `crossorigin="anonymous"` en sitios estáticos (nunca copiar GSAP en repositorios públicos ni usar versiones flotantes; quien use GSAP acepta su licencia), `registerPlugin()` único a nivel app, `scope` en selectores, cleanup acotado (`ctx.revert()`/`useGSAP()`/`mm.revert()`) y cero ejecución SSR.
 - [ ] En `ScrollTrigger`/`SplitText`/`MorphSVG`: triggers solo top-level, sin `pin` animado, `refresh()` tras cambios de DOM, `autoSplit`/`fonts.ready` con `aria`, `convertToPath()` y cero `GSDevTools`/`MotionPathHelper`/`markers: true`.
+- [ ] Presupuesto de animación cumplido: máximo 1–2 animaciones "firma" por página (resto discreto), cero retraso en `LCP` ni en el primer CTA y sin secuestro de scroll por defecto.
+- [ ] WebGL/3D ausente o justificado por escrito en `brief-proyecto.md`, con carga diferida, alternativa estática y desactivado en móviles débiles (`navigator.hardwareConcurrency < 4`).
+- [ ] Umbrales del kit verificados (`LCP ≤2.5s`, `INP ≤200ms`, `CLS ≤0.1`, `TBT ≤200ms`, `JS <200KB`, `CSS <50KB`, `fonts <100KB`, `Lighthouse ≥90`) y referencias web implementadas desde descripción propia sin copiar código, clases ni identidad visual.
 - [ ] Feel-check realizado en cámara lenta y dispositivo real validando curvas, origen y gestos.
