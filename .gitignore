@@ -17,3 +17,6 @@ dist/
 
 # Plantillas de terceros nunca se publican
 **/referencias/plantillas-terceros/
+
+# Capturas y grabaciones temporales de análisis de referencias web
+**/referencias/analisis/_capturas/
