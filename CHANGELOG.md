@@ -1,0 +1,35 @@
+# Changelog
+
+Todos los cambios relevantes de este proyecto se documentan aquí.
+El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado es [SemVer](https://semver.org/lang/es/).
+
+## [0.2.0] - 2026-11-29
+
+### Added
+- `tests/install.test.mjs`: suite automatizada con `node:test` para `install.mjs` (instalación limpia por perfil y `full`, idempotencia, bloque gestionado en `AGENTS.md`, omisión de conflictos, respaldos con `--force`, actualizaciones guiadas por manifiesto, `--dry-run`, resolución interactiva y códigos de error).
+- `.github/workflows/ci.yml`: workflow de CI que ejecuta `node --test` en `ubuntu-latest`, `windows-latest` y `macos-latest` con Node 18, 20 y 22, permisos mínimos (`contents: read`) y acciones fijadas por SHA de commit.
+- `tests/no-local-paths.test.mjs`: falla si el repo contiene rutas locales del autor.
+- `tests/skills-lint.test.mjs`: valida el frontmatter (`name` igual a la carpeta, `description` no vacía y de máximo 1024 caracteres) y las cinco secciones obligatorias de cada master skill.
+- `scripts/skill-sizes.mjs`: estima caracteres y tokens (caracteres / 4) por skill y por perfil.
+- `package.json` mínimo (sin dependencias) con los scripts `test` y `skill-sizes`.
+- `VERSION` y este `CHANGELOG.md`.
+- `README.md`: secciones "Qué cubre y qué no", "Para quién es", "Costo de contexto (estimación)", "Prompts de ejemplo" (`examples/prompts/`) y "Proyectos hechos con el kit".
+- `THIRD_PARTY_NOTICES.md`: inventario verificado de 21 fuentes de terceros (más GSAP referenciado y no incluido) con URL, autor, licencia SPDX, fecha de consulta, grado de uso (con comparación textual frente a originales), avisos de copyright/licencias requeridos (MIT, Apache-2.0 con `NOTICE`, CC-BY-4.0) y clasificación de fuentes que requieren decisión del autor (`WordPress/agent-skills` bajo `GPL-2.0-or-later`) o verificación de permiso (repos sin `LICENSE` en raíz).
+
+### Changed
+- `install.mjs`: política de instalación no destructiva con detección de conflictos por SHA-256 (`node:crypto`), manifiesto `.acento-manifest.json` (versión desde `VERSION`, fecha, modo, perfil y hashes), resolución interactiva de conflictos (omitir / respaldar y sobrescribir / cancelar), modo seguro por flags, `--force` con respaldo en `.acento-backup/AAAAMMDD-HHMMSS/`, `--dry-run` sin escritura, bloque delimitado `<!-- acento-web-orchestrator:start/end -->` en `AGENTS.md` sin sobrescribir contenido del usuario, descubrimiento dinámico de skills en `master-skills/` (sin lista duplicada `ALL_SKILLS`) y códigos de salida distintos de 0 ante errores.
+- `install.sh` e `install.ps1`: convertidos en envoltorios finos sobre `node install.mjs` (eliminando la lógica duplicada de respaldo); `install.ps1` conserva y traduce `-Mode`, `-Profile`, `-Target` (más `-Force` y `-DryRun`), y ambos exigen Node.js >= 18 con mensaje claro y código de salida 1 si falta.
+- `CREDITS.md`: reescrito con atribución específica por repositorio y autor con enlaces y lenguaje veraz ("adaptado de", "inspirado en"), eliminando las afirmaciones no sostenidas ("reescribir desde cero", "sin solapamientos") y registrando GSAP solo como software referenciado no incluido.
+- `README.md`: sección "Licencia y atribuciones" con enlaces a `LICENSE`, `CREDITS.md` y `THIRD_PARTY_NOTICES.md`.
+- Los workflows usan `/` como separador y ya no mencionan la carpeta local del autor.
+- La "carpeta de proyectos" tiene valor por defecto `../`; `/quiero-iniciar-proyecto` pregunta una vez, en la Ronda 1, si se usa otra ruta.
+- `/quiero-iniciar-proyecto`: las skills se copian solo desde `./master-skills/`.
+- `/unificar-skills` se marca como "[Avanzado / ejemplo]", pregunta la ruta de la colección en el paso 0 sin asumir ninguna y limita su alcance a la carpeta de trabajo del orquestador. Se marca "(avanzado)" en `README.md` y `AGENTS.md`.
+- `install.ps1`: los ejemplos usan `C:\ruta\a\tu-proyecto`.
+- `docs/auditoria/baseline.md`: se reemplazaron las rutas literales por descripciones para que el test de rutas pase, se marcaron los defectos como corregidos y se añadió nota histórica sobre la eliminación posterior de las carpetas demo.
+- `master-skills/master-seo-tecnico/SKILL.md`: reestructurada la sección 2.3 (y actualizados Antipatrones y Checklist) en tres grupos verificados contra Google Search Central y Schema.org al `2026-11-29` (vigentes con rich result o función activa, válidos en Schema.org sin rich result, y no usar por riesgo/deprecación); `FAQPage` queda permitido de forma opcional si coincide exactamente con el contenido visible (sin prometer rich results ni mejoras en IA); `WebSite` (vigente para Site Names) se separa de `SearchAction` (Sitelinks Search Box retirado el `2024-11-21`); `Attorney` se identifica como deprecado en Schema.org a favor de `LegalService`; `/.well-known/ucp` y WebMCP (`document.modelContext`) quedan marcados como experimentales y no verificados contra especificación oficial. Se añadió nota de vigencia y se alinearon `.agents/workflows/quiero-iniciar-proyecto.md` y `README.md`.
+- `master-skills/master-animaciones/SKILL.md`: definida política para GSAP sin redistribución en repositorios públicos (`npm install gsap` en proyectos con empaquetador; CDN con versión fija exacta y SRI calculado sobre el archivo real en sitios estáticos; prohibición de copiar archivos de GSAP en repositorios públicos y aviso de responsabilidad sobre la aceptación de su licencia).
+- `examples/prompts/`: ambos archivos convertidos en prompts genéricos de ejemplo sin referencias a proyectos demo eliminados.
+
+### Removed
+- Eliminadas las carpetas de demostración `tayrona-travel` y `albor-odontologia-wp` (incluidos binarios de GSAP, tipografías e imágenes generadas con IA) para mantener el repositorio libre de redistribución de software propietario y activos de demostración; se conservan los prompts genéricos en `examples/prompts/`.

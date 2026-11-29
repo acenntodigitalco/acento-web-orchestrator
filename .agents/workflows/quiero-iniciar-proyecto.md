@@ -14,10 +14,11 @@ Responde: "Listo, vamos a montar el proyecto. Te hago unas preguntas por bloques
 2. Tecnología: **Astro**, **WordPress** (tema propio, Block Theme, Divi 5 o plugin), **WordPress + WooCommerce** o **Headless WordPress (Astro + WP)**.
 3. Sistema de estilos: **CSS nativo (Web Platform First)**, **Tailwind v4** o **Bootstrap 5** *(nunca se mezclan Tailwind y Bootstrap en un mismo proyecto)*.
 4. Descripción completa: qué es el negocio, qué problema resuelve la web, quién es el público y cuál es el objetivo principal (leads, ventas, reservas, posicionamiento).
+5. Ubicación (pregunta una sola vez): "¿Creo el proyecto en `../<nombre>/` (por defecto) o en otra ruta?".
 
-Con el nombre confirmado, crea la carpeta con un nombre en minúsculas, sin tildes y con guiones: `../<nombre-del-proyecto>/`.
+Con el nombre confirmado, crea la carpeta con un nombre en minúsculas, sin tildes y con guiones, dentro de la carpeta de proyectos elegida (por defecto `../`): `../<nombre-del-proyecto>/`.
 
-Ojo con las rutas: el orquestador corre desde `./`, pero cada proyecto nuevo se crea como carpeta **hermana** de `frontend`, dentro de `../` (equivale a `..\<nombre-del-proyecto>\`). Usa siempre la ruta absoluta. En `../` ya hay proyectos existentes: si ya existe una carpeta con ese nombre, pregunta si continuar sobre ella o usar otro nombre, y no sobrescribas nada. Nunca modifiques carpetas de otros proyectos. Si Antigravity niega escribir fuera del workspace, dile al usuario que agregue `../` como carpeta accesible y reintenta.
+Ojo con las rutas: el orquestador corre desde `./`, pero cada proyecto nuevo se crea fuera de la carpeta del orquestador, por defecto como carpeta hermana en `../<nombre-del-proyecto>/`. Usa `/` como separador (el agente lo adapta al sistema operativo) y resuelve la ruta absoluta antes de escribir. Si ya existe una carpeta con ese nombre, pregunta si continuar sobre ella o usar otro nombre, y no sobrescribas nada. Nunca modifiques carpetas de otros proyectos. Si Antigravity niega escribir fuera del workspace, dile al usuario que agregue la carpeta de proyectos como carpeta accesible y reintenta.
 
 ## Ronda 2. Requerimientos especiales
 Ofrece esta lista y deja que marque lo que aplique, más lo que agregue:
@@ -95,7 +96,7 @@ Con la confirmación, crea dentro de la carpeta del proyecto:
 Siempre que se construya el código en `desarrollo/` de un sitio web público (sin esperar a que el usuario lo pida):
 - **`robots.txt`** (RFC 9309, buscadores y crawlers de búsqueda IA permitidos por defecto, apuntando al sitemap).
 - **`sitemap.xml`** limpio (sin `<priority>` ni `<changefreq>`, con `<lastmod>` real): archivo directo en HTML estático, `@astrojs/sitemap` en Astro, o validación del sitemap nativo/SEO sin duplicados en WordPress.
-- **Schema.org JSON-LD `@graph`** vigente desde `seo/datos-schema.md` (sin tipos retirados ni *self-serving reviews*).
+- **Schema.org JSON-LD `@graph`** alineado a Google Search Central desde `seo/datos-schema.md` (coincidente con el contenido visible, sin tipos deprecados ni *self-serving reviews*; `FAQPage` permitido de forma opcional solo si coincide exactamente con el HTML visible).
 
 ### Qué skills se copian (arquitectura por capas — mínimas necesarias)
 
@@ -122,7 +123,7 @@ Siempre que se construya el código en `desarrollo/` de un sitio web público (s
 | Analítica, eventos, GA4, GTM, Google Ads, Meta Pixel/CAPI o Consent Mode v2 | `master-tracking` |
 | Animaciones destacadas, coreografía de scroll o GSAP | `master-animaciones` |
 
-Copia cada carpeta completa (incluyendo `references/` si existe) desde `./master-skills/` hacia `<proyecto>\.agents\skills\`. No copies nunca las skills originales de `frontend\skills\`. Si una master skill no existe, avisa y sugiere ejecutar `/unificar-skills` primero; no inventes su contenido.
+Copia cada carpeta completa (incluyendo `references/` si existe) desde `./master-skills/` hacia `<proyecto>/.agents/skills/`. Copia solo desde `./master-skills/`; nunca desde tu colección original de skills. Si una master skill no existe, avisa y sugiere ejecutar `/unificar-skills` primero; no inventes su contenido.
 
 ### Archivos de referencia
 - Mueve o copia los materiales que el usuario indique a `referencias/`. Las plantillas compradas van en `referencias/plantillas-terceros/` y nunca dentro de `desarrollo/`.

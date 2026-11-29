@@ -45,7 +45,9 @@ description: Estándar de animaciones web CSS/WAAPI primero y GSAP profesional (
 - Respeta las preferencias de autoplay y sonido del usuario.
 
 ### 2.4 Ciclo de vida y seguridad en GSAP
-- Instala GSAP y todos sus plugins desde `npm install gsap` (incluye `SplitText`, `MorphSVGPlugin`, `DrawSVGPlugin`, `Flip` y `ScrollSmoother` de forma gratuita, sin registro privado ni `.npmrc`).
+- En proyectos con empaquetador (Astro, Vite, Next.js u otros), instala GSAP y sus plugins con `npm install gsap` (incluye `SplitText`, `MorphSVGPlugin`, `DrawSVGPlugin`, `Flip` y `ScrollSmoother` bajo la *Standard "No Charge" License* de GreenSock/Webflow, sin registro privado ni `.npmrc`; ver `https://gsap.com/standard-license`, verificado `2026-11-29`).
+- En sitios estáticos sin empaquetador, carga GSAP desde CDN con **versión fija exacta (`@X.Y.Z`)**, atributo `integrity` (SRI calculado sobre el archivo real descargado) y `crossorigin="anonymous"`, prohibiendo versiones flotantes (`@latest`, `@3`, `@3.x`).
+- **Nunca copies archivos de GSAP dentro de un repositorio público.** Quien use GSAP en un proyecto es responsable de aceptar su licencia (`https://gsap.com/standard-license`).
 - Registra cada plugin una sola vez a nivel de aplicación con `gsap.registerPlugin()` antes de su primer uso.
 - Acota todos los selectores GSAP al contenedor raíz del componente pasando `scope` en `gsap.context(fn, scope)` o `useGSAP(fn, { scope })`.
 - Revierte cada contexto en el desmontaje mediante `ctx.revert()`, `useGSAP()` o `mm.revert()` para limpiar tweens, `ScrollTrigger` y estilos inline.
@@ -155,6 +157,7 @@ useGSAP((_ctx, contextSafe) => {
 - Prohibido animar directamente un elemento con `pin: true` o usar un `ease` distinto de `"none"` en `containerAnimation`.
 - Prohibido mezclar `svgOrigin` y `transformOrigin` en el mismo elemento SVG.
 - Prohibido ejecutar `gsap.*` en SSR, registrar plugins dentro de renders repetitivos o desplegar `GSDevTools`, `MotionPathHelper` o `markers: true` a producción.
+- Prohibido copiar archivos de GSAP dentro de un repositorio público, o cargar GSAP desde CDN con versiones flotantes (`@latest`, `@3`, `@3.x`) o sin `integrity` (SRI calculado sobre el archivo real) y `crossorigin="anonymous"`.
 
 ## 5. Checklist de validación
 
@@ -165,6 +168,6 @@ useGSAP((_ctx, contextSafe) => {
 - [ ] Contenido visible por defecto sin JS, hover sin flicker (hijo animado) e interacciones 100% interrumpibles.
 - [ ] Solo `transform` y `opacity` animados, `will-change` temporal/medido, bucles pausados offscreen y scroll nativo/teclado preservados.
 - [ ] `prefers-reduced-motion: reduce` verificado: sin movimiento espacial ni parallax, preservando fades, color y estado.
-- [ ] En GSAP: `npm install gsap`, `registerPlugin()` único a nivel app, `scope` en selectores, cleanup acotado (`ctx.revert()`/`useGSAP()`/`mm.revert()`) y cero ejecución SSR.
+- [ ] En GSAP: `npm install gsap` en proyectos con empaquetador o CDN con versión fija exacta + SRI calculado sobre el archivo real + `crossorigin="anonymous"` en sitios estáticos (nunca copiar GSAP en repositorios públicos ni usar versiones flotantes; quien use GSAP acepta su licencia), `registerPlugin()` único a nivel app, `scope` en selectores, cleanup acotado (`ctx.revert()`/`useGSAP()`/`mm.revert()`) y cero ejecución SSR.
 - [ ] En `ScrollTrigger`/`SplitText`/`MorphSVG`: triggers solo top-level, sin `pin` animado, `refresh()` tras cambios de DOM, `autoSplit`/`fonts.ready` con `aria`, `convertToPath()` y cero `GSDevTools`/`MotionPathHelper`/`markers: true`.
 - [ ] Feel-check realizado en cámara lenta y dispositivo real validando curvas, origen y gestos.

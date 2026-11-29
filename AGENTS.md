@@ -10,7 +10,7 @@ Este archivo se carga como contexto base al abrir el orquestador en Antigravity 
 | Comando | Qué hace |
 |---|---|
 | `/quiero-iniciar-proyecto` | Entrevista de arranque por rondas, crea la carpeta del proyecto hermano (`../<nombre>/`), genera `brief-proyecto.md`, `AGENTS.md`, `seo/` y copia solo las master skills necesarias |
-| `/unificar-skills` | Audita tu colección propia de skills en modo solo lectura, genera una matriz de coincidencias y, tras tu aprobación, consolida nuevas master skills |
+| `/unificar-skills` *(avanzado)* | Audita tu colección propia de skills en modo solo lectura, genera una matriz de coincidencias y, tras tu aprobación, consolida nuevas master skills |
 
 ## Equipo de agentes
 | Agente | Rol | Tipo |
@@ -29,5 +29,5 @@ Los subagentes no invocan a otros subagentes. Solo el orquestador delega.
 3. **Originalidad del código.** Una plantilla de referencia es solo guía visual y estructural. El código entregado se escribe desde cero con otra estructura, clases y organización. Nunca se copian código, textos ni imágenes de terceros.
 4. **Skills mínimas por proyecto.** A cada proyecto solo se copian las master skills que realmente necesita (nunca mezclar Tailwind con Bootstrap ni cargar frameworks innecesarios).
 5. **SEO técnico automático.** Todo proyecto web público debe generar siempre `robots.txt` (RFC 9309), `sitemap.xml` limpio y Schema.org JSON-LD `@graph` vigente sin esperar a que el usuario lo pida.
-6. **Rutas portables.** El orquestador corre desde su propia carpeta de trabajo (`./`) donde viven `.agents/`, `_templates/`, `_prompts/` y `master-skills/`. Los proyectos nuevos se crean como carpetas hermanas en `../<nombre-del-proyecto>/` sin tocar otros proyectos existentes.
+6. **Rutas portables.** El orquestador corre desde su propia carpeta de trabajo (`./`) donde viven `.agents/`, `_templates/`, `_prompts/` y `master-skills/`. Usa siempre `/` como separador; el agente lo adapta a tu sistema operativo. La **carpeta de proyectos** es donde se crean los proyectos nuevos y su valor por defecto es `../` (cada proyecto queda como carpeta hermana en `../<nombre-del-proyecto>/`). El usuario puede elegir otra ruta en la Ronda 1 de `/quiero-iniciar-proyecto`. Nunca se tocan otros proyectos existentes.
 7. **Datos del cliente.** Toda información de contacto, ubicación y entidad legal se guarda una sola vez en `brief-proyecto.md` y de ahí se reutiliza para Schema.org, textos legales y footer.

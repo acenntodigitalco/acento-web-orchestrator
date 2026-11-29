@@ -14,6 +14,24 @@ Muchos proyectos con agentes de IA terminan con diseños genéricos, código her
 
 ---
 
+## Qué cubre y qué no
+
+**Cubre:** sitios de marketing, landings, blogs, sitios corporativos, WordPress, WooCommerce y Astro orientados a conversión, rendimiento y SEO/GEO.
+
+**No cubre:** aplicaciones con backend propio ni SaaS (paneles de administración, lógica de negocio con base de datos propia, autenticación de usuarios a medida). Si tu proyecto es de ese tipo, estas skills no están pensadas para él.
+
+---
+
+## Para quién es
+
+Este kit está pensado para personas que desarrollan sitios web o están aprendiendo a hacerlo con apoyo de agentes de IA:
+
+- Puedes leer, revisar y ajustar el código que genera el agente antes de publicarlo.
+- Instalas directamente en tu proyecto las dependencias o librerías que decidas usar (como Astro, plugins de WordPress o GSAP) y aceptas las licencias de cada una.
+- Buscas reglas claras de arquitectura, conversión, SEO técnico y rendimiento sin depender de plantillas cerradas ni código copiado.
+
+---
+
 ## Instalación rápida
 
 Clona este repositorio y ejecuta el instalador en tu sistema operativo. Ofrece **dos modos**:
@@ -40,13 +58,21 @@ chmod +x install.sh
 
 ### Instalación directa sin preguntas (CI o scripts)
 ```bash
-# Kit completo en una carpeta nueva
+# Simular el plan sin escribir ningún archivo
+node install.mjs --mode=full --target=./mi-orquestador --dry-run
+
+# Kit completo en una carpeta nueva (nunca sobrescribe cambios locales sin --force)
 node install.mjs --mode=full --target=./mi-orquestador
 
 # Solo las skills necesarias para un proyecto Astro o WooCommerce
 node install.mjs --mode=profile --profile=astro --target=./mi-sitio-astro
 node install.mjs --mode=profile --profile=woocommerce --target=./mi-tienda
+
+# Respaldar conflictos en .acento-backup/AAAAMMDD-HHMMSS/ y sobrescribir
+node install.mjs --mode=full --target=./mi-orquestador --force
 ```
+
+> **Seguridad por defecto:** `install.ps1` e `install.sh` delegan directamente a `install.mjs` (requieren **Node.js ≥ 18**). El instalador registra los hashes en `.acento-manifest.json`, omite archivos editados por ti salvo que pases `--force` (con respaldo previo) y en `AGENTS.md` solo inserta o actualiza un bloque delimitado sin borrar tus instrucciones propias.
 
 ---
 
@@ -56,7 +82,7 @@ node install.mjs --mode=profile --profile=woocommerce --target=./mi-tienda
 | Master Skill | Qué garantiza en tu proyecto |
 |---|---|
 | `master-ux-ui` | **Regla #1 Web Platform First** (HTML/CSS nativo Baseline antes que JS extra), paleta OKLCH, WCAG 2.2 AA, dirección visual anti-genérica, 5 estados UI y patrones de dashboard. |
-| `master-seo-tecnico` | SEO técnico en código, **GEO/AEO 2026** (bots de búsqueda IA vs. entrenamiento), Schema.org JSON-LD `@graph` sin tipos retirados, `robots.txt`, `sitemap.xml`, `hreflang`, e-commerce técnico y Core Web Vitals. |
+| `master-seo-tecnico` | SEO técnico en código, **GEO/AEO 2026** (bots de búsqueda IA vs. entrenamiento), Schema.org JSON-LD `@graph` alineado a Search Central (`FAQPage` opcional si coincide con el HTML visible), `robots.txt`, `sitemap.xml`, `hreflang`, e-commerce técnico y Core Web Vitals. |
 
 ### Capa 2 — Plataforma y sistema de estilos (solo lo que usa el proyecto)
 | Master Skill | Cuándo se activa |
@@ -76,6 +102,34 @@ node install.mjs --mode=profile --profile=woocommerce --target=./mi-tienda
 
 ---
 
+## Costo de contexto (estimación)
+
+Cada skill que se carga ocupa contexto del agente. Por eso cada proyecto recibe solo las de su perfil. Las cifras se calculan con `node scripts/skill-sizes.mjs` y son una **estimación**: tokens aproximados = caracteres / 4, no un tokenizador real. Cada skill incluye su carpeta completa (por ejemplo, `references/` en `master-copywriting`).
+
+| Skill | Caracteres | Tokens aprox. |
+|---|---:|---:|
+| `master-animaciones` | 15,322 | 3,831 |
+| `master-astro-dev` | 11,759 | 2,940 |
+| `master-bootstrap-5` | 9,564 | 2,391 |
+| `master-copywriting` | 26,997 | 6,750 |
+| `master-cro` | 16,849 | 4,213 |
+| `master-seo-tecnico` | 23,203 | 5,801 |
+| `master-tracking` | 15,175 | 3,794 |
+| `master-ux-ui` | 15,630 | 3,908 |
+| `master-woocommerce` | 17,060 | 4,265 |
+| `master-wp-custom` | 17,770 | 4,443 |
+| **Total (10 skills)** | **169,329** | **42,333** |
+
+| Perfil | Skills | Caracteres | Tokens aprox. |
+|---|---:|---:|---:|
+| `landing` | 6 | 113,176 | 28,294 |
+| `astro` | 7 | 124,935 | 31,234 |
+| `wordpress` | 6 | 115,624 | 28,906 |
+| `woocommerce` | 6 | 105,687 | 26,422 |
+| `bootstrap` | 6 | 107,418 | 26,855 |
+
+---
+
 ## Equipo de agentes y workflows incluidos
 
 - **`orquestador-web` (principal):** dirige la entrevista de arranque en rondas cortas, crea la estructura del proyecto y coordina a los subagentes.
@@ -86,7 +140,7 @@ node install.mjs --mode=profile --profile=woocommerce --target=./mi-tienda
 
 ### Workflows disponibles
 - **`/quiero-iniciar-proyecto`**: entrevista por rondas, crea la carpeta del proyecto (`../<nombre>/`), genera `brief-proyecto.md`, `AGENTS.md`, `seo/palabras-clave.md`, `seo/datos-schema.md` y copia solo las master skills necesarias.
-- **`/unificar-skills`**: permite auditar y consolidar nuevas skills que agregues en el futuro sin tocar los originales.
+- **`/unificar-skills`** *(avanzado / ejemplo)*: muestra cómo se construyó el kit y permite auditar y consolidar nuevas skills que agregues en el futuro sin tocar los originales.
 
 ---
 
@@ -112,42 +166,34 @@ Puedes entregar como referencia el sitio que le gustó a tu cliente (archivos `.
 Al construir un sitio web público con este sistema, obtienes por defecto:
 1. **Diseño original y accesible** (paleta OKLCH, tipografía con carácter, cero plantillas genéricas, WCAG 2.2 AA).
 2. **Rendimiento real (*Web Platform First*)** sin frameworks innecesarios ni scripts obsoletos, imágenes WebP optimizadas (`<200KB` hero, `<100KB` contenido) y `fetchpriority="high"` en LCP.
-3. **SEO técnico y GEO/AEO automáticos:** `robots.txt` (RFC 9309), `sitemap.xml` limpio y Schema.org JSON-LD `@graph` vigente sin tipos retirados (`FAQPage`, `HowTo`, `SearchAction`) ni *self-serving reviews*.
+3. **SEO técnico y GEO/AEO automáticos:** `robots.txt` (RFC 9309), `sitemap.xml` limpio y Schema.org JSON-LD `@graph` alineado a Google Search Central (sin tipos deprecados ni *self-serving reviews*; `FAQPage` permitido de forma opcional cuando coincide al pie de la letra con el contenido visible).
 4. **Enfoque en conversión (CRO + Copy humano):** mensajes claros sin clichés de IA, objeciones resueltas con transparencia y CTAs orientados a acción (formularios limpios o cierre directo por WhatsApp).
 5. **Medición profesional:** Consent Mode v2 en `denied` por defecto, modal nativo `<dialog>` de privacidad, captura de UTMs/`fbclid` y eventos `snake_case` listos para GA4, GTM y Meta Ads.
 6. **Animaciones fluidas y responsables:** microinteracciones GPU-composited (`transform`/`opacity`), scroll reveals y parallax con GSAP respetando `prefers-reduced-motion`.
 
 ---
 
-## Ejemplos reales incluidos (`examples/`)
+## Prompts de ejemplo
 
-Incluimos dos proyectos reales generados con este sistema (con datos de negocio `[DEMO]`) y sus **prompts listos para replicar** en [`examples/prompts/`](examples/prompts/):
+En [`examples/prompts/`](examples/prompts/) tienes dos prompts genéricos listos para copiar y adaptar tras instalar el kit y ejecutar `/quiero-iniciar-proyecto`:
 
-### Ejemplo 1 — One-Page Landing HTML5 + GSAP (`examples/tayrona-travel/`)
-- **Prompt replicable:** [`01-landing-html-whatsapp.md`](examples/prompts/01-landing-html-whatsapp.md)
-- **Stack:** HTML5 + CSS3 moderno (OKLCH, Container Queries, `@starting-style`, `<details>`, `<dialog>`) + Vanilla JS (sin jQuery) + GSAP ScrollTrigger.
-- **Incluye:** landing enfocada 100% en WhatsApp (armador de mensaje en 3 toques), artículo de blog SEO/GEO, `robots.txt`, `sitemap.xml`, `tracking.js` (Consent Mode v2 + `dataLayer`) y 4 imágenes WebP optimizadas.
-- **Probar localmente:**
-  ```bash
-  python -m http.server 8080 --directory examples/tayrona-travel/desarrollo
-  ```
-
-### Ejemplo 2 — WordPress Block Theme Nativo desde Cero (`examples/albor-odontologia-wp/`)
-- **Demo en vivo:** **[stellar-red-wallaby-67.hostingersite.com](https://stellar-red-wallaby-67.hostingersite.com/)** *(entorno WordPress activo en Hostinger para ver el tema funcionando en directo)*
-- **Prompt replicable:** [`02-wordpress-block-theme.md`](examples/prompts/02-wordpress-block-theme.md)
-- **Stack:** WordPress Block Theme 100% nativo en Gutenberg (`theme.json` v3, `templates/*.html`, `parts/*.html`, `patterns/*.php`), sin constructores pesados ni jQuery.
-- **Qué demuestra en producción real:**
-  - **Diseño original desde una plantilla de referencia:** construido desde cero tras analizar una plantilla de terceros con `analista-plantillas` y certificado con `validador-originalidad` (`APROBADO`, 0 clases ni código copiado; la plantilla original no se incluye en este repositorio).
-  - **6 vistas completas:** Portada, Quiénes somos, Servicios, Blog (con `core/query` e imagen destacada nativa), Post individual y Contacto.
-  - **Bloque Gutenberg propio (`apiVersion: 3` + Interactivity API):** selector interactivo *Orientador de Valoración Dental* con renderizado SSR (`wp_interactivity_state`) e `importmap` nativo sin requerir `npm build`.
-  - **Formulario CRO + REST API:** endpoint `POST /wp-json/albor/v1/valoracion` con `WP_REST_Controller`, nonce anti-CSRF, almacenamiento privado en WP Admin y evento `generate_lead` disparado únicamente tras confirmación HTTP `201`.
-  - **SEO técnico 2026:** JSON-LD `@graph` (`Dentist`, `BreadcrumbList`, `Article` + `Person`) y filtro `robots_txt` enlazado a `/wp-sitemap.xml`.
-- **Cómo instalar este tema en tu propio WordPress:** comprime la carpeta `examples/albor-odontologia-wp/desarrollo/albor-odontologia` en un `.zip` y súbela desde **Apariencia → Temas → Añadir nuevo tema → Subir tema** (al activarlo, crea automáticamente las páginas demo de ejemplo).
+- **[`01-landing-html-whatsapp.md`](examples/prompts/01-landing-html-whatsapp.md):** One-Page Landing HTML5 + CSS3 moderno + JavaScript nativo enfocada en conversión por WhatsApp, con SEO/GEO y Consent Mode v2.
+- **[`02-wordpress-block-theme.md`](examples/prompts/02-wordpress-block-theme.md):** WordPress Block Theme 100% nativo en Gutenberg (`theme.json` v3, bloque propio con Interactivity API, formulario REST API y referencia visual opcional).
 
 ---
 
-## Licencia y créditos
+## Proyectos hechos con el kit
 
-Publicado bajo licencia **MIT** ([LICENSE](LICENSE)). Lee [CREDITS.md](CREDITS.md) para los agradecimientos a la comunidad open-source.
+En esta sección se irán añadiendo sitios reales construidos con **Acento Web Orchestrator** junto a su enlace público, únicamente cuando se cuente con permiso explícito de cada cliente.
+
+---
+
+## Licencia y atribuciones
+
+Este repositorio se publica bajo licencia **MIT** ([LICENSE](LICENSE)).
+
+Las master skills adaptan e integran prácticas de varios repositorios open-source de la comunidad. Consulta:
+- [CREDITS.md](CREDITS.md) para la atribución específica por repositorio y autor.
+- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) para la tabla completa de fuentes, licencias (SPDX), avisos de copyright, textos de licencia y fuentes pendientes de verificación o decisión.
 
 Desarrollado y compartido por **Acento Digital by Elkin De Ávila**.
