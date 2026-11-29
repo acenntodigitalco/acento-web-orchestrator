@@ -3,6 +3,25 @@
 Todos los cambios relevantes de este proyecto se documentan aquí.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado es [SemVer](https://semver.org/lang/es/).
 
+## [0.3.0] - 2026-11-29
+
+### Added
+- `.agents/agents/analista-referencias-web.md`: subagente de solo lectura sobre el repositorio (con acceso opcional a navegador) que observa hasta 3 páginas por sitio de referencia sin copiar código ni activos, identifica técnicas, mide costo en móvil emulado, evalúa riesgos de conversión/accesibilidad y traduce la idea a una **Versión Acento** propia.
+- `.agents/workflows/analizar-referencia.md`: nuevo comando `/analizar-referencia <url>` utilizable en cualquier momento del proyecto, con soporte de **modo manual** (capturas, grabación de pantalla y exportaciones opcionales de Network/Performance de Chrome DevTools) cuando no hay navegador o el sitio bloquea el acceso.
+- `_templates/analisis-referencia.md.tpl`: plantilla estandarizada de 8 secciones para `referencias/analisis/web-<slug>.md`.
+- `tests/agents-lint.test.mjs`: prueba automatizada con `node:test` que valida frontmatter YAML, `name` igual al nombre de archivo (en agentes) y `description` no vacía en todos los archivos de `.agents/agents/` y `.agents/workflows/`.
+- `.gitignore`: exclusión de `**/referencias/analisis/_capturas/` para que capturas y grabaciones temporales nunca se suban al repositorio.
+- `README.md`: sección **"Referencias de animación (opcional)"** con requisitos y configuración del navegador en Antigravity (Node.js, Chrome 144+, `chrome://inspect/#remote-debugging`, `/browser`, recomendación de perfil limpio, limitaciones oficiales y fuente consultada el `2026-11-29`) y guía del **modo manual**.
+
+### Changed
+- `.agents/workflows/quiero-iniciar-proyecto.md`: añadida la **Ronda 6 ("Referencias de diseño y animación")** justo después de la ronda de materiales (hasta 5 URLs, objetivo de conversión, presupuesto mínimo/moderado/destacado, distinción entre sitio de concurso y sitio de conversión, delegación en paralelo de máximo 3 URLs a la vez y consolidación en el brief).
+- `_templates/brief-proyecto.md.tpl`: agregada la sección **"Referencias de animación"** con objetivo de conversión, presupuesto, justificación de WebGL/3D y tabla de animaciones aprobadas.
+- `_templates/AGENTS.proyecto.md.tpl`, `AGENTS.md` y `.agents/agents/orquestador-web.md`: añadida la regla "las referencias web se describen, no se copian" e integrado `/analizar-referencia` y `analista-referencias-web`.
+- `master-skills/master-animaciones/SKILL.md`: agregada la sección **2.5 "Presupuesto de animación y referencias"** (máximo 1–2 animaciones firma por página, cero retraso en LCP/CTA, sin secuestro de scroll por defecto, WebGL/3D solo justificado en brief con carga diferida/alternativa estática/desactivación en móviles débiles, reutilización de umbrales de `master-ux-ui` y `master-seo-tecnico`, y regla de no copiar referencias) junto con su checklist actualizado.
+- `.agents/agents/validador-originalidad.md`: añadida la comprobación #7 para auditar `referencias/analisis/web-*.md` (reportando como fallo cualquier clase, ID o fragmento de código ajeno) y detectar cadenas literales de 60+ caracteres ajenas en el código del proyecto.
+- `README.md`: actualizados conteos de agentes/workflows y tabla de costos de contexto tras la actualización de `master-animaciones`.
+- `VERSION` y `package.json`: actualizados a `0.3.0`.
+
 ## [0.2.0] - 2026-11-29
 
 ### Added
