@@ -32,7 +32,7 @@
   <!-- Consent Mode v2 (denied por defecto antes de cualquier tag) -->
   <script src="assets/js/tracking.js"></script>
 
-  <!-- Schema.org JSON-LD 2026 (@graph sin tipos retirados ni self-serving reviews) -->
+  <!-- Schema.org JSON-LD (@graph alineado a Search Central, sin self-serving reviews; FAQPage opcional idéntico al HTML visible) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -126,6 +126,44 @@
             "position": 1,
             "name": "Inicio",
             "item": "https://tayronatravel.example/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://tayronatravel.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "En el pasadía a Cartagena e Isla Barú, ¿por qué el regreso termina en El Rodadero?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A la ida pasamos a recogerte en la puerta de tu casa u hotel para que salgas puntual a las 3:00 AM o 7:00 AM sin buscar transporte de madrugada. Al regresar, el vehículo finaliza en El Rodadero para agilizar la llegada de todos los viajeros; desde allí cada pasajero toma su transporte hacia su lugar de origen."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuál es la diferencia entre camping, cabaña sin aire y cabaña con aire en el Tayrona?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El camping arranca desde $175.000 COP por noche y es la alternativa más económica para vivir el parque de cerca. Si prefieres cama firme y mayor privacidad, la cabaña sin A/C ofrece ventilación natural; la cabaña con aire acondicionado es la más buscada en temporada cálida para descansar fresco tras las caminatas."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué turno conviene más para Cartagena e Isla Barú: 3:00 AM o 7:00 AM?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El turno de las 3:00 AM te permite llegar temprano a Cartagena y aprovechar más horas de playa en Isla Barú. El turno de las 7:00 AM funciona mejor si viajas con niños pequeños o prefieres descansar más antes de salir. Ambos tienen tarifa de $185.000 COP por persona."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿En qué horario atienden consultas y cómo se aparta el cupo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Atendemos directo por WhatsApp (+57 300 000 0000) de lunes a viernes de 8:00 AM a 5:00 PM y sábados de 8:00 AM a 2:00 PM. No manejamos formularios: nos escribes tu fecha y cantidad de personas, verificamos disponibilidad y te indicamos cómo confirmar tu reserva."
+            }
           }
         ]
       }

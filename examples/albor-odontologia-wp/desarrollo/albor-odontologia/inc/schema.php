@@ -1,6 +1,6 @@
 <?php
 /**
- * Datos estructurados Schema.org JSON-LD 2026 (@graph sin tipos retirados).
+ * Datos estructurados Schema.org JSON-LD (@graph alineado a Search Central, sin self-serving reviews).
  *
  * @package Albor_Odontologia
  */

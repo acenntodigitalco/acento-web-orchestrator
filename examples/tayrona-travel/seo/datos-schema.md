@@ -1,6 +1,6 @@
 # Datos Estructurados Schema.org — Tayrona Travel
 
-Fuente única de verdad: `brief-proyecto.md`. Cumple `master-seo-tecnico` (JSON-LD 2026 con `@graph`, sin tipos retirados como `FAQPage` o `HowTo`, y sin *self-serving review markup* en `LocalBusiness`).
+Fuente única de verdad: `brief-proyecto.md`. Cumple `master-seo-tecnico` (JSON-LD `@graph` alineado a Google Search Central, `FAQPage` opcional idéntico al HTML visible y sin *self-serving review markup* en `LocalBusiness`).
 
 ## Entidades implementadas en `index.html`
 
@@ -34,12 +34,13 @@ Fuente única de verdad: `brief-proyecto.md`. Cumple `master-seo-tecnico` (JSON-
    - `offers` (`Offer`): `price: "185000"`, `priceCurrency: "COP"`, `availability: "https://schema.org/InStock"`, `url: "https://tayronatravel.example/#planes"`
 
 4. **`BreadcrumbList`** en ambas páginas (`Inicio` y `Inicio > Blog > Guía Parque Tayrona`).
+5. **`FAQPage`** (opcional, válido en Schema.org sin resultado enriquecido en Google): 4 nodos `Question`/`Answer` en `index.html`, idénticos al pie de la letra a los 4 bloques `<details>` visibles.
 
 ## Entidades implementadas en `blog/guia-parque-tayrona-santa-marta.html`
 
 - **`Article`** enlazado a `@id` agencia (`publisher`) y **`Person`** (`author`: Camila Restrepo, operadora local `[DEMO]`, con `sameAs`), `datePublished` y `dateModified` reales (`2026-11-23`), imagen editorial `sendero-tayrona-blog.webp` y `BreadcrumbList`.
 
-## Tipos excluidos deliberadamente (cumplimiento 2026)
-- `FAQPage`: retirado por Google en mayo 2026 (las preguntas frecuentes existen en HTML nativo `<details>` para UX y GEO, sin marcado `FAQPage`).
-- `SearchAction` / `HowTo`: retirados.
+## Tipos excluidos o sin resultado enriquecido en Google
+- `FAQPage`: incluido de forma opcional y semántica en `index.html` con texto idéntico a los 4 `<details>` visibles; no genera *rich results* en Google (retirados el `2026-05-07`) ni se promete mejora de ranking o citas en IA.
+- `SearchAction` / `HowTo`: sin resultado enriquecido en Google; no se utilizan en este ejemplo (`WebSite` sigue vigente solo para Site Names).
 - `AggregateRating` / `Review` dentro de `TravelAgency`: prohibido por regla anti *self-serving review markup*.

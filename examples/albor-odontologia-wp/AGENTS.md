@@ -21,7 +21,7 @@ Lee primero `brief-proyecto.md`. Es la fuente de verdad del proyecto.
 2. **Web Platform First & Gutenberg nativo:** prioriza bloques core, `theme.json` v3, `<details>`, `<dialog>` y CSS moderno antes de añadir JavaScript. Prohibido jQuery, Bootstrap o Tailwind.
 3. Todo el código entregable vive en `desarrollo/albor-odontologia/`. Nada se escribe en `referencias/`.
 4. `referencias/plantillas-terceros/` es solo lectura. Úsala únicamente a través de `referencias/analisis/smilorahtml-10.md`. Jamás copies clases, HTML, CSS, JS, textos ni imágenes de la plantilla comprada.
-5. **SEO técnico automático:** todo sitio WordPress público debe mantener `robots.txt` compatible con RFC 9309, sitemap nativo WP (`wp-sitemap.xml`) o SEO único sin duplicados y Schema.org JSON-LD `@graph` vigente (`Dentist`, `Person`, `Article`, `BreadcrumbList` — sin `FAQPage`, `HowTo` ni *self-serving reviews*).
+5. **SEO técnico automático:** todo sitio WordPress público debe mantener `robots.txt` compatible con RFC 9309, sitemap nativo WP (`wp-sitemap.xml`) o SEO único sin duplicados y Schema.org JSON-LD `@graph` alineado a Search Central (`Dentist`, `Person`, `Article`, `BreadcrumbList` — sin tipos deprecados ni *self-serving reviews*; `FAQPage` es opcional solo si coincide exactamente con el HTML visible).
 6. Seguridad PHP obligatoria: `defined( 'ABSPATH' ) || exit;`, `wp_unslash()` + sanitización temprana, nonce + validación REST en formulario de citas y escape tardío en toda salida.
 7. Cumple los checklists de las 6 master skills y ejecuta `validador-originalidad` antes de empaquetar el `.zip` final.
 

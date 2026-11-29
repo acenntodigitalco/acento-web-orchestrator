@@ -14,5 +14,6 @@ Emitidos dinámicamente desde PHP (`inc/schema.php`) leyendo la configuración c
 2. **`BreadcrumbList`** en cada vista.
 3. **`MedicalWebPage` / `Article` + `Person`** en entradas de Blog (autor clínico con `jobTitle` y `sameAs`).
 
-## Exclusiones 2026
-- Cero `FAQPage`, cero `HowTo`, cero `SearchAction` y cero `AggregateRating` / `Review` sobre `Dentist`.
+## Exclusiones y notas
+- Cero `AggregateRating` / `Review` sobre `Dentist` (regla anti *self-serving review markup*).
+- `FAQPage` está permitido de forma opcional si coincide con el contenido visible (sin *rich results* en Google), pero no se incluye en este ejemplo; `HowTo` y `SearchAction` no generan *rich results* y tampoco se utilizan.

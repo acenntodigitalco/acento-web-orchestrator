@@ -10,7 +10,7 @@ Lee primero `brief-proyecto.md`. Es la fuente de verdad del proyecto.
 
 ## Skills activas (en `.agents/skills/`)
 1. `master-ux-ui` — Web Platform First, WCAG 2.2 AA, OKLCH, dirección editorial Anti-AI y 5 estados UI.
-2. `master-seo-tecnico` — SEO técnico en código, GEO/AEO 2026, JSON-LD sin tipos retirados, `robots.txt`, `sitemap.xml` y CWV.
+2. `master-seo-tecnico` — SEO técnico en código, GEO/AEO 2026, JSON-LD alineado a Search Central (`FAQPage` opcional), `robots.txt`, `sitemap.xml` y CWV.
 3. `master-copywriting` — Voz de marca local, *Seven Sweeps*, humanización anti-IA y `references/`.
 4. `master-cro` — Arquitectura de conversión 100% WhatsApp (sin formularios), matriz O/CO, precios AI-ready y ofertas honestas.
 5. `master-tracking` — `dataLayer` `snake_case`, Consent Mode v2 (`denied` por defecto), UTMs/`fbclid` para Meta Ads y `data-price`.

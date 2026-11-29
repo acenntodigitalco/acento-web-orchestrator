@@ -13,7 +13,7 @@ Quiero iniciar un proyecto WordPress llamado "Albor Odontología" usando /quiero
 4. Referencia visual (opcional):
    - Si tengo una plantilla o captura de referencia en `referencias/plantillas-terceros/`, analízala primero con `analista-plantillas` sin copiar código ni imágenes, diseña una identidad visual nueva (paleta cálida anti-genérica) y valida al final con `validador-originalidad`.
 5. SEO técnico automático:
-   - Schema.org JSON-LD `@graph` (`Dentist`, `BreadcrumbList`, `Article` + `Person` sin tipos retirados), `robots.txt` apuntando a `/wp-sitemap.xml` y entrega en `.zip` listo para subir a WordPress.
+   - Schema.org JSON-LD `@graph` (`Dentist`, `BreadcrumbList`, `Article` + `Person`, alineado a Search Central y sin *self-serving reviews*), `robots.txt` apuntando a `/wp-sitemap.xml` y entrega en `.zip` listo para subir a WordPress.
 ```
 
 > Resultado real incluido en [`examples/albor-odontologia-wp/`](../albor-odontologia-wp/) y visible en vivo en [stellar-red-wallaby-67.hostingersite.com](https://stellar-red-wallaby-67.hostingersite.com/).

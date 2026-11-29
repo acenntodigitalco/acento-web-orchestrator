@@ -72,7 +72,7 @@ node install.mjs --mode=full --target=./mi-orquestador --force
 | Master Skill | Qué garantiza en tu proyecto |
 |---|---|
 | `master-ux-ui` | **Regla #1 Web Platform First** (HTML/CSS nativo Baseline antes que JS extra), paleta OKLCH, WCAG 2.2 AA, dirección visual anti-genérica, 5 estados UI y patrones de dashboard. |
-| `master-seo-tecnico` | SEO técnico en código, **GEO/AEO 2026** (bots de búsqueda IA vs. entrenamiento), Schema.org JSON-LD `@graph` sin tipos retirados, `robots.txt`, `sitemap.xml`, `hreflang`, e-commerce técnico y Core Web Vitals. |
+| `master-seo-tecnico` | SEO técnico en código, **GEO/AEO 2026** (bots de búsqueda IA vs. entrenamiento), Schema.org JSON-LD `@graph` alineado a Search Central (`FAQPage` opcional si coincide con el HTML visible), `robots.txt`, `sitemap.xml`, `hreflang`, e-commerce técnico y Core Web Vitals. |
 
 ### Capa 2 — Plataforma y sistema de estilos (solo lo que usa el proyecto)
 | Master Skill | Cuándo se activa |
@@ -103,20 +103,20 @@ Cada skill que se carga ocupa contexto del agente. Por eso cada proyecto recibe 
 | `master-bootstrap-5` | 9,564 | 2,391 |
 | `master-copywriting` | 26,997 | 6,750 |
 | `master-cro` | 16,849 | 4,213 |
-| `master-seo-tecnico` | 19,420 | 4,855 |
+| `master-seo-tecnico` | 22,963 | 5,741 |
 | `master-tracking` | 15,175 | 3,794 |
 | `master-ux-ui` | 15,630 | 3,908 |
 | `master-woocommerce` | 17,060 | 4,265 |
 | `master-wp-custom` | 17,770 | 4,443 |
-| **Total (10 skills)** | **164,465** | **41,117** |
+| **Total (10 skills)** | **168,008** | **42,002** |
 
 | Perfil | Skills | Caracteres | Tokens aprox. |
 |---|---:|---:|---:|
-| `landing` | 6 | 108,312 | 27,078 |
-| `astro` | 7 | 120,071 | 30,018 |
-| `wordpress` | 6 | 111,841 | 27,961 |
-| `woocommerce` | 6 | 101,904 | 25,476 |
-| `bootstrap` | 6 | 103,635 | 25,909 |
+| `landing` | 6 | 111,855 | 27,964 |
+| `astro` | 7 | 123,614 | 30,904 |
+| `wordpress` | 6 | 115,384 | 28,846 |
+| `woocommerce` | 6 | 105,447 | 26,362 |
+| `bootstrap` | 6 | 107,178 | 26,795 |
 
 ---
 
@@ -156,7 +156,7 @@ Puedes entregar como referencia el sitio que le gustó a tu cliente (archivos `.
 Al construir un sitio web público con este sistema, obtienes por defecto:
 1. **Diseño original y accesible** (paleta OKLCH, tipografía con carácter, cero plantillas genéricas, WCAG 2.2 AA).
 2. **Rendimiento real (*Web Platform First*)** sin frameworks innecesarios ni scripts obsoletos, imágenes WebP optimizadas (`<200KB` hero, `<100KB` contenido) y `fetchpriority="high"` en LCP.
-3. **SEO técnico y GEO/AEO automáticos:** `robots.txt` (RFC 9309), `sitemap.xml` limpio y Schema.org JSON-LD `@graph` vigente sin tipos retirados (`FAQPage`, `HowTo`, `SearchAction`) ni *self-serving reviews*.
+3. **SEO técnico y GEO/AEO automáticos:** `robots.txt` (RFC 9309), `sitemap.xml` limpio y Schema.org JSON-LD `@graph` alineado a Google Search Central (sin tipos deprecados ni *self-serving reviews*; `FAQPage` permitido de forma opcional cuando coincide al pie de la letra con el contenido visible).
 4. **Enfoque en conversión (CRO + Copy humano):** mensajes claros sin clichés de IA, objeciones resueltas con transparencia y CTAs orientados a acción (formularios limpios o cierre directo por WhatsApp).
 5. **Medición profesional:** Consent Mode v2 en `denied` por defecto, modal nativo `<dialog>` de privacidad, captura de UTMs/`fbclid` y eventos `snake_case` listos para GA4, GTM y Meta Ads.
 6. **Animaciones fluidas y responsables:** microinteracciones GPU-composited (`transform`/`opacity`), scroll reveals y parallax con GSAP respetando `prefers-reduced-motion`.

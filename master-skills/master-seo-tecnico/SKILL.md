@@ -53,6 +53,8 @@ Disallow: /
 - Configura IndexNow con clave de `≥32` caracteres en `INDEXNOW_KEY_LOCATION` para Bing y Copilot, verifica la indexación en Brave Search para Claude, y restringe Google Indexing API exclusivamente a `JobPosting` y `BroadcastEvent`.
 
 ### 2.3 Schema.org JSON-LD (2026) y E-commerce
+> **Vigencia:** Estado verificado el 2026-11-29; revisa Search Central (`https://developers.google.com/search/docs/appearance/structured-data/search-gallery` y `https://developers.google.com/search/docs/updates`) antes de afirmar que un tipo está retirado.
+
 - Implementa datos estructurados en formato JSON-LD soportando `@graph` con herencia válida de entidades y escapa `<` como `\u003c` al serializar en SSR para evitar inyección XSS.
 
 ```js
@@ -60,8 +62,17 @@ const safeJsonLd = JSON.stringify(schemaObject).replace(/</g, '\\u003c');
 ```
 
 - Verifica el DOM renderizado antes de dictaminar ausencia de datos estructurados; nunca reportes "sin schema" inspeccionando solo `web_fetch` o `curl`.
-- Distingue siempre entre validez sintáctica contra Schema.org y elegibilidad real de rich results en Rich Results Test (RRT).
-- No implementes tipos retirados: `FAQPage` (retirado para todos los sitios en mayo 2026; usa `QAPage` solo en páginas reales de preguntas y respuestas con aportes de usuarios), `HowTo`, `WebSite`/`SearchAction`, `VehicleListing`, `Attorney`, `SpecialAnnouncement`, `CourseInfo`, `EstimatedSalary` y `ClaimReview`; conserva vigentes `Book Actions` y `Dataset` cuando apliquen.
+- Distingue siempre entre validez sintáctica contra Schema.org, elegibilidad de *rich results* en Google Search Central y las reglas propias de Acento. Clasifica los tipos en tres grupos:
+  1. **Vigentes con resultado enriquecido o función activa en Google (`verificado 2026-11-29`):** `WebSite` (solo para **Site Names** en la página principal con `name`, `alternateName` y `url`, separado de `SearchAction` — `https://developers.google.com/search/docs/appearance/site-names`), `Organization`, `LocalBusiness` (y subtipos vigentes como `LegalService`), `Article`, `BreadcrumbList`, `Product`/`Offer`, `Event`, `JobPosting`, `QAPage` (solo páginas reales con aportes de usuarios), `Recipe`, `VideoObject`, `ProfilePage`, `DiscussionForumPosting`, `Dataset` (exclusivo de Google Dataset Search — `https://developers.google.com/search/docs/appearance/structured-data/dataset`) y `Book Actions` (`Book` con `ReadAction`/`BorrowAction` vía feed, solo proveedores elegibles — `https://developers.google.com/search/docs/appearance/structured-data/book`).
+  2. **Válidos en Schema.org pero sin resultado enriquecido en Google (opcionales, sin riesgo):**
+     - **`FAQPage` (permitido y opcional):** Google retiró el resultado enriquecido de FAQ para todos los sitios el `2026-05-07` (`https://developers.google.com/search/docs/updates`, verificado `2026-11-29`) y declaró que el marcado sigue siendo válido y no hace falta quitarlo. Úsalo **solo si** cada pregunta y respuesta está visible en la página, idéntica al texto del marcado. No esperes resultado enriquecido en Google. Un posible beneficio en motores de búsqueda con IA no está confirmado por Google: no lo prometas al cliente como mejora de ranking o de citas.
+     - **`SearchAction` (Sitelinks Search Box):** Google retiró únicamente la funcionalidad del cuadro de búsqueda de sitelinks el `2024-11-21` (`https://developers.google.com/search/blog/2024/10/sitelinks-search-box`, verificado `2026-11-29`); conserva `WebSite` para Site Names.
+     - **`HowTo`:** sin resultado enriquecido en Google desde septiembre de 2023 (`https://developers.google.com/search/blog/2023/08/howto-faq-changes`, verificado `2026-11-29`).
+     - **`VehicleListing`, `SpecialAnnouncement`, `CourseInfo`, `EstimatedSalary` y `ClaimReview`:** sin resultado enriquecido en Google desde la simplificación de junio de 2025 (`https://developers.google.com/search/blog/2025/06/simplifying-search-results`, verificado `2026-11-29`; distinto de *Course list* en la galería vigente). Conservar marcado semántico válido no penaliza, pero no genera *rich results*.
+  3. **No usar por criterio de Acento, deprecación en Schema.org o riesgo:**
+     - ***Self-serving review markup*** (`Review`/`AggregateRating`) sobre `LocalBusiness` u `Organization` cuando el sitio se reseña a sí mismo (`https://developers.google.com/search/docs/appearance/structured-data/review-snippet`, verificado `2026-11-29`), y reseñas falsas o incentivadas sin divulgación visible.
+     - **Cualquier marcado que no coincida con el contenido visible** de la página (incluidas preguntas/respuestas de `FAQPage` ocultas o distintas al HTML visible).
+     - **Tipos deprecados en Schema.org**, como `Attorney` (sustituido por `LegalService` para firmas o `Person` para abogados individuales — `https://schema.org/Attorney`, verificado `2026-11-29`).
 - Implementa `LocalBusiness` con su subtipo específico vigente, `name` y `address` requeridas (`image` recomendada prioritaria), coordenadas `geo` con `≥5` decimales, `priceRange` de `<100` caracteres, `branchOf` y `areaServed` en multi-sede y consistencia exacta de NAP entre HTML y JSON-LD.
 - En negocios de área de servicio (SAB) sin local físico atendido al público, utiliza `areaServed` sin `streetAddress` y aclara al cliente las implicaciones sobre elegibilidad de rich results locales.
 - Prohíbe el *self-serving review markup* en `LocalBusiness` y no emitas reseñas falsas ni incentivadas sin divulgación visible y prominente.
@@ -119,7 +130,7 @@ const safeJsonLd = JSON.stringify(schemaObject).replace(/</g, '\\u003c');
 - Responder con `403` o challenges de bot a fetchers de usuario en `/cart` o `/checkout` o ante rate-limiting en lugar de `429 + Retry-After`.
 - Incluir archivos `.md` en `sitemap.xml` o vender `/llms.txt` como señal de ranking en Google.
 - Emitir JSON-LD en SSR sin escapar `<` (`\u003c`), o reportar ausencia de schema mirando solo `curl`/`web_fetch`.
-- Implementar tipos Schema retirados (`FAQPage`, `HowTo`, `WebSite`/`SearchAction`, `VehicleListing`, `Attorney`, `SpecialAnnouncement`, `ClaimReview`) o *self-serving review markup* en `LocalBusiness`.
+- Emitir marcado Schema.org que no coincida con el contenido visible, usar tipos deprecados en Schema.org (`Attorney` en lugar de `LegalService`), aplicar *self-serving review markup* en `LocalBusiness`/`Organization`, o prometer *rich results* en Google (o mejoras confirmadas en IA) con tipos sin resultado enriquecido (`FAQPage`, `HowTo`, `SearchAction`, `VehicleListing`, `SpecialAnnouncement`, `CourseInfo`, `EstimatedSalary`, `ClaimReview`).
 - Usar `AggregateOffer` para listados de Google Merchant, símbolos de moneda dentro de `price` o `version: "1.0"` en `/.well-known/ucp`.
 - Mezclar múltiples métodos de `hreflang` con destinos contradictorios, usar códigos inválidos (`en-uk`, `es-LA`, `EU`, `es-419`) o redirigir automáticamente por IP/`Accept-Language`.
 - Apuntar todas las páginas de una paginación hacia la página 1 mediante `canonical`, incluir URLs `noindex` en sitemaps o añadir años en slugs permanentes.
@@ -132,7 +143,7 @@ const safeJsonLd = JSON.stringify(schemaObject).replace(/</g, '\\u003c');
 - [ ] `robots.txt` usa `User-agent: *` permisivo + grupos RFC 9309 aprobados explícitamente por el cliente para entrenamiento IA; rutas privadas protegidas con auth servidor.
 - [ ] WAF devuelve `429 + Retry-After` en throttling y HTTP `200` en `/cart` y `/checkout` para fetchers de usuario; `/llms.txt` devuelve `404` si no existe y cero `.md` en `sitemap.xml`.
 - [ ] Todo archivo `/.well-known/*` publicado corresponde a un servicio activo y está enlazado desde `<head>` o footer; `Vary: Accept` presente si hay negociación Markdown.
-- [ ] JSON-LD válido en DOM renderizado, con escape `\u003c` en SSR, soporte `@graph`, sin tipos retirados y sin *self-serving reviews* en `LocalBusiness`.
+- [ ] JSON-LD válido en DOM renderizado, con escape `\u003c` en SSR, soporte `@graph`, coincidente con el contenido visible (incluido `FAQPage` si se usa de forma opcional), sin tipos deprecados en Schema.org (`Attorney`) ni *self-serving reviews* en `LocalBusiness`/`Organization`, y sin prometer *rich results* para tipos sin soporte visual en Google.
 - [ ] En e-commerce: `Product` + `Offer` (`price > 0`, ISO 4217, `availability`, `shippingDetails`, `hasMerchantReturnPolicy`, `hasAdultConsideration` si aplica), sin `<h1>` duplicado en variantes e `IPTC DigitalSourceType` en imágenes IA.
 - [ ] URLs `<100` chars minúsculas con guiones, slugs inmutables sin años, trailing slash consistente y canonicals sin conflictos con `noindex`/sitemap/`hreflang`.
 - [ ] Sitemaps `≤50.000` URLs / `≤50MB` sin índices anidados, con `<lastmod>` real y declarados en `robots.txt`.

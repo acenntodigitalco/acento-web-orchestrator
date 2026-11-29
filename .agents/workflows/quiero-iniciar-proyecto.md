@@ -96,7 +96,7 @@ Con la confirmación, crea dentro de la carpeta del proyecto:
 Siempre que se construya el código en `desarrollo/` de un sitio web público (sin esperar a que el usuario lo pida):
 - **`robots.txt`** (RFC 9309, buscadores y crawlers de búsqueda IA permitidos por defecto, apuntando al sitemap).
 - **`sitemap.xml`** limpio (sin `<priority>` ni `<changefreq>`, con `<lastmod>` real): archivo directo en HTML estático, `@astrojs/sitemap` en Astro, o validación del sitemap nativo/SEO sin duplicados en WordPress.
-- **Schema.org JSON-LD `@graph`** vigente desde `seo/datos-schema.md` (sin tipos retirados ni *self-serving reviews*).
+- **Schema.org JSON-LD `@graph`** alineado a Google Search Central desde `seo/datos-schema.md` (coincidente con el contenido visible, sin tipos deprecados ni *self-serving reviews*; `FAQPage` permitido de forma opcional solo si coincide exactamente con el HTML visible).
 
 ### Qué skills se copian (arquitectura por capas — mínimas necesarias)
 

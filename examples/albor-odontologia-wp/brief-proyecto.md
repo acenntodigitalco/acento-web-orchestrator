@@ -46,7 +46,7 @@ Estado: en desarrollo (estudio de caso piloto WordPress Block Theme)
 - **Palabras clave secundarias:** diseño de sonrisa natural Medellín, ortodoncia invisible precios Medellín, urgencia odontológica Medellín.
 - **Ciudad o región objetivo:** Medellín (El Poblado y Laureles), Antioquia.
 - **Dominio demo:** `https://alborodontologia.example` (o subdominio `.hostinger` temporal durante la prueba en vivo).
-- **Política bots IA:** Búsqueda y citabilidad IA permitidas por defecto en `robots.txt`; incompatible con tipos Schema retirados (`FAQPage`/`HowTo`).
+- **Política bots IA:** Búsqueda y citabilidad IA permitidas por defecto en `robots.txt`; Schema.org JSON-LD alineado a Search Central (sin tipos deprecados ni *self-serving reviews*; `FAQPage` permitido de forma opcional si coincide con el HTML visible).
 
 ## 5. Estructura del sitio (6 vistas requeridas)
 | # | Vista | Plantilla WordPress | Contenido |
