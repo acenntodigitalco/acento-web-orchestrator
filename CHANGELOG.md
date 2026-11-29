@@ -6,6 +6,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 ## [0.2.0] - 2026-11-29
 
 ### Added
+- `tests/install.test.mjs`: suite automatizada con `node:test` para `install.mjs` (instalación limpia por perfil y `full`, idempotencia, bloque gestionado en `AGENTS.md`, omisión de conflictos, respaldos con `--force`, actualizaciones guiadas por manifiesto, `--dry-run`, resolución interactiva y códigos de error).
+- `.github/workflows/ci.yml`: workflow de CI que ejecuta `node --test` en `ubuntu-latest`, `windows-latest` y `macos-latest` con Node 18, 20 y 22, permisos mínimos (`contents: read`) y acciones fijadas por SHA de commit.
 - `tests/no-local-paths.test.mjs`: falla si el repo contiene rutas locales del autor.
 - `tests/skills-lint.test.mjs`: valida el frontmatter (`name` igual a la carpeta, `description` no vacía y de máximo 1024 caracteres) y las cinco secciones obligatorias de cada master skill.
 - `scripts/skill-sizes.mjs`: estima caracteres y tokens (caracteres / 4) por skill y por perfil.
@@ -16,6 +18,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 - `THIRD_PARTY_NOTICES.md`: inventario verificado de 21 fuentes de terceros con URL, autor, licencia SPDX, fecha de consulta, grado de uso (con comparación textual frente a originales), avisos de copyright/licencias requeridos (MIT, Apache-2.0 con `NOTICE`, CC-BY-4.0) y clasificación de fuentes que requieren decisión del autor (`WordPress/agent-skills` bajo `GPL-2.0-or-later`) o verificación de permiso (repos sin `LICENSE` en raíz).
 
 ### Changed
+- `install.mjs`: política de instalación no destructiva con detección de conflictos por SHA-256 (`node:crypto`), manifiesto `.acento-manifest.json` (versión desde `VERSION`, fecha, modo, perfil y hashes), resolución interactiva de conflictos (omitir / respaldar y sobrescribir / cancelar), modo seguro por flags, `--force` con respaldo en `.acento-backup/AAAAMMDD-HHMMSS/`, `--dry-run` sin escritura, bloque delimitado `<!-- acento-web-orchestrator:start/end -->` en `AGENTS.md` sin sobrescribir contenido del usuario, descubrimiento dinámico de skills en `master-skills/` (sin lista duplicada `ALL_SKILLS`) y códigos de salida distintos de 0 ante errores.
+- `install.sh` e `install.ps1`: convertidos en envoltorios finos sobre `node install.mjs` (eliminando la lógica duplicada de respaldo); `install.ps1` conserva y traduce `-Mode`, `-Profile`, `-Target` (más `-Force` y `-DryRun`), y ambos exigen Node.js >= 18 con mensaje claro y código de salida 1 si falta.
 - `CREDITS.md`: reescrito con atribución específica por repositorio y autor con enlaces y lenguaje veraz ("adaptado de", "inspirado en"), eliminando las afirmaciones no sostenidas ("reescribir desde cero", "sin solapamientos").
 - `README.md`: sección "Licencia y atribuciones" con enlaces a `LICENSE`, `CREDITS.md` y `THIRD_PARTY_NOTICES.md`.
 - Los workflows usan `/` como separador y ya no mencionan la carpeta local del autor.

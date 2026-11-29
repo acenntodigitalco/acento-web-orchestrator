@@ -48,13 +48,21 @@ chmod +x install.sh
 
 ### Instalación directa sin preguntas (CI o scripts)
 ```bash
-# Kit completo en una carpeta nueva
+# Simular el plan sin escribir ningún archivo
+node install.mjs --mode=full --target=./mi-orquestador --dry-run
+
+# Kit completo en una carpeta nueva (nunca sobrescribe cambios locales sin --force)
 node install.mjs --mode=full --target=./mi-orquestador
 
 # Solo las skills necesarias para un proyecto Astro o WooCommerce
 node install.mjs --mode=profile --profile=astro --target=./mi-sitio-astro
 node install.mjs --mode=profile --profile=woocommerce --target=./mi-tienda
+
+# Respaldar conflictos en .acento-backup/AAAAMMDD-HHMMSS/ y sobrescribir
+node install.mjs --mode=full --target=./mi-orquestador --force
 ```
+
+> **Seguridad por defecto:** `install.ps1` e `install.sh` delegan directamente a `install.mjs` (requieren **Node.js ≥ 18**). El instalador registra los hashes en `.acento-manifest.json`, omite archivos editados por ti salvo que pases `--force` (con respaldo previo) y en `AGENTS.md` solo inserta o actualiza un bloque delimitado sin borrar tus instrucciones propias.
 
 ---
 
