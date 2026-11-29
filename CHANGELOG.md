@@ -13,8 +13,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 - `VERSION` y este `CHANGELOG.md`.
 - `README.md`: secciones "Qué cubre y qué no" y "Costo de contexto (estimación)".
 - `examples/tayrona-travel/README.md` y sección "Imágenes del ejemplo" en `CREDITS.md`: las imágenes se generaron con IA (Gemini) y la marca es ficticia.
+- `THIRD_PARTY_NOTICES.md`: inventario verificado de 21 fuentes de terceros con URL, autor, licencia SPDX, fecha de consulta, grado de uso (con comparación textual frente a originales), avisos de copyright/licencias requeridos (MIT, Apache-2.0 con `NOTICE`, CC-BY-4.0) y clasificación de fuentes que requieren decisión del autor (`WordPress/agent-skills` bajo `GPL-2.0-or-later`) o verificación de permiso (repos sin `LICENSE` en raíz).
 
 ### Changed
+- `CREDITS.md`: reescrito con atribución específica por repositorio y autor con enlaces y lenguaje veraz ("adaptado de", "inspirado en"), eliminando las afirmaciones no sostenidas ("reescribir desde cero", "sin solapamientos").
+- `README.md`: sección "Licencia y atribuciones" con enlaces a `LICENSE`, `CREDITS.md` y `THIRD_PARTY_NOTICES.md`.
 - Los workflows usan `/` como separador y ya no mencionan la carpeta local del autor.
 - La "carpeta de proyectos" tiene valor por defecto `../`; `/quiero-iniciar-proyecto` pregunta una vez, en la Ronda 1, si se usa otra ruta.
 - `/quiero-iniciar-proyecto`: las skills se copian solo desde `./master-skills/`.

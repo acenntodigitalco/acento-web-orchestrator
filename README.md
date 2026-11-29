@@ -182,8 +182,12 @@ Incluimos dos proyectos de demostración generados con este sistema (marcas y da
 
 ---
 
-## Licencia y créditos
+## Licencia y atribuciones
 
-Publicado bajo licencia **MIT** ([LICENSE](LICENSE)). Lee [CREDITS.md](CREDITS.md) para los agradecimientos a la comunidad open-source.
+Este repositorio se publica bajo licencia **MIT** ([LICENSE](LICENSE)).
+
+Las master skills adaptan e integran prácticas de varios repositorios open-source de la comunidad. Consulta:
+- [CREDITS.md](CREDITS.md) para la atribución específica por repositorio y autor, y el aviso sobre el origen de las imágenes de demostración.
+- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) para la tabla completa de fuentes, licencias (SPDX), avisos de copyright, textos de licencia y fuentes pendientes de verificación o decisión.
 
 Desarrollado y compartido por **Acento Digital by Elkin De Ávila**.
