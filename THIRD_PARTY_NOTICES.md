@@ -395,3 +395,16 @@ License: Standard 'no charge' license: https://gsap.com/standard-license.
 ```
 
 Consulta el detalle del paquete y los avisos literales en [`examples/tayrona-travel/desarrollo/assets/vendor/gsap/README.md`](examples/tayrona-travel/desarrollo/assets/vendor/gsap/README.md) y [`LICENSE.txt`](examples/tayrona-travel/desarrollo/assets/vendor/gsap/LICENSE.txt).
+
+---
+
+### 3.6 Tipografías incluidas en ejemplos — SIL Open Font License 1.1 (`OFL-1.1`)
+
+Las tipografías variables `.woff2` autoalojadas en `examples/tayrona-travel/desarrollo/assets/fonts/` **no están cubiertas por la licencia MIT** de este repositorio y se redistribuyen bajo **SIL Open Font License, Version 1.1 (`OFL-1.1`)** acompañadas del texto íntegro de su licencia junto a los archivos `.woff2`:
+
+- **Fraunces** (`@fontsource-variable/fraunces@5.3.0`): `fraunces-latin-wght-normal.woff2` y `fraunces-latin-wght-italic.woff2`
+  - Copyright: `Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)`
+  - Texto completo de licencia junto a las fuentes: [`examples/tayrona-travel/desarrollo/assets/fonts/OFL-Fraunces.txt`](examples/tayrona-travel/desarrollo/assets/fonts/OFL-Fraunces.txt)
+- **Plus Jakarta Sans** (`@fontsource-variable/plus-jakarta-sans@5.3.0`): `plus-jakarta-sans-latin-wght-normal.woff2`
+  - Copyright: `Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)`
+  - Texto completo de licencia junto a las fuentes: [`examples/tayrona-travel/desarrollo/assets/fonts/OFL-Plus-Jakarta-Sans.txt`](examples/tayrona-travel/desarrollo/assets/fonts/OFL-Plus-Jakarta-Sans.txt)
