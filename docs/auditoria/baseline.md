@@ -69,22 +69,22 @@ description: >
 
 ### Comando ejecutado
 ```bash
-git grep -n -E 'frontend|D:\\|C:\\Users|Mis archivos|Proyectos-Agentes'
+git grep -n -E '<nombre-carpeta-local>|<unidad-D>|<ruta-usuario-C>|<carpeta-personal>|<carpeta-de-proyectos-del-autor>'   # patrones reales omitidos aquí; ver tests/no-local-paths.test.mjs
 ```
 
 ### Resultados completos
 
 | Archivo y línea | Coincidencia | Clasificación |
 |---|---|---|
-| `.agents/workflows/quiero-iniciar-proyecto.md:20` | `...carpeta **hermana** de frontend, dentro de ../ (equivale a ..\<nombre-del-proyecto>\).` | **Defecto real** (nombre de carpeta local `frontend` y barra invertida Windows) |
-| `.agents/workflows/quiero-iniciar-proyecto.md:125` | `...hacia <proyecto>\.agents\skills\. No copies nunca las skills originales de frontend\skills\.` | **Defecto real** (`frontend\skills\` y separadores Windows) |
-| `.agents/workflows/unificar-skills.md:26` | `Nunca leas, edites ni borres nada fuera de frontend\, salvo que un workflow lo pida expresamente.` | **Defecto real** (`frontend\` hardcodeado; además líneas 21–24 y 35/38 usan `\` de Windows) |
+| `.agents/workflows/quiero-iniciar-proyecto.md:20` | `...carpeta **hermana** de <carpeta local del autor>, dentro de ../ (con separador de Windows).` | **Defecto real** (nombre de carpeta local y barra invertida Windows). Corregido en 0.2.0 |
+| `.agents/workflows/quiero-iniciar-proyecto.md:125` | `...hacia <proyecto>\.agents\skills\. No copies nunca las skills originales de <carpeta local>\skills\.` | **Defecto real** (ruta local y separadores Windows). Corregido en 0.2.0 |
+| `.agents/workflows/unificar-skills.md:26` | `Nunca leas, edites ni borres nada fuera de <carpeta local>, salvo que un workflow lo pida expresamente.` | **Defecto real** (carpeta local hardcodeada; además líneas 21–24 y 35/38 usan `\` de Windows). Corregido en 0.2.0 |
 | `examples/albor-odontologia-wp/desarrollo/albor-odontologia/inc/rest-valoracion.php:32` | `Controlador REST para recibir valoraciones desde el frontend.` | Falso positivo (término técnico *frontend*) |
 | `examples/albor-odontologia-wp/desarrollo/albor-odontologia/inc/rest-valoracion.php:67` | `Verifica nonce REST anti-CSRF enviado por el frontend.` | Falso positivo (término técnico *frontend*) |
 | `master-skills/master-astro-dev/SKILL.md:5,13` | `frontends Headless WP` / `frontends Astro` | Falso positivo (término técnico *frontend*) |
 | `master-skills/master-wp-custom/SKILL.md:35,130,142` | `JavaScript exclusivo de frontend` / `frontend público` | Falso positivo (término técnico *frontend*) |
 
-No se encontraron rutas absolutas (`D:\`, `C:\Users`, `Mis archivos`, `Proyectos-Agentes`) en el repositorio actual, pero sí 3 referencias hardcodeadas a la carpeta local `frontend` en los dos workflows y varios separadores `\` específicos de Windows.
+No se encontraron rutas absolutas de unidad, de usuario ni de carpetas personales del autor en el repositorio actual, pero sí 3 referencias hardcodeadas a la carpeta local del autor en los dos workflows y varios separadores `\` específicos de Windows. `tests/no-local-paths.test.mjs` vigila que no reaparezcan.
 
 ---
 

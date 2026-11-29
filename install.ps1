@@ -3,8 +3,8 @@
   Instalador Windows para Acento Web Orchestrator (Acento Digital by Elkin De Ávila).
 .EXAMPLE
   .\install.ps1
-  .\install.ps1 -Mode full -Target "C:\Proyectos\orquestador"
-  .\install.ps1 -Mode profile -Profile astro -Target "C:\Proyectos\mi-web"
+  .\install.ps1 -Mode full -Target "C:\ruta\a\tu-proyecto"
+  .\install.ps1 -Mode profile -Profile astro -Target "C:\ruta\a\tu-proyecto"
 #>
 param(
   [ValidateSet("", "full", "profile")]

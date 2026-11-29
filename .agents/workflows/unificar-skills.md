@@ -18,12 +18,12 @@ La raíz del workspace es `./`. Aquí viven el orquestador y las skills original
 **Skills originales:** todas las demás subcarpetas de la raíz. Si no te dije otra ruta, usa esas. Pregunta también si quiero solo las 4 categorías base o también las opcionales.
 
 **Salidas** (siempre dentro de la raíz, nunca dentro de una carpeta de skill original):
-- `_auditoria\inventario-skills.md`
-- `_auditoria\matriz-auditoria-skills.md`
-- `_auditoria\trazabilidad\<master>.md`
-- `master-skills\<master>\SKILL.md`
+- `_auditoria/inventario-skills.md`
+- `_auditoria/matriz-auditoria-skills.md`
+- `_auditoria/trazabilidad/<master>.md`
+- `master-skills/<master>/SKILL.md`
 
-La carpeta superior `../` contiene otros proyectos ya existentes. Nunca leas, edites ni borres nada fuera de `frontend\`, salvo que un workflow lo pida expresamente.
+La carpeta superior `../` contiene otros proyectos ya existentes. Nunca leas, edites ni borres nada fuera de la carpeta de trabajo del orquestador, salvo que un workflow lo pida expresamente.
 
 Ignora todo lo que no sea una skill: `node_modules`, `.git`, imágenes sueltas, archivos de proyectos, zips y carpetas sin `SKILL.md` ni instrucciones. Lístalos al final en "Sin categoría / Revisar" en vez de leerlos.
 
@@ -32,10 +32,10 @@ Categorías opcionales (según lo que responda): `SEO técnico`, `Copywriting`, 
 
 ## FASE 1. Auditoría y matriz de coincidencias
 
-1. Recorre la ruta de skills carpeta por carpeta, una a una, y haz el inventario de archivos (SKILL.md y archivos de apoyo). Guarda `_auditoria\inventario-skills.md` con una fila por skill: carpeta, nombre, descripción en una línea, tamaño aproximado.
+1. Recorre la ruta de skills carpeta por carpeta, una a una, y haz el inventario de archivos (SKILL.md y archivos de apoyo). Guarda `_auditoria/inventario-skills.md` con una fila por skill: carpeta, nombre, descripción en una línea, tamaño aproximado.
 2. Clasifica cada skill en una categoría y agrega la columna "categoría" al inventario. Lo que no encaje va a la sección "Sin categoría / Revisar".
 3. Lanza un `auditor-skills` por categoría, **en paralelo**, pasándole las rutas de esa categoría. Si una categoría tiene más de 12 skills, divídela en lotes y pide a un último auditor que compare los lotes entre sí.
-4. Con los informes de los auditores, escribe `_auditoria\matriz-auditoria-skills.md` con estas secciones:
+4. Con los informes de los auditores, escribe `_auditoria/matriz-auditoria-skills.md` con estas secciones:
    - Resumen ejecutivo y métricas por categoría (reglas totales, % duplicado, conflictos, únicas).
    - **Tabla de coincidencias** por categoría: qué reglas se repiten, en qué skills y cuál es la redacción exacta duplicada.
    - **Conflictos detectados**: postura A contra postura B, con tu recomendación técnica y cuál conservar. Enumera los conflictos (C1, C2, ...) para que pueda responder por número.
