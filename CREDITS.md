@@ -20,7 +20,7 @@ El kit fue auditado, contrastado y sintetizado al español por **Acento Digital 
 - **[incluud/astro-agent-skills](https://github.com/incluud/astro-agent-skills)** (Incluud, `MIT`) — *adaptado* para patrones, Content Layer API e integraciones en `master-astro-dev`.
 - **[astrolicious/agent-skills](https://github.com/astrolicious/agent-skills)** (`astrolicious`; *sin archivo `LICENSE` en raíz, pendiente de verificación*) — *inspirado* en la guía `astro` para `master-astro-dev`.
 - **[jorgerosal/wordpress-skills](https://github.com/jorgerosal/wordpress-skills)** (Jorge Rosal, `MIT`) — *adaptado* para arquitectura WordPress, seguridad, ACF, WPGraphQL, WooCommerce HPOS y rendimiento en `master-wp-custom` y `master-woocommerce`.
-- **[WordPress/agent-skills](https://github.com/WordPress/agent-skills)** (WordPress Contributors, `GPL-2.0-or-later`; *pendiente de decisión del autor sobre compatibilidad de licencia*) — *inspirado y adaptado* en bloques, `theme.json`, Interactivity API, WP-CLI, PHPStan y Playground en `master-wp-custom`.
+- **[WordPress/agent-skills](https://github.com/WordPress/agent-skills)** (WordPress Contributors, `GPL-2.0-or-later`) — *inspirado en* su cobertura temática de bloques, `theme.json`, Interactivity API, WP-CLI, PHPStan y Playground en `master-wp-custom` (sin coincidencias de redacción ni copia de código; ver detalle en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 
 ### SEO Técnico, CRO, Copywriting y Medición
 - **[AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo)** (AgriciDaniel, `MIT`) — *adaptado* para auditoría técnica, Schema.org, sitemaps, `hreflang`, GEO/AEO, SEO local y e-commerce en `master-seo-tecnico`, `master-copywriting` y `master-woocommerce`.

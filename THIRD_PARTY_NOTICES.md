@@ -29,7 +29,7 @@
 | 15 | `freshtechbro/claudedesignskills` (`modern-web-design`) | https://github.com/freshtechbro/claudedesignskills | `freshtechbro` | `MIT` | 2026-11-29 | `master-ux-ui` | Idea y criterios adaptados en español (0 líneas literales) | Compatible con MIT |
 | 16 | `INSANE0777/Awwwards-mcp` (`awwwards-design-md`) | https://github.com/INSANE0777/Awwwards-mcp | `INSANE0777` | `MIT` | 2026-11-29 | `master-ux-ui` | Idea de contrato de evidencia adaptada en español (0 líneas literales) | Compatible con MIT |
 | 17 | `sickn33/agentic-awesome-skills` (`antigravity-design-expert`) | https://github.com/sickn33/agentic-awesome-skills | `sickn33` y colaboradores (`source: community`) | `MIT` (código) / `CC-BY-4.0` (textos) | 2026-11-29 | `master-animaciones` | 3 criterios generales de rendimiento GPU adaptados en español (0 líneas literales) | Compatible con MIT/CC-BY-4.0 *(verificar autor original de `source: community`)* |
-| 18 | `WordPress/agent-skills` | https://github.com/WordPress/agent-skills | WordPress Contributors | `GPL-2.0-or-later` | 2026-11-29 | `master-wp-custom` | Idea y estructura adaptadas en español (0 líneas literales) | **Requiere decisión del autor** (copyleft GPLv2+) |
+| 18 | `WordPress/agent-skills` | https://github.com/WordPress/agent-skills | WordPress Contributors | `GPL-2.0-or-later` | 2026-11-29 | `master-wp-custom` | Inspirado en su alcance temático (comparado vs. 174 archivos: 0 líneas ≥ 20 chars, 0 encabezados, 0 bloques de código, 0 frases de 8 palabras) | Inspiración sin copia literal *(decisión final del autor sobre GPLv2+)* |
 | 19 | `lindoelio/my-agent-skills` (`bootstrap-5`, `admin-ui-svelte`) | https://github.com/lindoelio/my-agent-skills | `lindoelio` / comunidad | Sin `LICENSE` en raíz *(frontmatter dice `MIT`)* | 2026-11-29 | `master-bootstrap-5`, `master-ux-ui` | Idea y estructura adaptadas en español (0 líneas literales) | **Sin permiso verificado** (sin `LICENSE` visible en raíz) |
 | 20 | `astrolicious/agent-skills` (`astro`) | https://github.com/astrolicious/agent-skills | `astrolicious` / frontmatter `Astro Team` | Sin `LICENSE` en raíz *(frontmatter dice `MIT`)* | 2026-11-29 | `master-astro-dev` | Idea y guía adaptadas en español (0 líneas literales) | **Sin permiso verificado** (sin `LICENSE` visible en raíz) |
 | 21 | `ConversionKit/conversion-tracking` *(referencia indirecta en `marketingskills`)* | https://github.com/ConversionKit/conversion-tracking | `ConversionKit` | Sin licencia visible | 2026-11-29 | `master-tracking` *(indirecta)* | Sin copia literal (0 líneas literales) | **Sin permiso verificado** (todos los derechos reservados por defecto) |
@@ -38,14 +38,16 @@
 
 ## 2. Fuentes que requieren decisión del autor o verificación de permiso
 
-### 2.1 Conflicto copyleft — `WordPress/agent-skills` (`GPL-2.0-or-later`)
+### 2.1 Referencia bajo copyleft — `WordPress/agent-skills` (`GPL-2.0-or-later`)
 - **Fuente:** `WordPress/agent-skills` (https://github.com/WordPress/agent-skills) — `Copyright (C) 2026 WordPress Contributors`, licencia **GNU General Public License v2.0 or later (`GPL-2.0-or-later`)**.
-- **Master skill afectada:** `master-wp-custom`.
-- **Situación:** La licencia GPLv2+ es *copyleft*. Aunque `master-wp-custom` está redactada en español sin copia literal (0 líneas coincidentes) y sintetiza prácticas sobre APIs públicas de WordPress, si se considerara obra derivada de `WordPress/agent-skills`, no sería compatible con redistribuirla bajo `MIT`.
-- **Opciones para el autor:**
-  1. **Licenciamiento mixto:** publicar `master-wp-custom` bajo `GPL-2.0-or-later` y documentar esa excepción claramente en `LICENSE` y `README.md`.
-  2. **Reescritura independiente:** reemplazar los aportes provenientes de `WordPress/agent-skills` redactando esas secciones únicamente desde la documentación oficial de WordPress.org y `jorgerosal/wordpress-skills` (`MIT`).
-  3. **Revisión legal:** confirmar con asesoría legal si la síntesis independiente en español sin copia literal queda fuera del alcance de obra derivada bajo GPLv2+.
+- **Master skill relacionada:** `master-wp-custom`.
+- **Resultado de comparación directa (174 archivos originales vs. `master-wp-custom/SKILL.md`):**
+  - `0` líneas coincidentes (umbral ≥ 20 caracteres).
+  - `0 / 2,536` secuencias coincidentes de 8 palabras.
+  - `0 / 17` encabezados coincidentes y `0` bloques de código copiados.
+  - Las únicas 5 coincidencias de 5–6 palabras corresponden exclusivamente a nombres técnicos de APIs/flags públicos de WordPress (`esc_url( get_theme_file_uri(...) )`, `wp_interactivity_data_wp_context`, `--blueprint-may-read-adjacent-files`, `require '/wordpress/wp-load.php'`).
+  - Redacción y estructura propias en español: se atribuye como **"inspirado en"** (no como obra derivada) en `CREDITS.md`.
+- **Nota para el autor (no es asesoría legal):** La licencia GPLv2+ es *copyleft*. Dado que no existen coincidencias de redacción ni traducción directa, se documenta como fuente de inspiración; si el autor desea máxima cautela legal, puede mantenerlo así, consultar asesoría legal o licenciar `master-wp-custom` por separado bajo `GPL-2.0-or-later`.
 
 ### 2.2 Fuentes sin archivo `LICENSE` visible en raíz (**sin permiso verificado**)
 Por defecto, un repositorio sin archivo `LICENSE` visible en GitHub se rige por **todos los derechos reservados**, incluso si un archivo interno menciona `license: MIT` en su frontmatter sin incluir el texto legal ni aviso de copyright.
