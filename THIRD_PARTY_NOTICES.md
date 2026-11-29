@@ -28,11 +28,11 @@
 | 14 | `anthropics/skills` (`frontend-design`) | https://github.com/anthropics/skills | Anthropic | `Apache-2.0` | 2026-11-29 | `master-ux-ui` | Idea y dirección estética adaptadas en español (0 líneas literales) | Compatible con MIT |
 | 15 | `freshtechbro/claudedesignskills` (`modern-web-design`) | https://github.com/freshtechbro/claudedesignskills | `freshtechbro` | `MIT` | 2026-11-29 | `master-ux-ui` | Idea y criterios adaptados en español (0 líneas literales) | Compatible con MIT |
 | 16 | `INSANE0777/Awwwards-mcp` (`awwwards-design-md`) | https://github.com/INSANE0777/Awwwards-mcp | `INSANE0777` | `MIT` | 2026-11-29 | `master-ux-ui` | Idea de contrato de evidencia adaptada en español (0 líneas literales) | Compatible con MIT |
-| 17 | `sickn33/agentic-awesome-skills` (`antigravity-design-expert`) | https://github.com/sickn33/agentic-awesome-skills | `sickn33` y colaboradores (`source: community`) | `MIT` (código) / `CC-BY-4.0` (textos) | 2026-11-29 | `master-animaciones` | 3 criterios generales de rendimiento GPU adaptados en español (0 líneas literales) | Compatible con MIT/CC-BY-4.0 *(verificar autor original de `source: community`)* |
+| 17 | `sickn33/agentic-awesome-skills` (`antigravity-design-expert`) | https://github.com/sickn33/agentic-awesome-skills | `sickn33` y colaboradores (`source: community`) | `CC-BY-4.0` (texto) / `MIT` (código) | 2026-11-29 | `master-animaciones` | 3 criterios generales de rendimiento GPU adaptados en español (0 líneas literales) | Conservada con atribución y mención de `CC-BY-4.0` para el texto |
 | 18 | `WordPress/agent-skills` | https://github.com/WordPress/agent-skills | WordPress Contributors | `GPL-2.0-or-later` | 2026-11-29 | `master-wp-custom` | Inspirado en su alcance temático (comparado vs. 174 archivos: 0 líneas ≥ 20 chars, 0 encabezados, 0 bloques de código, 0 frases de 8 palabras) | Inspiración sin copia literal *(decisión final del autor sobre GPLv2+)* |
-| 19 | `lindoelio/my-agent-skills` (`bootstrap-5`, `admin-ui-svelte`) | https://github.com/lindoelio/my-agent-skills | `lindoelio` / comunidad | Sin `LICENSE` en raíz *(frontmatter dice `MIT`)* | 2026-11-29 | `master-bootstrap-5`, `master-ux-ui` | Idea y estructura adaptadas en español (0 líneas literales) | **Sin permiso verificado** (sin `LICENSE` visible en raíz) |
-| 20 | `astrolicious/agent-skills` (`astro`) | https://github.com/astrolicious/agent-skills | `astrolicious` / frontmatter `Astro Team` | Sin `LICENSE` en raíz *(frontmatter dice `MIT`)* | 2026-11-29 | `master-astro-dev` | Idea y guía adaptadas en español (0 líneas literales) | **Sin permiso verificado** (sin `LICENSE` visible en raíz) |
-| 21 | `ConversionKit/conversion-tracking` *(referencia indirecta en `marketingskills`)* | https://github.com/ConversionKit/conversion-tracking | `ConversionKit` | Sin licencia visible | 2026-11-29 | `master-tracking` *(indirecta)* | Sin copia literal (0 líneas literales) | **Sin permiso verificado** (todos los derechos reservados por defecto) |
+| 19 | `lindoelio/my-agent-skills` (`bootstrap-5`, `admin-ui-svelte`) | https://github.com/lindoelio/my-agent-skills | `lindoelio` / comunidad | Licencia MIT declarada por el autor en el frontmatter; el repositorio no incluye archivo `LICENSE` (verificado el 2026-11-29) | 2026-11-29 | `master-bootstrap-5`, `master-ux-ui` | Idea y estructura adaptadas en español (0 líneas literales) | Conservada *(licencia no confirmada por archivo `LICENSE`; ver borrador de issue)* |
+| 20 | `astrolicious/agent-skills` (`astro`) | https://github.com/astrolicious/agent-skills | `astrolicious` / frontmatter `Astro Team` | Licencia MIT declarada por el autor en el frontmatter; el repositorio no incluye archivo `LICENSE` (verificado el 2026-11-29) | 2026-11-29 | `master-astro-dev` | Idea y guía adaptadas en español (0 líneas literales) | Conservada *(licencia no confirmada por archivo `LICENSE`; ver borrador de issue)* |
+| 21 | `ConversionKit/conversion-tracking` *(referencia indirecta en `marketingskills`)* | https://github.com/ConversionKit/conversion-tracking | `ConversionKit` | Sin licencia explícita en la fuente | 2026-11-29 | `master-tracking` *(indirecta)* | Referencia conceptual, sin texto copiado (vs. 72 archivos: 0 shingles de 8 palabras, 0 títulos, solo 1 línea estándar `window.dataLayer.push({`) | Conservada como referencia conceptual, sin texto copiado y sin licencia explícita en la fuente |
 
 ---
 
@@ -49,19 +49,18 @@
   - Redacción y estructura propias en español: se atribuye como **"inspirado en"** (no como obra derivada) en `CREDITS.md`.
 - **Nota para el autor (no es asesoría legal):** La licencia GPLv2+ es *copyleft*. Dado que no existen coincidencias de redacción ni traducción directa, se documenta como fuente de inspiración; si el autor desea máxima cautela legal, puede mantenerlo así, consultar asesoría legal o licenciar `master-wp-custom` por separado bajo `GPL-2.0-or-later`.
 
-### 2.2 Fuentes sin archivo `LICENSE` visible en raíz (**sin permiso verificado**)
-Por defecto, un repositorio sin archivo `LICENSE` visible en GitHub se rige por **todos los derechos reservados**, incluso si un archivo interno menciona `license: MIT` en su frontmatter sin incluir el texto legal ni aviso de copyright.
+### 2.2 Fuentes sin archivo `LICENSE` en el repositorio (decisión del autor: conservar con aviso veraz)
 
-1. **`lindoelio/my-agent-skills`** (`bootstrap-5`, `admin-ui-svelte`) — afecta a `master-bootstrap-5` y al bloque de dashboard en `master-ux-ui`.
-2. **`astrolicious/agent-skills`** (`astro`) — afecta a `master-astro-dev`.
-3. **`ConversionKit/conversion-tracking`** — referencia indirecta en `master-tracking` (a través de `coreyhaines31/marketingskills`).
+1. **`lindoelio/my-agent-skills`** (`bootstrap-5`, `admin-ui-svelte`) — **licencia MIT declarada por el autor en el frontmatter; el repositorio no incluye archivo `LICENSE` (verificado el 2026-11-29)**. No se presenta como licencia confirmada por archivo. Usada como referencia en `master-bootstrap-5` y en el bloque de dashboard de `master-ux-ui`.
+2. **`astrolicious/agent-skills`** (`astro`) — **licencia MIT declarada por el autor en el frontmatter; el repositorio no incluye archivo `LICENSE` (verificado el 2026-11-29)**. No se presenta como licencia confirmada por archivo. Usada como referencia en `master-astro-dev`.
+3. **`ConversionKit/conversion-tracking`** — **referencia conceptual, sin texto copiado y sin licencia explícita en la fuente** (referenciada indirectamente en `master-tracking` a través de `coreyhaines31/marketingskills`). Comparación directa contra los 72 archivos de `conversion-tracking`:
+   - `1` línea exacta ≥ 20 caracteres: la llamada estándar `window.dataLayer.push({`.
+   - `0 / 2,205` shingles de 8 palabras y `0 / 14` títulos coincidentes.
+   - Las coincidencias de 5–6 palabras corresponden únicamente a nombres estándar de eventos GA4 (`purchase`, `view_item`, `add_to_cart`, `begin_checkout`), parámetros de Consent Mode v2 (`ad_storage`, `ad_user_data`, `ad_personalization`) y nombres de APIs de plataformas (`Meta Advanced Matching`, `TikTok ttq.identify`).
 
-**Tres salidas posibles para cada caso (decisión del autor):**
-1. **Pedir permiso o confirmación escrita de licencia** al autor/mantenedor del repositorio (por ejemplo, que añada un archivo `LICENSE` en la raíz).
-2. **Reescribir sin basarse en esa fuente**, apoyándose solo en documentación oficial (Bootstrap 5.3, Astro, GA4/GTM/Meta) o en fuentes con `LICENSE` verificado.
-3. **Retirar ese contenido** de la master skill afectada.
+Para solicitar amablemente la incorporación del archivo `LICENSE` en los tres repositorios anteriores, consulta los borradores en [`docs/auditoria/issues-licencia.md`](docs/auditoria/issues-licencia.md).
 
-*(Nota adicional sobre `sickn33/agentic-awesome-skills` / `antigravity-design-expert`: el repositorio usa `MIT` para código y `CC-BY-4.0` para documentación, pero el archivo individual marca `source: community` sin nombrar al autor original. Conviene verificar si se mantiene la atribución comunitaria o se retira la referencia, ya que las 3 reglas de rendimiento GPU también están cubiertas por `greensock/gsap-skills` y `pbakaus/impeccable`.)*
+*(Sobre `sickn33/agentic-awesome-skills` / `antigravity-design-expert`: conservada por decisión del autor con atribución explícita a la fuente y mención de `CC-BY-4.0` para el texto en `CREDITS.md` y en la Sección 3.3 de este documento.)*
 
 ---
 
