@@ -34,21 +34,10 @@ El kit fue auditado, contrastado y sintetizado al español por **Acento Digital 
 - **[emilkowalski/skills](https://github.com/emilkowalski/skills)** (Emil Kowalski, `MIT`) — *adaptado* en `improve-animations` para curvas, escala de duraciones y microinteracciones en `master-animaciones`.
 - **[sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills)** (`sickn33` y colaboradores de la comunidad; texto bajo `CC-BY-4.0`, código bajo `MIT`) — *inspirado* en `antigravity-design-expert` para 3 criterios de rendimiento GPU en `master-animaciones`.
 
+## Software de terceros referenciado (no incluido)
+- **GSAP** ([https://gsap.com](https://gsap.com)) — **no incluido** en este repositorio; referenciado en `master-animaciones` para instalación por `npm` o carga por CDN (con versión fija exacta y SRI) bajo su licencia oficial *Standard "No Charge" License* ([https://gsap.com/standard-license](https://gsap.com/standard-license)). Quien use GSAP en un proyecto es responsable de aceptar su licencia.
+
 ## Estándares y documentación oficial consultada
 Además de los repositorios anteriores, las reglas toman como referencia la documentación pública de W3C/MDN Baseline, WCAG 2.2, Astro, WordPress Core, WooCommerce, RFC 9309, Google Search Central, Schema.org y principios estadísticos de la ASA.
 
 Si deseas proponer mejoras, corregir una atribución o reportar un error técnico, abre un *Issue* o *Pull Request* en este repositorio.
-
-## Imágenes del ejemplo
-
-- Las imágenes de `examples/tayrona-travel/desarrollo/assets/img/` se generaron con IA (Gemini) durante una prueba del kit y son solo ilustrativas.
-- "Tayrona Travel" es una marca ficticia. Los datos de contacto, los precios y el número de WhatsApp (`573000000000`) son de demostración.
-- Las imágenes no son fotografías reales del Parque Tayrona ni de los servicios descritos, y no deben presentarse como tales.
-- La licencia MIT del repositorio cubre el código y los textos. Las imágenes se incluyen únicamente como material de demostración. Quien las reutilice comercialmente debe revisar los términos de uso de la herramienta que las generó.
-
-## Software de terceros incluido
-
-Los archivos de terceros empaquetados dentro de los ejemplos **no están cubiertos por la licencia MIT** de este repositorio y se rigen por sus propias licencias:
-
-- **GSAP (`gsap@3.15.1`)** — `gsap.min.js` y `ScrollTrigger.min.js` en [`examples/tayrona-travel/desarrollo/assets/vendor/gsap/`](examples/tayrona-travel/desarrollo/assets/vendor/gsap/README.md) (copiados desde el paquete npm oficial `gsap@3.15.1` el `2026-11-29`). **Licencia:** *Standard "No Charge" License* de GreenSock/Webflow ([https://gsap.com/standard-license](https://gsap.com/standard-license), ver [`LICENSE.txt`](examples/tayrona-travel/desarrollo/assets/vendor/gsap/LICENSE.txt) — no es MIT; gratuita para sitios web y proyectos comerciales, con restricción frente a constructores visuales de animación que compitan con Webflow; **redistribución de los archivos en repositorio público MIT: por confirmar por el autor contra el contrato íntegro**).
-- **Fraunces (`@fontsource-variable/fraunces@5.3.0`) y Plus Jakarta Sans (`@fontsource-variable/plus-jakarta-sans@5.3.0`)** — archivos `.woff2` autoalojados en [`examples/tayrona-travel/desarrollo/assets/fonts/`](examples/tayrona-travel/desarrollo/assets/fonts/README.md) (copiados el `2026-11-29`). **Licencia:** SIL Open Font License 1.1 (`OFL-1.1`), ver [`OFL-Fraunces.txt`](examples/tayrona-travel/desarrollo/assets/fonts/OFL-Fraunces.txt) y [`OFL-Plus-Jakarta-Sans.txt`](examples/tayrona-travel/desarrollo/assets/fonts/OFL-Plus-Jakarta-Sans.txt) (no cubiertas por la licencia MIT del repositorio).

@@ -33,9 +33,7 @@
 | 19 | `lindoelio/my-agent-skills` (`bootstrap-5`, `admin-ui-svelte`) | https://github.com/lindoelio/my-agent-skills | `lindoelio` / comunidad | Licencia MIT declarada por el autor en el frontmatter; el repositorio no incluye archivo `LICENSE` (verificado el 2026-11-29) | 2026-11-29 | `master-bootstrap-5`, `master-ux-ui` | Idea y estructura adaptadas en español (0 líneas literales) | Conservada *(licencia no confirmada por archivo `LICENSE`; ver borrador de issue)* |
 | 20 | `astrolicious/agent-skills` (`astro`) | https://github.com/astrolicious/agent-skills | `astrolicious` / frontmatter `Astro Team` | Licencia MIT declarada por el autor en el frontmatter; el repositorio no incluye archivo `LICENSE` (verificado el 2026-11-29) | 2026-11-29 | `master-astro-dev` | Idea y guía adaptadas en español (0 líneas literales) | Conservada *(licencia no confirmada por archivo `LICENSE`; ver borrador de issue)* |
 | 21 | `ConversionKit/conversion-tracking` *(referencia indirecta en `marketingskills`)* | https://github.com/ConversionKit/conversion-tracking | `ConversionKit` | Sin licencia explícita en la fuente | 2026-11-29 | `master-tracking` *(indirecta)* | Referencia conceptual, sin texto copiado (vs. 72 archivos: 0 shingles de 8 palabras, 0 títulos, solo 1 línea estándar `window.dataLayer.push({`) | Conservada como referencia conceptual, sin texto copiado y sin licencia explícita en la fuente |
-| 22 | `gsap@3.15.1` *(software incluido en ejemplo estático)* | https://www.npmjs.com/package/gsap | GreenSock / Webflow (Jack Doyle) | `Standard 'no charge' license` (https://gsap.com/standard-license — propietario, no MIT) | 2026-11-29 | `examples/tayrona-travel/desarrollo/assets/vendor/gsap/` (`gsap.min.js`, `ScrollTrigger.min.js`) | Distribución sin modificar desde paquete npm oficial `gsap@3.15.1` | Software de terceros excluido de MIT — **redistribución en repo público por confirmar por el autor** (ver Sección 3.5 y `assets/vendor/gsap/LICENSE.txt`) |
-| 23 | `Fraunces` (`@fontsource-variable/fraunces@5.3.0`) | https://github.com/undercasetype/Fraunces | The Fraunces Project Authors | `OFL-1.1` | 2026-11-29 | `examples/tayrona-travel/desarrollo/assets/fonts/` (`fraunces-latin-wght-*.woff2`) | Tipografía variable autoalojada sin modificar desde paquete npm oficial | Tipografía de terceros bajo `OFL-1.1` excluida de MIT (licencia completa en `assets/fonts/OFL-Fraunces.txt`) |
-| 24 | `Plus Jakarta Sans` (`@fontsource-variable/plus-jakarta-sans@5.3.0`) | https://github.com/tokotype/PlusJakartaSans | The Plus Jakarta Sans Project Authors | `OFL-1.1` | 2026-11-29 | `examples/tayrona-travel/desarrollo/assets/fonts/` (`plus-jakarta-sans-latin-wght-normal.woff2`) | Tipografía variable autoalojada sin modificar desde paquete npm oficial | Tipografía de terceros bajo `OFL-1.1` excluida de MIT (licencia completa en `assets/fonts/OFL-Plus-Jakarta-Sans.txt`) |
+| 22 | `gsap` *(referenciado, no incluido)* | https://gsap.com | GreenSock / Webflow | `Standard 'no charge' license` (https://gsap.com/standard-license — propietario, no MIT) | 2026-11-29 | `master-animaciones` *(solo referencia de uso)* | No incluido en el repositorio; referenciado por CDN/npm | No incluido; referenciado por CDN/npm bajo su licencia Standard "No Charge" oficial (quien use GSAP es responsable de aceptar su licencia) |
 
 ---
 
@@ -384,27 +382,9 @@ Texto completo de GPLv2: https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.ht
 
 ---
 
-### 3.5 Software de terceros incluido en ejemplos — GSAP (`gsap@3.15.1`)
+### 3.5 Software de terceros referenciado (no incluido) — GSAP
 
-Los archivos `examples/tayrona-travel/desarrollo/assets/vendor/gsap/gsap.min.js` y `ScrollTrigger.min.js` provienen del paquete npm oficial `gsap@3.15.1` (`shasum: 593af220d8bec874b30c4f4b2f459057bf6fe5a1`, verificado el `2026-11-29`) y **no están cubiertos por la licencia MIT** de este repositorio:
+Este repositorio **no incluye ni redistribuye archivos de GSAP**. `master-animaciones` referencia GSAP para ser instalado vía `npm` en proyectos con empaquetador o cargado vía CDN con versión fija y SRI en sitios estáticos, bajo la licencia oficial de GreenSock / Webflow:
 
-```text
-GSAP 3.15.1
-Copyright (c) 2008-2026, GreenSock. All rights reserved.
-License: Standard 'no charge' license: https://gsap.com/standard-license.
-```
-
-Consulta el detalle del paquete y los avisos literales en [`examples/tayrona-travel/desarrollo/assets/vendor/gsap/README.md`](examples/tayrona-travel/desarrollo/assets/vendor/gsap/README.md) y [`LICENSE.txt`](examples/tayrona-travel/desarrollo/assets/vendor/gsap/LICENSE.txt). **Nota de verificación:** el paquete npm `gsap@3.15.1` no incluye el texto íntegro del contrato legal; la cláusula exacta de redistribución de los archivos compilados dentro de un repositorio público bajo MIT queda **por confirmar por el autor** leyendo directamente `https://gsap.com/standard-license`.
-
----
-
-### 3.6 Tipografías incluidas en ejemplos — SIL Open Font License 1.1 (`OFL-1.1`)
-
-Las tipografías variables `.woff2` autoalojadas en `examples/tayrona-travel/desarrollo/assets/fonts/` **no están cubiertas por la licencia MIT** de este repositorio y se redistribuyen bajo **SIL Open Font License, Version 1.1 (`OFL-1.1`)** acompañadas del texto íntegro de su licencia junto a los archivos `.woff2`:
-
-- **Fraunces** (`@fontsource-variable/fraunces@5.3.0`): `fraunces-latin-wght-normal.woff2` y `fraunces-latin-wght-italic.woff2`
-  - Copyright: `Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)`
-  - Texto completo de licencia junto a las fuentes: [`examples/tayrona-travel/desarrollo/assets/fonts/OFL-Fraunces.txt`](examples/tayrona-travel/desarrollo/assets/fonts/OFL-Fraunces.txt)
-- **Plus Jakarta Sans** (`@fontsource-variable/plus-jakarta-sans@5.3.0`): `plus-jakarta-sans-latin-wght-normal.woff2`
-  - Copyright: `Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)`
-  - Texto completo de licencia junto a las fuentes: [`examples/tayrona-travel/desarrollo/assets/fonts/OFL-Plus-Jakarta-Sans.txt`](examples/tayrona-travel/desarrollo/assets/fonts/OFL-Plus-Jakarta-Sans.txt)
+- **Licencia:** *Standard "No Charge" License* (`https://gsap.com/standard-license`, verificado `2026-11-29`; no es licencia MIT).
+- **Responsabilidad:** quien decida instalar o usar GSAP en un proyecto es responsable de revisar y aceptar los términos de su licencia oficial.
