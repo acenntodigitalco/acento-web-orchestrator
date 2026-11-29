@@ -1,6 +1,6 @@
 {
   "name": "acento-web-orchestrator",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Kit de agentes y master skills para sitios web de marketing. Este package.json solo expone scripts de verificación.",

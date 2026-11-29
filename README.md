@@ -10,7 +10,7 @@ Creado y compartido con la comunidad por **Acento Digital by Elkin De Ávila** �
 
 Muchos proyectos con agentes de IA terminan con diseños genéricos, código heredado (dependencias pesadas innecesarias), choques entre frameworks (por ejemplo mezclar Tailwind con Bootstrap o cargar reglas de WordPress en proyectos Astro) y sitios bonitos que **no posicionan ni convierten**.
 
-**Acento Web Orchestrator** organiza el trabajo en un **equipo de 5 agentes** y **10 Master Skills separadas por capas**, de modo que cada proyecto recibe **solo las skills que realmente necesita**, sin contradicciones ni relleno.
+**Acento Web Orchestrator** organiza el trabajo en un **equipo de 6 agentes** y **10 Master Skills separadas por capas**, de modo que cada proyecto recibe **solo las skills que realmente necesita**, sin contradicciones ni relleno.
 
 ---
 
@@ -35,7 +35,7 @@ Este kit está pensado para personas que desarrollan sitios web o están aprendi
 ## Instalación rápida
 
 Clona este repositorio y ejecuta el instalador en tu sistema operativo. Ofrece **dos modos**:
-1. **Kit completo (recomendado):** instala el orquestador, 4 subagentes, workflows (`/quiero-iniciar-proyecto`, `/unificar-skills`), plantillas y las 10 master skills.
+1. **Kit completo (recomendado):** instala el orquestador, 5 subagentes, workflows (`/quiero-iniciar-proyecto`, `/analizar-referencia`, `/unificar-skills`), plantillas y las 10 master skills.
 2. **Por perfil de stack:** copia únicamente las master skills necesarias dentro de `.agents/skills/` de un proyecto existente (`landing`, `astro`, `wordpress`, `woocommerce` o `bootstrap`).
 
 ### Multiplataforma (Node.js ≥ 18, sin dependencias externas)
@@ -108,25 +108,25 @@ Cada skill que se carga ocupa contexto del agente. Por eso cada proyecto recibe 
 
 | Skill | Caracteres | Tokens aprox. |
 |---|---:|---:|
-| `master-animaciones` | 15,322 | 3,831 |
+| `master-animaciones` | 17,405 | 4,352 |
 | `master-astro-dev` | 11,759 | 2,940 |
 | `master-bootstrap-5` | 9,564 | 2,391 |
 | `master-copywriting` | 26,997 | 6,750 |
 | `master-cro` | 16,849 | 4,213 |
-| `master-seo-tecnico` | 23,203 | 5,801 |
+| `master-seo-tecnico` | 23,356 | 5,839 |
 | `master-tracking` | 15,175 | 3,794 |
 | `master-ux-ui` | 15,630 | 3,908 |
 | `master-woocommerce` | 17,060 | 4,265 |
 | `master-wp-custom` | 17,770 | 4,443 |
-| **Total (10 skills)** | **169,329** | **42,333** |
+| **Total (10 skills)** | **171,565** | **42,892** |
 
 | Perfil | Skills | Caracteres | Tokens aprox. |
 |---|---:|---:|---:|
-| `landing` | 6 | 113,176 | 28,294 |
-| `astro` | 7 | 124,935 | 31,234 |
-| `wordpress` | 6 | 115,624 | 28,906 |
-| `woocommerce` | 6 | 105,687 | 26,422 |
-| `bootstrap` | 6 | 107,418 | 26,855 |
+| `landing` | 6 | 115,412 | 28,853 |
+| `astro` | 7 | 127,171 | 31,793 |
+| `wordpress` | 6 | 115,777 | 28,945 |
+| `woocommerce` | 6 | 105,840 | 26,460 |
+| `bootstrap` | 6 | 107,571 | 26,893 |
 
 ---
 
@@ -136,10 +136,12 @@ Cada skill que se carga ocupa contexto del agente. Por eso cada proyecto recibe 
 - **`auditor-skills` (solo lectura):** audita colecciones de skills para detectar duplicados y conflictos.
 - **`consolidador-skills` (solo lectura):** redacta master skills limpias desde una matriz aprobada.
 - **`analista-plantillas` (solo lectura):** convierte referencias visuales o plantillas compradas en especificaciones escritas **sin copiar código**.
-- **`validador-originalidad` (sandbox):** verifica antes de entregar que el código final es 100% original.
+- **`analista-referencias-web` (solo lectura + navegador):** visita sitios de referencia de animación o interacción (hasta 3 páginas por sitio, o en modo manual), mide su costo de rendimiento y traduce la idea a una **Versión Acento** ligera, accesible y propia.
+- **`validador-originalidad` (sandbox):** verifica antes de entregar que el código final es original y que ningún análisis `referencias/analisis/web-*.md` contiene código, clases ni IDs de terceros.
 
 ### Workflows disponibles
-- **`/quiero-iniciar-proyecto`**: entrevista por rondas, crea la carpeta del proyecto (`../<nombre>/`), genera `brief-proyecto.md`, `AGENTS.md`, `seo/palabras-clave.md`, `seo/datos-schema.md` y copia solo las master skills necesarias.
+- **`/quiero-iniciar-proyecto`**: entrevista por rondas (incluyendo referencias de diseño, animación y presupuesto de movimiento), crea la carpeta del proyecto (`../<nombre>/`), genera `brief-proyecto.md`, `AGENTS.md`, `seo/palabras-clave.md`, `seo/datos-schema.md` y copia solo las master skills necesarias.
+- **`/analizar-referencia`**: analiza una URL de referencia en cualquier momento del proyecto (con navegador o en modo manual), guarda `referencias/analisis/web-<slug>.md` y entrega un resumen de máximo 10 líneas.
 - **`/unificar-skills`** *(avanzado / ejemplo)*: muestra cómo se construyó el kit y permite auditar y consolidar nuevas skills que agregues en el futuro sin tocar los originales.
 
 ---
@@ -158,6 +160,41 @@ Puedes entregar como referencia el sitio que le gustó a tu cliente (archivos `.
 | 4. Verificación | `validador-originalidad` compara el código final contra la referencia y no se da por entregado sin veredicto `APROBADO`. |
 
 > **Nota legal:** inspirarse en la estructura y el estilo de un diseño es práctica habitual, pero copiar código, textos, imágenes o rasgos distintivos protegidos no lo es. Si usas una plantilla comprada, respeta su licencia y úsala solo como referencia.
+
+---
+
+## Referencias de animación (opcional)
+
+Con `/analizar-referencia <url>` (o en la ronda de referencias de `/quiero-iniciar-proyecto`) puedes analizar animaciones e interacciones de sitios que te gusten y traducir la idea a una **Versión Acento** ligera, medible y propia — enfocada en conversión y Core Web Vitals, sin copiar código, clases CSS, IDs, textos, activos ni identidad visual completa.
+
+Cada análisis se guarda en `referencias/analisis/web-<slug>.md` y las capturas o grabaciones temporales van a `referencias/analisis/_capturas/` (excluida en `.gitignore`).
+
+### Cómo habilitar el navegador en Antigravity
+
+Si quieres que el agente visite el sitio de referencia directamente (solo navegación, scroll y hover/clic de lectura; máximo 3 páginas por sitio):
+
+1. **Instala Node.js** y verifica que `npx` esté disponible en tu `PATH` (Antigravity lo usa para iniciar el servidor MCP de Chrome DevTools).
+2. **Abre Google Chrome 144 o superior** en la misma máquina local.
+   - **Recomendación:** usa un **perfil de Chrome limpio** (dedicado a pruebas, sin sesiones activas de correo, banca o paneles de clientes).
+3. **Activa la depuración remota:** abre `chrome://inspect/#remote-debugging` en Chrome y habilita la opción de permitir depuración remota para esa instancia.
+4. **Lanza el agente de navegador con `/browser <tarea>`** y acepta el aviso de permiso en Chrome (tienes 60 segundos).
+5. **Conserva las políticas por defecto:** no desactives la revisión de ejecución de JavaScript del navegador (por defecto pide revisión) ni relajes tus reglas de sitios permitidos o denegados.
+
+**Limitaciones documentadas oficialmente:**
+- Solo funciona en **espacios de trabajo locales** (no funciona en Remote-SSH, Dev Containers ni entornos remotos en la nube).
+- Solo admite **una sesión de navegador a la vez**.
+- **Usa el perfil activo de Chrome** (comparte cookies, sesiones y extensiones de ese perfil, de ahí la recomendación de usar un perfil limpio).
+
+> **Fuente:** [Antigravity Docs — Browser](https://antigravity.google/docs/ide/browser) (consultado el `2026-11-29`). Los requisitos, permisos y limitaciones dependen de la versión de Antigravity y de Chrome y pueden cambiar con futuras actualizaciones.
+
+### Modo manual (sin navegador o sitio bloqueado)
+
+Si el agente no tiene navegador habilitado en tu sesión, trabajas en un entorno remoto o el sitio de referencia no deja abrirse (bloqueo anti-bot, CAPTCHA o restricciones de acceso), puedes usar `/analizar-referencia` en **modo manual**:
+
+1. Guarda en `referencias/analisis/_capturas/` (carpeta ignorada por Git) unas **capturas de pantalla** de los estados clave o una **grabación corta de pantalla** del efecto que te gusta.
+2. *(Opcional)* Si quieres estimar el costo técnico, exporta un archivo desde la pestaña **Network** o **Performance** de Chrome DevTools y colócalo en la misma carpeta temporal.
+3. El agente analiza esos archivos con `analista-referencias-web` usando exactamente el mismo formato de salida (`referencias/analisis/web-<slug>.md`) y traduce el efecto a una **Versión Acento** ligera.
+4. **Nunca se pide ni se guarda el código fuente del sitio** (ni HTML, CSS, JS, shaders, textos o imágenes del sitio observado). Todo dato que no pueda verificarse con las capturas o trazas queda marcado como `no medido` o `no confirmado`.
 
 ---
 
