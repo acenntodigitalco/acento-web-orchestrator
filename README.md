@@ -22,6 +22,16 @@ Muchos proyectos con agentes de IA terminan con diseños genéricos, código her
 
 ---
 
+## Para quién es
+
+Este kit está pensado para personas que desarrollan sitios web o están aprendiendo a hacerlo con apoyo de agentes de IA:
+
+- Puedes leer, revisar y ajustar el código que genera el agente antes de publicarlo.
+- Instalas directamente en tu proyecto las dependencias o librerías que decidas usar (como Astro, plugins de WordPress o GSAP) y aceptas las licencias de cada una.
+- Buscas reglas claras de arquitectura, conversión, SEO técnico y rendimiento sin depender de plantillas cerradas ni código copiado.
+
+---
+
 ## Instalación rápida
 
 Clona este repositorio y ejecuta el instalador en tu sistema operativo. Ofrece **dos modos**:
@@ -98,7 +108,7 @@ Cada skill que se carga ocupa contexto del agente. Por eso cada proyecto recibe 
 
 | Skill | Caracteres | Tokens aprox. |
 |---|---:|---:|
-| `master-animaciones` | 15,123 | 3,781 |
+| `master-animaciones` | 15,322 | 3,831 |
 | `master-astro-dev` | 11,759 | 2,940 |
 | `master-bootstrap-5` | 9,564 | 2,391 |
 | `master-copywriting` | 26,997 | 6,750 |
@@ -108,12 +118,12 @@ Cada skill que se carga ocupa contexto del agente. Por eso cada proyecto recibe 
 | `master-ux-ui` | 15,630 | 3,908 |
 | `master-woocommerce` | 17,060 | 4,265 |
 | `master-wp-custom` | 17,770 | 4,443 |
-| **Total (10 skills)** | **169,130** | **42,283** |
+| **Total (10 skills)** | **169,329** | **42,333** |
 
 | Perfil | Skills | Caracteres | Tokens aprox. |
 |---|---:|---:|---:|
-| `landing` | 6 | 112,977 | 28,245 |
-| `astro` | 7 | 124,736 | 31,184 |
+| `landing` | 6 | 113,176 | 28,294 |
+| `astro` | 7 | 124,935 | 31,234 |
 | `wordpress` | 6 | 115,624 | 28,906 |
 | `woocommerce` | 6 | 105,687 | 26,422 |
 | `bootstrap` | 6 | 107,418 | 26,855 |
@@ -163,30 +173,18 @@ Al construir un sitio web público con este sistema, obtienes por defecto:
 
 ---
 
-## Ejemplos de demostración incluidos (`examples/`)
+## Prompts de ejemplo
 
-Incluimos dos proyectos de demostración generados con este sistema (marcas y datos de negocio ficticios, marcados `[DEMO]`) y sus **prompts listos para replicar** en [`examples/prompts/`](examples/prompts/):
+En [`examples/prompts/`](examples/prompts/) tienes dos prompts genéricos listos para copiar y adaptar tras instalar el kit y ejecutar `/quiero-iniciar-proyecto`:
 
-### Ejemplo 1 — One-Page Landing HTML5 + GSAP (`examples/tayrona-travel/`)
-- **Prompt replicable:** [`01-landing-html-whatsapp.md`](examples/prompts/01-landing-html-whatsapp.md)
-- **Stack:** HTML5 + CSS3 moderno (OKLCH, Container Queries, `@starting-style`, `<details>`, `<dialog>`) + Vanilla JS (sin jQuery) + GSAP ScrollTrigger.
-- **Incluye:** landing enfocada 100% en WhatsApp (armador de mensaje en 3 toques), artículo de blog SEO/GEO, `robots.txt`, `sitemap.xml`, `tracking.js` (Consent Mode v2 + `dataLayer`) y 4 imágenes WebP optimizadas (ilustraciones generadas con IA; ver [su aviso de origen](examples/tayrona-travel/README.md)).
-- **Probar localmente:**
-  ```bash
-  python -m http.server 8080 --directory examples/tayrona-travel/desarrollo
-  ```
+- **[`01-landing-html-whatsapp.md`](examples/prompts/01-landing-html-whatsapp.md):** One-Page Landing HTML5 + CSS3 moderno + JavaScript nativo enfocada en conversión por WhatsApp, con SEO/GEO y Consent Mode v2.
+- **[`02-wordpress-block-theme.md`](examples/prompts/02-wordpress-block-theme.md):** WordPress Block Theme 100% nativo en Gutenberg (`theme.json` v3, bloque propio con Interactivity API, formulario REST API y referencia visual opcional).
 
-### Ejemplo 2 — WordPress Block Theme Nativo desde Cero (`examples/albor-odontologia-wp/`)
-- **Demo en vivo:** **[stellar-red-wallaby-67.hostingersite.com](https://stellar-red-wallaby-67.hostingersite.com/)** *(entorno WordPress activo en Hostinger para ver el tema funcionando en directo)*
-- **Prompt replicable:** [`02-wordpress-block-theme.md`](examples/prompts/02-wordpress-block-theme.md)
-- **Stack:** WordPress Block Theme 100% nativo en Gutenberg (`theme.json` v3, `templates/*.html`, `parts/*.html`, `patterns/*.php`), sin constructores pesados ni jQuery.
-- **Qué demuestra en producción real:**
-  - **Diseño original desde una plantilla de referencia:** construido desde cero tras analizar una plantilla de terceros con `analista-plantillas` y certificado con `validador-originalidad` (`APROBADO`, 0 clases ni código copiado; la plantilla original no se incluye en este repositorio).
-  - **6 vistas completas:** Portada, Quiénes somos, Servicios, Blog (con `core/query` e imagen destacada nativa), Post individual y Contacto.
-  - **Bloque Gutenberg propio (`apiVersion: 3` + Interactivity API):** selector interactivo *Orientador de Valoración Dental* con renderizado SSR (`wp_interactivity_state`) e `importmap` nativo sin requerir `npm build`.
-  - **Formulario CRO + REST API:** endpoint `POST /wp-json/albor/v1/valoracion` con `WP_REST_Controller`, nonce anti-CSRF, almacenamiento privado en WP Admin y evento `generate_lead` disparado únicamente tras confirmación HTTP `201`.
-  - **SEO técnico 2026:** JSON-LD `@graph` (`Dentist`, `BreadcrumbList`, `Article` + `Person`) y filtro `robots_txt` enlazado a `/wp-sitemap.xml`.
-- **Cómo instalar este tema en tu propio WordPress:** comprime la carpeta `examples/albor-odontologia-wp/desarrollo/albor-odontologia` en un `.zip` y súbela desde **Apariencia → Temas → Añadir nuevo tema → Subir tema** (al activarlo, crea automáticamente las páginas demo de ejemplo).
+---
+
+## Proyectos hechos con el kit
+
+En esta sección se irán añadiendo sitios reales construidos con **Acento Web Orchestrator** junto a su enlace público, únicamente cuando se cuente con permiso explícito de cada cliente.
 
 ---
 
@@ -195,7 +193,7 @@ Incluimos dos proyectos de demostración generados con este sistema (marcas y da
 Este repositorio se publica bajo licencia **MIT** ([LICENSE](LICENSE)).
 
 Las master skills adaptan e integran prácticas de varios repositorios open-source de la comunidad. Consulta:
-- [CREDITS.md](CREDITS.md) para la atribución específica por repositorio y autor, y el aviso sobre el origen de las imágenes de demostración.
+- [CREDITS.md](CREDITS.md) para la atribución específica por repositorio y autor.
 - [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) para la tabla completa de fuentes, licencias (SPDX), avisos de copyright, textos de licencia y fuentes pendientes de verificación o decisión.
 
 Desarrollado y compartido por **Acento Digital by Elkin De Ávila**.
