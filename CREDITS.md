@@ -14,3 +14,10 @@ Agradecemos a todos los autores y equipos que mantienen guías abiertas sobre:
 - **Animaciones Web:** Web Animations API (WAAPI), CSS Motion y GSAP ScrollTrigger.
 
 Si deseas proponer mejoras, reportar un error técnico o sumar un nuevo perfil al instalador, abre un *Issue* o *Pull Request* en este repositorio.
+
+## Imágenes del ejemplo
+
+- Las imágenes de `examples/tayrona-travel/desarrollo/assets/img/` se generaron con IA (Gemini) durante una prueba del kit y son solo ilustrativas.
+- "Tayrona Travel" es una marca ficticia. Los datos de contacto, los precios y el número de WhatsApp (`573000000000`) son de demostración.
+- Las imágenes no son fotografías reales del Parque Tayrona ni de los servicios descritos, y no deben presentarse como tales.
+- La licencia MIT del repositorio cubre el código y los textos. Las imágenes se incluyen únicamente como material de demostración. Quien las reutilice comercialmente debe revisar los términos de uso de la herramienta que las generó.

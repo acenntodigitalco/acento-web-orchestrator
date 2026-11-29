@@ -10,7 +10,7 @@ Este archivo se carga como contexto base al abrir el orquestador en Antigravity 
 | Comando | Qué hace |
 |---|---|
 | `/quiero-iniciar-proyecto` | Entrevista de arranque por rondas, crea la carpeta del proyecto hermano (`../<nombre>/`), genera `brief-proyecto.md`, `AGENTS.md`, `seo/` y copia solo las master skills necesarias |
-| `/unificar-skills` | Audita tu colección propia de skills en modo solo lectura, genera una matriz de coincidencias y, tras tu aprobación, consolida nuevas master skills |
+| `/unificar-skills` *(avanzado)* | Audita tu colección propia de skills en modo solo lectura, genera una matriz de coincidencias y, tras tu aprobación, consolida nuevas master skills |
 
 ## Equipo de agentes
 | Agente | Rol | Tipo |

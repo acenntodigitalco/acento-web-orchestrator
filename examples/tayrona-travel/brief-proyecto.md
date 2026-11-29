@@ -3,7 +3,7 @@
 Fecha de creación: 2026-11-23
 Estado: en desarrollo (proyecto piloto / prueba integral)
 
-> **Nota sobre datos `[DEMO]`:** Los servicios, precios, horarios, logística de recogida/retorno y número de WhatsApp (`+57 300 000 0000`) son **datos reales provistos en el arranque**. Los datos legales, dirección exacta, correo, redes sociales y métricas de prueba social marcados con `[DEMO]` son ficticios para esta prueba y deben reemplazarse antes de salir a producción real.
+> **Nota sobre datos `[DEMO]`:** Los servicios, precios, horarios, logística de recogida/retorno y número de WhatsApp (`+57 300 000 0000`) son **datos de demostración**: "Tayrona Travel" es una marca ficticia y no corresponde a un negocio real. Los datos legales, dirección exacta, correo, redes sociales y métricas de prueba social marcados con `[DEMO]` son ficticios para esta prueba y deben reemplazarse antes de salir a producción real.
 
 ## 1. Resumen
 - **Tecnología:** HTML5 + CSS3 moderno + JavaScript nativo (Vanilla JS, **sin jQuery**) + GSAP ScrollTrigger
@@ -61,7 +61,7 @@ Estado: en desarrollo (proyecto piloto / prueba integral)
 ## 6. Materiales y referencias
 - **Entregados por el cliente:** Ninguno (proyecto piloto).
 - **Plantillas de terceros (solo referencia):** Ninguna — diseño y código 100% originales desde cero.
-- **Imágenes:** 4 fotografías editoriales generadas a medida y optimizadas en WebP (`hero-tayrona.webp`, `cabanas-camping-tayrona.webp`, `cartagena-isla-baru.webp`, `sendero-tayrona-blog.webp`).
+- **Imágenes:** 4 imágenes ilustrativas generadas con IA (Gemini), no fotografías reales, optimizadas en WebP (`hero-tayrona.webp`, `cabanas-camping-tayrona.webp`, `cartagena-isla-baru.webp`, `sendero-tayrona-blog.webp`).
 - **Competencia o inspiración:** Posicionamiento diferenciado frente a agencias genéricas de Santa Marta (claridad total en precios y logística de retorno en El Rodadero).
 
 ## 7. Entrega

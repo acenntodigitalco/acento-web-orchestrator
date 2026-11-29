@@ -1,0 +1,24 @@
+# Changelog
+
+Todos los cambios relevantes de este proyecto se documentan aquí.
+El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado es [SemVer](https://semver.org/lang/es/).
+
+## [0.2.0] - 2026-11-29
+
+### Added
+- `tests/no-local-paths.test.mjs`: falla si el repo contiene rutas locales del autor.
+- `tests/skills-lint.test.mjs`: valida el frontmatter (`name` igual a la carpeta, `description` no vacía y de máximo 1024 caracteres) y las cinco secciones obligatorias de cada master skill.
+- `scripts/skill-sizes.mjs`: estima caracteres y tokens (caracteres / 4) por skill y por perfil.
+- `package.json` mínimo (sin dependencias) con los scripts `test` y `skill-sizes`.
+- `VERSION` y este `CHANGELOG.md`.
+- `README.md`: secciones "Qué cubre y qué no" y "Costo de contexto (estimación)".
+- `examples/tayrona-travel/README.md` y sección "Imágenes del ejemplo" en `CREDITS.md`: las imágenes se generaron con IA (Gemini) y la marca es ficticia.
+
+### Changed
+- Los workflows usan `/` como separador y ya no mencionan la carpeta local del autor.
+- La "carpeta de proyectos" tiene valor por defecto `../`; `/quiero-iniciar-proyecto` pregunta una vez, en la Ronda 1, si se usa otra ruta.
+- `/quiero-iniciar-proyecto`: las skills se copian solo desde `./master-skills/`.
+- `/unificar-skills` se marca como "[Avanzado / ejemplo]", pregunta la ruta de la colección en el paso 0 sin asumir ninguna y limita su alcance a la carpeta de trabajo del orquestador. Se marca "(avanzado)" en `README.md` y `AGENTS.md`.
+- `install.ps1`: los ejemplos usan `C:\ruta\a\tu-proyecto`.
+- Ejemplo Tayrona Travel: los textos `alt` describen las imágenes como ilustraciones generadas con IA, y `brief-proyecto.md` ya no habla de datos reales ni de fotografías.
+- `docs/auditoria/baseline.md`: se reemplazaron las rutas literales por descripciones para que el test de rutas pase, y se marcaron los defectos como corregidos.

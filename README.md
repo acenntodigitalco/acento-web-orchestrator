@@ -14,6 +14,14 @@ Muchos proyectos con agentes de IA terminan con diseños genéricos, código her
 
 ---
 
+## Qué cubre y qué no
+
+**Cubre:** sitios de marketing, landings, blogs, sitios corporativos, WordPress, WooCommerce y Astro orientados a conversión, rendimiento y SEO/GEO.
+
+**No cubre:** aplicaciones con backend propio ni SaaS (paneles de administración, lógica de negocio con base de datos propia, autenticación de usuarios a medida). Si tu proyecto es de ese tipo, estas skills no están pensadas para él.
+
+---
+
 ## Instalación rápida
 
 Clona este repositorio y ejecuta el instalador en tu sistema operativo. Ofrece **dos modos**:
@@ -76,6 +84,34 @@ node install.mjs --mode=profile --profile=woocommerce --target=./mi-tienda
 
 ---
 
+## Costo de contexto (estimación)
+
+Cada skill que se carga ocupa contexto del agente. Por eso cada proyecto recibe solo las de su perfil. Las cifras se calculan con `node scripts/skill-sizes.mjs` y son una **estimación**: tokens aproximados = caracteres / 4, no un tokenizador real. Cada skill incluye su carpeta completa (por ejemplo, `references/` en `master-copywriting`).
+
+| Skill | Caracteres | Tokens aprox. |
+|---|---:|---:|
+| `master-animaciones` | 14,241 | 3,561 |
+| `master-astro-dev` | 11,759 | 2,940 |
+| `master-bootstrap-5` | 9,564 | 2,391 |
+| `master-copywriting` | 26,997 | 6,750 |
+| `master-cro` | 16,849 | 4,213 |
+| `master-seo-tecnico` | 19,420 | 4,855 |
+| `master-tracking` | 15,175 | 3,794 |
+| `master-ux-ui` | 15,630 | 3,908 |
+| `master-woocommerce` | 17,060 | 4,265 |
+| `master-wp-custom` | 17,770 | 4,443 |
+| **Total (10 skills)** | **164,465** | **41,117** |
+
+| Perfil | Skills | Caracteres | Tokens aprox. |
+|---|---:|---:|---:|
+| `landing` | 6 | 108,312 | 27,078 |
+| `astro` | 7 | 120,071 | 30,018 |
+| `wordpress` | 6 | 111,841 | 27,961 |
+| `woocommerce` | 6 | 101,904 | 25,476 |
+| `bootstrap` | 6 | 103,635 | 25,909 |
+
+---
+
 ## Equipo de agentes y workflows incluidos
 
 - **`orquestador-web` (principal):** dirige la entrevista de arranque en rondas cortas, crea la estructura del proyecto y coordina a los subagentes.
@@ -86,7 +122,7 @@ node install.mjs --mode=profile --profile=woocommerce --target=./mi-tienda
 
 ### Workflows disponibles
 - **`/quiero-iniciar-proyecto`**: entrevista por rondas, crea la carpeta del proyecto (`../<nombre>/`), genera `brief-proyecto.md`, `AGENTS.md`, `seo/palabras-clave.md`, `seo/datos-schema.md` y copia solo las master skills necesarias.
-- **`/unificar-skills`**: permite auditar y consolidar nuevas skills que agregues en el futuro sin tocar los originales.
+- **`/unificar-skills`** *(avanzado / ejemplo)*: muestra cómo se construyó el kit y permite auditar y consolidar nuevas skills que agregues en el futuro sin tocar los originales.
 
 ---
 
@@ -119,14 +155,14 @@ Al construir un sitio web público con este sistema, obtienes por defecto:
 
 ---
 
-## Ejemplos reales incluidos (`examples/`)
+## Ejemplos de demostración incluidos (`examples/`)
 
-Incluimos dos proyectos reales generados con este sistema (con datos de negocio `[DEMO]`) y sus **prompts listos para replicar** en [`examples/prompts/`](examples/prompts/):
+Incluimos dos proyectos de demostración generados con este sistema (marcas y datos de negocio ficticios, marcados `[DEMO]`) y sus **prompts listos para replicar** en [`examples/prompts/`](examples/prompts/):
 
 ### Ejemplo 1 — One-Page Landing HTML5 + GSAP (`examples/tayrona-travel/`)
 - **Prompt replicable:** [`01-landing-html-whatsapp.md`](examples/prompts/01-landing-html-whatsapp.md)
 - **Stack:** HTML5 + CSS3 moderno (OKLCH, Container Queries, `@starting-style`, `<details>`, `<dialog>`) + Vanilla JS (sin jQuery) + GSAP ScrollTrigger.
-- **Incluye:** landing enfocada 100% en WhatsApp (armador de mensaje en 3 toques), artículo de blog SEO/GEO, `robots.txt`, `sitemap.xml`, `tracking.js` (Consent Mode v2 + `dataLayer`) y 4 imágenes WebP optimizadas.
+- **Incluye:** landing enfocada 100% en WhatsApp (armador de mensaje en 3 toques), artículo de blog SEO/GEO, `robots.txt`, `sitemap.xml`, `tracking.js` (Consent Mode v2 + `dataLayer`) y 4 imágenes WebP optimizadas (ilustraciones generadas con IA; ver [su aviso de origen](examples/tayrona-travel/README.md)).
 - **Probar localmente:**
   ```bash
   python -m http.server 8080 --directory examples/tayrona-travel/desarrollo

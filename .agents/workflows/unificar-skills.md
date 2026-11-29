@@ -1,8 +1,10 @@
 ---
-description: Audita la colección de skills, genera la matriz de coincidencias (Fase 1) y, solo tras aprobación, crea las master skills (Fase 2).
+description: "[Avanzado / ejemplo] Audita la colección de skills, genera la matriz de coincidencias (Fase 1) y, solo tras aprobación, crea las master skills (Fase 2)."
 ---
 
 # /unificar-skills
+
+> **[Avanzado / ejemplo]** Este workflow muestra cómo se construyó el kit. Sirve para auditar y consolidar tu propia colección de skills. No es necesario para usar las master skills.
 
 Actúa como Arquitecto de Agentes IA y Desarrollador Web Senior en UX/UI, WordPress personalizado, WooCommerce y Astro. Trabaja en 2 fases con una pausa obligatoria entre ambas.
 
@@ -11,11 +13,13 @@ Actúa como Arquitecto de Agentes IA y Desarrollador Web Senior en UX/UI, WordPr
 - Al terminar la Fase 1, DETENTE y espera mi aprobación. No empieces la Fase 2 por tu cuenta.
 
 ## Paso 0. Datos de entrada
-La raíz del workspace es `./`. Aquí viven el orquestador y las skills originales, cada skill en su propia subcarpeta.
+Antes de hacer nada, pregunta: "¿En qué ruta está tu colección de skills originales?". No asumas ninguna ruta por defecto; si el usuario no la da, detente y espera. Cada skill debe estar en su propia subcarpeta de esa ruta.
+
+La raíz de trabajo del orquestador es `./`. Las salidas se escriben ahí, nunca dentro de la colección original.
 
 **Carpetas reservadas del orquestador (NO son skills, no las audites):** `.agents`, `_templates`, `_prompts`, `_auditoria`, `master-skills`.
 
-**Skills originales:** todas las demás subcarpetas de la raíz. Si no te dije otra ruta, usa esas. Pregunta también si quiero solo las 4 categorías base o también las opcionales.
+**Skills originales:** las subcarpetas de la ruta que indique el usuario. Pregunta también si quiero solo las 4 categorías base o también las opcionales.
 
 **Salidas** (siempre dentro de la raíz, nunca dentro de una carpeta de skill original):
 - `_auditoria/inventario-skills.md`
