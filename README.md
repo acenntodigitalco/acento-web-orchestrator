@@ -161,6 +161,19 @@ Puedes entregar como referencia el sitio que le gustó a tu cliente (archivos `.
 
 ---
 
+## Referencias de animación (opcional)
+
+### Modo manual (sin navegador o sitio bloqueado)
+
+Si el agente no tiene navegador habilitado en tu sesión, trabajas en un entorno remoto o el sitio de referencia no deja abrirse (bloqueo anti-bot, CAPTCHA o restricciones de acceso), puedes usar `/analizar-referencia` en **modo manual**:
+
+1. Guarda en `referencias/analisis/_capturas/` (carpeta ignorada por Git) unas **capturas de pantalla** de los estados clave o una **grabación corta de pantalla** del efecto que te gusta.
+2. *(Opcional)* Si quieres estimar el costo técnico, exporta un archivo desde la pestaña **Network** o **Performance** de Chrome DevTools y colócalo en la misma carpeta temporal.
+3. El agente analiza esos archivos con `analista-referencias-web` usando exactamente el mismo formato de salida (`referencias/analisis/web-<slug>.md`) y traduce el efecto a una **Versión Acento** ligera.
+4. **Nunca se pide ni se guarda el código fuente del sitio** (ni HTML, CSS, JS, shaders, textos o imágenes del sitio observado). Todo dato que no pueda verificarse con las capturas o trazas queda marcado como `no medido` o `no confirmado`.
+
+---
+
 ## Qué resultados concretos puedes esperar en cada proyecto
 
 Al construir un sitio web público con este sistema, obtienes por defecto:

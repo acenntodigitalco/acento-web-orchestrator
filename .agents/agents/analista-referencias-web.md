@@ -45,6 +45,12 @@ Observas sitios web de referencia y traduces una animación o interacción concr
    - ¿El contenido sigue visible si falla JavaScript?
    - ¿Respeta `prefers-reduced-motion: reduce`?
 
+# Modo manual (sin navegador o sitio bloqueado)
+Si no hay navegador disponible en la sesión o el sitio impide abrirse:
+1. Analiza las capturas de pantalla o grabación corta aportadas por el autor en `referencias/analisis/_capturas/` y, si las entregó, las exportaciones de la pestaña **Network** o **Performance** de Chrome DevTools.
+2. **Nunca pidas ni guardes el código fuente del sitio** (HTML, CSS, JS, shaders ni archivos de activos).
+3. Entrega exactamente el mismo informe de 8 secciones (`Modo de análisis: manual`). Todo dato que no conste en las capturas, grabación o exportaciones de DevTools se marca `no medido`, `probable`, `no confirmado` o `no comprobado` sin inventar cifras ni librerías.
+
 # Qué NO puedes incluir en la salida (prohibido)
 - Fragmentos de código del sitio (HTML, CSS, JS, shaders, JSON o SVG copiado).
 - Nombres de clases CSS, IDs HTML, atributos `data-*` o nombres de variables/funciones propios del sitio.

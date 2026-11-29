@@ -139,6 +139,7 @@ Copia cada carpeta completa (incluyendo `references/` si existe) desde `./master
 - Mueve o copia los materiales que el usuario indique a `referencias/`. Las plantillas compradas van en `referencias/plantillas-terceros/` y nunca dentro de `desarrollo/`.
 - Si hay plantillas, delega a `analista-plantillas` una por una (en paralelo si son varias) y guarda cada especificación en `referencias/analisis/<plantilla>.md`.
 - Si hay URLs de referencia en la Ronda 6 (hasta 5), delega en `analista-referencias-web` (**en paralelo, máximo 3 a la vez**; si son 4 o 5, procesa el resto en un segundo lote) entregándole por cada URL qué le gusta al autor, en qué sección ocurre, para qué página es, el objetivo de conversión y el presupuesto de animación. Guarda cada resultado en `referencias/analisis/web-<slug>.md` usando `_templates/analisis-referencia.md.tpl`.
+- **Si no hay navegador disponible o algún sitio no deja abrirse:** aplica el **modo manual** (igual que en `/analizar-referencia`): pide al autor capturas o una grabación de pantalla del efecto —y, opcionalmente, un archivo exportado de la pestaña Network o Performance de Chrome DevTools— dentro de `referencias/analisis/_capturas/` y analízalos con el mismo formato de salida. Nunca se pide ni se guarda el código fuente del sitio.
 - Consolida en `brief-proyecto.md` la sección **"Referencias de animación"** indicando qué animaciones entran, en qué páginas, con qué presupuesto y la ruta a cada `referencias/analisis/web-<slug>.md`.
 
 ### Si se sube a GitHub
