@@ -1,5 +1,7 @@
 # Baseline de Diagnóstico — Auditoría v0.2
 
+> Registro histórico de la auditoría inicial. Las carpetas `examples/tayrona-travel` y `examples/albor-odontologia-wp` fueron eliminadas en v0.2.0.
+
 - **Fecha de ejecución:** 2026-11-28
 - **Repositorio:** `acento-web-orchestrator` (`origin: https://github.com/acenntodigitalco/acento-web-orchestrator.git`)
 - **Rama de trabajo:** `fix/auditoria-v0.2` (creada desde `main` en commit `41e84cb`)
