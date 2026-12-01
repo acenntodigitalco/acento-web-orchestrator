@@ -160,6 +160,19 @@ test("quiero-iniciar-proyecto.md integra descubrimiento-cliente, modos y base-de
 test("plantillas de estrategia, SEO y copy existen con su leyenda y secciones obligatorias", () => {
   const templates = [
     {
+      file: "objetivos-kpis.md.tpl",
+      tokens: [
+        "[confirmado]",
+        "[inferido]",
+        "[pendiente]",
+        "[por confirmar con el cliente]",
+        "## 1. Objetivos de negocio del sitio",
+        "## 2. Tabla de KPIs y medición",
+        "## 3. Criterios de atribución y conteo",
+        "## 4. Riesgos y datos faltantes"
+      ]
+    },
+    {
       file: "sitemap.md.tpl",
       tokens: [
         "[confirmado]",
@@ -199,6 +212,20 @@ test("plantillas de estrategia, SEO y copy existen con su leyenda y secciones ob
         "## 2. Asignación por página (sin canibalización)",
         "## 3. Metadatos propuestos",
         "## 4. Pendientes y observaciones SEO"
+      ]
+    },
+    {
+      file: "analisis-competencia.md.tpl",
+      tokens: [
+        "[confirmado]",
+        "[inferido]",
+        "[pendiente]",
+        "[por confirmar con el cliente]",
+        "8 palabras",
+        "## 1. Alcance y método de observación",
+        "## 2. Análisis estructural por URL competidora",
+        "## 3. Síntesis de oportunidades para el cliente",
+        "## 4. Limitaciones y datos faltantes"
       ]
     },
     {

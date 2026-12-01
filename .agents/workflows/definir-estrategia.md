@@ -23,7 +23,7 @@ Recuerda al subagente que trabaja en solo lectura, que no inventa datos y que de
 
 ## Paso 3. Escribir los tres archivos en `estrategia/`
 Con lo devuelto por `estratega-ia`, escribe en el proyecto activo usando `/` en todas las rutas:
-1. `estrategia/objetivos-kpis.md`: objetivos de negocio, KPIs con definición operativa, método exacto de medición y metas reales (o `[pendiente]`).
+1. `estrategia/objetivos-kpis.md`: usando exactamente la estructura de `_templates/objetivos-kpis.md.tpl` y conservando su leyenda de etiquetas, con objetivos de negocio, KPIs con definición operativa, método exacto de medición y metas reales (o `[pendiente]`).
 2. `estrategia/sitemap.md`: usando exactamente la estructura de `_templates/sitemap.md.tpl` y conservando su leyenda de etiquetas.
 3. `estrategia/flujo-conversion.md`: usando exactamente la estructura de `_templates/flujo-conversion.md.tpl`, con recorridos por segmento, CTAs, formularios, CRM y eventos `snake_case` coherentes con `master-tracking`.
 

@@ -41,7 +41,7 @@ Recuerda al subagente las reglas estrictas:
 ## Paso 4. Escribir los tres archivos finales
 Con los borradores devueltos, escribe usando `/` en todas las rutas:
 1. `seo/mapa-palabras-clave.md` usando `_templates/mapa-palabras-clave.md.tpl` (verificando que ninguna palabra principal se repita entre dos páginas y conservando `"volumen no verificado"` si no hubo herramienta).
-2. `seo/analisis-competencia.md` (verificando cero citas mayores a 8 palabras seguidas y cero textos pegados de terceros).
+2. `seo/analisis-competencia.md` usando `_templates/analisis-competencia.md.tpl` (conservando su leyenda de etiquetas y verificando cero citas mayores a 8 palabras seguidas y cero textos pegados de terceros).
 3. `contenido/copy-por-pagina.md` usando `_templates/copy-por-pagina.md.tpl`, con guía de voz/palabras sí-no, idioma original/versiones, secciones completas por página, microcopy de formularios, enlaces internos, preguntas frecuentes reales (`FAQPage` opcional solo si visible tal cual) y tabla consolidada de `[por confirmar con el cliente]`.
 
 Actualiza `Contenido` a `en curso` en `brief-proyecto.md` (`## 10. Fases y aprobaciones`).

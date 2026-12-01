@@ -181,9 +181,11 @@ test("instalación limpia en modo full", () => {
       ".agents/workflows/definir-copys.md",
       ".agents/workflows/estado-proyecto.md",
       "_templates/empresa.md.tpl",
+      "_templates/objetivos-kpis.md.tpl",
       "_templates/sitemap.md.tpl",
       "_templates/flujo-conversion.md.tpl",
       "_templates/mapa-palabras-clave.md.tpl",
+      "_templates/analisis-competencia.md.tpl",
       "_templates/copy-por-pagina.md.tpl"
     ]) {
       assert.ok(fs.existsSync(path.join(tmp, expected)), `falta ${expected}`);
