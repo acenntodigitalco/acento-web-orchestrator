@@ -9,7 +9,9 @@ Este archivo se carga como contexto base al abrir el orquestador en Antigravity 
 ## Comandos disponibles (workflows en `.agents/workflows/`)
 | Comando | Qué hace |
 |---|---|
-| `/quiero-iniciar-proyecto` | Entrevista de arranque por rondas, crea la carpeta del proyecto hermano (`../<nombre>/`), genera `brief-proyecto.md`, `AGENTS.md`, `seo/` y copia solo las master skills necesarias |
+| `/quiero-iniciar-proyecto` | Entrevista de arranque por rondas (incluye `/descubrimiento-cliente`), crea la carpeta del proyecto hermano (`../<nombre>/`), genera `base-de-verdad/empresa.md`, `brief-proyecto.md`, `AGENTS.md`, `seo/` y copia solo las master skills necesarias |
+| `/descubrimiento-cliente` | Entrevista de descubrimiento de negocio en dos niveles, delega el análisis en `analista-negocio` y construye `base-de-verdad/empresa.md` con aprobación obligatoria |
+| `/actualizar-base-de-verdad` | Actualiza un dato en `base-de-verdad/empresa.md` con estado y fuente, registra el historial y lista qué archivos del proyecto podrían quedar desactualizados |
 | `/analizar-referencia` | Analiza una URL de referencia de animación o interacción con `analista-referencias-web` (o en modo manual), guarda `referencias/analisis/web-<slug>.md` y entrega un resumen breve |
 | `/unificar-skills` *(avanzado)* | Audita tu colección propia de skills en modo solo lectura, genera una matriz de coincidencias y, tras tu aprobación, consolida nuevas master skills |
 
@@ -17,6 +19,7 @@ Este archivo se carga como contexto base al abrir el orquestador en Antigravity 
 | Agente | Rol | Tipo |
 |---|---|---|
 | `orquestador-web` | Dirige la conversación, hace las preguntas, escribe archivos y coordina | Principal |
+| `analista-negocio` | Analiza respuestas de descubrimiento y material del cliente para proponer propuesta de valor, segmentos, competencia y afirmaciones por confirmar sin inventar datos | Subagente (solo lectura) |
 | `auditor-skills` | Lee skills de una categoría y devuelve coincidencias, conflictos y reglas únicas | Subagente (solo lectura) |
 | `consolidador-skills` | Redacta el borrador de una master skill a partir de la matriz aprobada | Subagente (solo lectura) |
 | `analista-plantillas` | Convierte una plantilla HTML de referencia en una especificación escrita SIN copiar código | Subagente (solo lectura) |
@@ -32,4 +35,4 @@ Los subagentes no invocan a otros subagentes. Solo el orquestador delega.
 4. **Skills mínimas por proyecto.** A cada proyecto solo se copian las master skills que realmente necesita (nunca mezclar Tailwind con Bootstrap ni cargar frameworks innecesarios).
 5. **SEO técnico automático.** Todo proyecto web público debe generar siempre `robots.txt` (RFC 9309), `sitemap.xml` limpio y Schema.org JSON-LD `@graph` vigente sin esperar a que el usuario lo pida.
 6. **Rutas portables.** El orquestador corre desde su propia carpeta de trabajo (`./`) donde viven `.agents/`, `_templates/`, `_prompts/` y `master-skills/`. Usa siempre `/` como separador; el agente lo adapta a tu sistema operativo. La **carpeta de proyectos** es donde se crean los proyectos nuevos y su valor por defecto es `../` (cada proyecto queda como carpeta hermana en `../<nombre-del-proyecto>/`). El usuario puede elegir otra ruta en la Ronda 1 de `/quiero-iniciar-proyecto`. Nunca se tocan otros proyectos existentes.
-7. **Datos del cliente.** Toda información de contacto, ubicación y entidad legal se guarda una sola vez en `brief-proyecto.md` y de ahí se reutiliza para Schema.org, textos legales y footer.
+7. **Base de verdad.** Los datos de contacto, ubicación y entidad legal (junto con la información del negocio) se guardan una sola vez en `base-de-verdad/empresa.md`. De ahí se reutilizan para Schema.org, textos legales, footer y copy. Nunca se inventan datos (todo va marcado `[confirmado]`, `[inferido]` o `[pendiente]` con su fuente) y solo se cambian con `/actualizar-base-de-verdad`.
