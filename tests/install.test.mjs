@@ -173,9 +173,18 @@ test("instalación limpia en modo full", () => {
       "master-skills",
       ".acento-manifest.json",
       ".agents/agents/analista-negocio.md",
+      ".agents/agents/estratega-ia.md",
+      ".agents/agents/redactor-seo-copy.md",
       ".agents/workflows/descubrimiento-cliente.md",
       ".agents/workflows/actualizar-base-de-verdad.md",
-      "_templates/empresa.md.tpl"
+      ".agents/workflows/definir-estrategia.md",
+      ".agents/workflows/definir-copys.md",
+      ".agents/workflows/estado-proyecto.md",
+      "_templates/empresa.md.tpl",
+      "_templates/sitemap.md.tpl",
+      "_templates/flujo-conversion.md.tpl",
+      "_templates/mapa-palabras-clave.md.tpl",
+      "_templates/copy-por-pagina.md.tpl"
     ]) {
       assert.ok(fs.existsSync(path.join(tmp, expected)), `falta ${expected}`);
     }
