@@ -10,7 +10,7 @@ Creado y compartido con la comunidad por **Acento Digital by Elkin De Ávila** �
 
 Muchos proyectos con agentes de IA terminan con diseños genéricos, código heredado (dependencias pesadas innecesarias), choques entre frameworks (por ejemplo mezclar Tailwind con Bootstrap o cargar reglas de WordPress en proyectos Astro) y sitios bonitos que **no posicionan ni convierten**.
 
-**Acento Web Orchestrator** organiza el trabajo en un **equipo de 6 agentes** y **10 Master Skills separadas por capas**, de modo que cada proyecto recibe **solo las skills que realmente necesita**, sin contradicciones ni relleno.
+**Acento Web Orchestrator** organiza el trabajo en un **equipo de 7 agentes** (1 orquestador principal y 6 subagentes) y **10 Master Skills separadas por capas**, de modo que cada proyecto recibe **solo las skills que realmente necesita**, sin contradicciones ni relleno.
 
 ---
 
@@ -35,7 +35,7 @@ Este kit está pensado para personas que desarrollan sitios web o están aprendi
 ## Instalación rápida
 
 Clona este repositorio y ejecuta el instalador en tu sistema operativo. Ofrece **dos modos**:
-1. **Kit completo (recomendado):** instala el orquestador, 5 subagentes, workflows (`/quiero-iniciar-proyecto`, `/analizar-referencia`, `/unificar-skills`), plantillas y las 10 master skills.
+1. **Kit completo (recomendado):** instala el orquestador, 6 subagentes, 5 workflows (`/quiero-iniciar-proyecto`, `/descubrimiento-cliente`, `/actualizar-base-de-verdad`, `/analizar-referencia`, `/unificar-skills`), plantillas y las 10 master skills.
 2. **Por perfil de stack:** copia únicamente las master skills necesarias dentro de `.agents/skills/` de un proyecto existente (`landing`, `astro`, `wordpress`, `woocommerce` o `bootstrap`).
 
 ### Multiplataforma (Node.js ≥ 18, sin dependencias externas)
@@ -130,19 +130,48 @@ Cada skill que se carga ocupa contexto del agente. Por eso cada proyecto recibe 
 
 ---
 
+## Cómo fluye un proyecto
+
+El kit sigue un flujo de agencia web para que los agentes adelanten la producción con datos reales del negocio y el equipo humano supervise y apruebe en cada hito:
+
+| Fase | Estado en el kit | Qué ocurre y qué artefacto genera |
+|---|---|---|
+| 1. Descubrimiento | **Disponible** | `/quiero-iniciar-proyecto` ejecuta `/descubrimiento-cliente` (en modo `Express` o `Completo`). `orquestador-web` entrevista en rondas cortas, delega el análisis en `analista-negocio` y construye `base-de-verdad/empresa.md` + `brief-proyecto.md` con aprobación obligatoria. |
+| 2. Estrategia | **Estructura lista** (`estrategia/`) | Define arquitectura de páginas, oferta, objeciones y plan de medición a partir de la base de verdad aprobada. |
+| 3. Contenido | **Estructura lista** (`contenido/`) | Redacción y humanización de copy comercial, fichas de servicio y SEO/GEO usando únicamente datos verificados. |
+| Fases siguientes *(próximas versiones)* | **Hoja de ruta** | Agentes dedicados de UX, UI, desarrollo, QA, seguridad, backend y documentación se irán integrando en versiones posteriores sobre esta misma base de verdad. |
+
+### La base de verdad y la regla de no inventar datos
+- **Fuente única (`base-de-verdad/empresa.md`):** reúne identidad, servicios/productos, propuesta de valor, segmentos de público, competencia, contacto (incluido el correo destino de formularios), marca, prueba social, reglas comerciales, idiomas e integraciones. De ahí se alimentan `seo/datos-schema.md`, footer, textos legales y copy.
+- **Trazabilidad estricta:** cada dato lleva una etiqueta y su fuente:
+  - `[confirmado]` — entregado o validado por el cliente o el autor.
+  - `[inferido]` — deducido por `analista-negocio` cuando el cliente responde "no sé" en temas derivables; requiere confirmación antes de publicarse.
+  - `[pendiente]` — dato faltante. **Nunca se inventan cifras, testimonios, premios, certificaciones ni direcciones.**
+- **Privacidad y cambios:** `base-de-verdad/` queda excluida en el `.gitignore` del proyecto por defecto (solo se incluye si el repositorio es privado y el autor lo decide en el arranque). Todo cambio posterior entra por `/actualizar-base-de-verdad`, que actualiza `empresa.md`, registra el historial y lista los archivos que conviene revisar sin reescribirlos por su cuenta.
+
+---
+
 ## Equipo de agentes y workflows incluidos
 
-- **`orquestador-web` (principal):** dirige la entrevista de arranque en rondas cortas, crea la estructura del proyecto y coordina a los subagentes.
-- **`auditor-skills` (solo lectura):** audita colecciones de skills para detectar duplicados y conflictos.
-- **`consolidador-skills` (solo lectura):** redacta master skills limpias desde una matriz aprobada.
-- **`analista-plantillas` (solo lectura):** convierte referencias visuales o plantillas compradas en especificaciones escritas **sin copiar código**.
-- **`analista-referencias-web` (solo lectura + navegador):** visita sitios de referencia de animación o interacción (hasta 3 páginas por sitio, o en modo manual), mide su costo de rendimiento y traduce la idea a una **Versión Acento** ligera, accesible y propia.
-- **`validador-originalidad` (sandbox):** verifica antes de entregar que el código final es original y que ningún análisis `referencias/analisis/web-*.md` contiene código, clases ni IDs de terceros.
+### Agentes (7 en total: 1 principal + 6 subagentes)
+| Agente | Rol | Tipo |
+|---|---|---|
+| `orquestador-web` | Dirige la entrevista de arranque y descubrimiento en rondas cortas, crea la estructura del proyecto, escribe los archivos y coordina a los subagentes. | Principal |
+| `analista-negocio` | Analiza respuestas de descubrimiento y material del cliente para proponer borradores marcados (propuesta de valor, 2–4 segmentos, matriz de competidores, preguntas pendientes y afirmaciones por confirmar) sin inventar datos. | Subagente (solo lectura) |
+| `auditor-skills` | Audita colecciones de skills para detectar duplicados y conflictos. | Subagente (solo lectura) |
+| `consolidador-skills` | Redacta master skills limpias desde una matriz aprobada. | Subagente (solo lectura) |
+| `analista-plantillas` | Convierte referencias visuales o plantillas compradas en especificaciones escritas **sin copiar código**. | Subagente (solo lectura) |
+| `analista-referencias-web` | Observa sitios de referencia de animación o interacción (hasta 3 páginas por sitio, o en modo manual), mide su costo de rendimiento y traduce la idea a una **Versión Acento** ligera, accesible y propia. | Subagente (solo lectura + navegador) |
+| `validador-originalidad` | Verifica antes de entregar que el código final es original y que ningún análisis `referencias/analisis/web-*.md` contiene código, clases ni IDs de terceros. | Subagente (sandbox) |
 
-### Workflows disponibles
-- **`/quiero-iniciar-proyecto`**: entrevista por rondas (incluyendo referencias de diseño, animación y presupuesto de movimiento), crea la carpeta del proyecto (`../<nombre>/`), genera `brief-proyecto.md`, `AGENTS.md`, `seo/palabras-clave.md`, `seo/datos-schema.md` y copia solo las master skills necesarias.
-- **`/analizar-referencia`**: analiza una URL de referencia en cualquier momento del proyecto (con navegador o en modo manual), guarda `referencias/analisis/web-<slug>.md` y entrega un resumen de máximo 10 líneas.
-- **`/unificar-skills`** *(avanzado / ejemplo)*: muestra cómo se construyó el kit y permite auditar y consolidar nuevas skills que agregues en el futuro sin tocar los originales.
+### Workflows disponibles (5 comandos)
+| Comando | Qué hace |
+|---|---|
+| `/quiero-iniciar-proyecto` | Entrevista de arranque por rondas (modo `Express` o `Completo`, stack, ejecución de `/descubrimiento-cliente`, SEO, referencias de diseño/animación y entrega), crea la carpeta del proyecto (`../<nombre>/`), genera `base-de-verdad/empresa.md`, `brief-proyecto.md`, `AGENTS.md`, `seo/` (con `datos-schema.md` desde `empresa.md`), `.gitignore` y copia solo las master skills necesarias. |
+| `/descubrimiento-cliente` | Entrevista de descubrimiento en dos niveles (esencial y ampliado), acepta respuestas en bloque, archivos y "no sé", delega análisis en `analista-negocio` y construye `base-de-verdad/empresa.md` con pausa de aprobación obligatoria. |
+| `/actualizar-base-de-verdad` | Actualiza un dato en `base-de-verdad/empresa.md` con su estado y fuente, agrega la entrada al historial y lista los archivos del proyecto que podrían quedar desactualizados sin tocarlos por su cuenta. |
+| `/analizar-referencia` | Analiza una URL de referencia en cualquier momento del proyecto (con navegador o en modo manual), guarda `referencias/analisis/web-<slug>.md` y entrega un resumen de máximo 10 líneas. |
+| `/unificar-skills` *(avanzado / ejemplo)* | Muestra cómo se construyó el kit y permite auditar y consolidar nuevas skills que agregues en el futuro sin tocar los originales. |
 
 ---
 
