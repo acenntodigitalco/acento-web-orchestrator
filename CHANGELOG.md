@@ -3,6 +3,22 @@
 Todos los cambios relevantes de este proyecto se documentan aquí.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado es [SemVer](https://semver.org/lang/es/).
 
+## [Unreleased]
+
+### Added
+- `_templates/empresa.md.tpl`: plantilla de la **base de verdad del negocio** (`version`, `ultima_actualizacion`, `estado` `borrador`/`aprobada`, leyenda de etiquetas `[confirmado]`, `[inferido]`, `[pendiente]` con fuente obligatoria y 12 secciones desde identidad, fichas de servicio y público objetivo hasta integraciones e historial).
+- `.agents/agents/analista-negocio.md`: nuevo subagente de solo lectura que analiza las respuestas de descubrimiento y materiales del cliente para proponer borradores marcados de propuesta de valor, 2 a 4 segmentos de público objetivo, matriz de competidores, preguntas pendientes y afirmaciones `[por confirmar con el cliente]` sin inventar datos ni copiar textos de terceros.
+- `.agents/workflows/descubrimiento-cliente.md`: workflow `/descubrimiento-cliente` con entrevista en dos niveles (esencial y ampliado), soporte para pegado en bloque, archivos y respuestas "no sé", delegación en `analista-negocio`, generación de `base-de-verdad/empresa.md` y pausa obligatoria hasta la aprobación del usuario.
+- `.agents/workflows/actualizar-base-de-verdad.md`: workflow `/actualizar-base-de-verdad` para actualizar datos de `base-de-verdad/empresa.md` con estado y fuente, registrar el historial y listar archivos potencialmente desactualizados (`seo/datos-schema.md`, footer, textos legales, copy) sin reescribirlos automáticamente.
+- `tests/kit-consistency.test.mjs`: suite de consistencia que verifica correspondencia entre tablas de `AGENTS.md` y archivos en `.agents/`, estructura completa de `_templates/empresa.md.tpl`, actualización de `_templates/brief-proyecto.md.tpl` e integración de `descubrimiento-cliente` en `quiero-iniciar-proyecto.md`.
+
+### Changed
+- `_templates/brief-proyecto.md.tpl`: elimina la tabla duplicada de datos del cliente y referencia `base-de-verdad/empresa.md`; agrega tipo de sitio, modo (`Express` o `Completo`), objetivos y KPIs, estructura de páginas, integraciones con decisión/justificación de PWA, idiomas y tabla de **Fases y aprobaciones** (`Descubrimiento`, `Estrategia`, `Contenido`).
+- `.agents/workflows/quiero-iniciar-proyecto.md`: agrega elección de modo (`Express` o `Completo`) en Ronda 1, reemplaza las antiguas rondas de negocio/datos por la ejecución de `descubrimiento-cliente`, conserva SEO técnico y requerimientos adicionales, incorpora `base-de-verdad/`, `estrategia/` y `contenido/` en el árbol generado, genera `seo/datos-schema.md` desde `empresa.md` y excluye `base-de-verdad/` en `.gitignore` por defecto (con pregunta explícita si el repositorio es privado).
+- `AGENTS.md`, `.agents/agents/orquestador-web.md` y `_templates/AGENTS.proyecto.md.tpl`: integran los nuevos comandos y `analista-negocio`, sustituyen la regla de datos del cliente por la regla **"Base de verdad"** y refuerzan la prohibición de inventar datos o publicar contenido `[inferido]`/`[pendiente]` sin confirmación.
+- `tests/install.test.mjs`: agrega aserciones en modo `full` para verificar la instalación de `analista-negocio.md`, `descubrimiento-cliente.md`, `actualizar-base-de-verdad.md` y `empresa.md.tpl`.
+- `README.md`: actualiza conteos (7 agentes, 5 workflows), tablas de agentes/workflows y agrega la sección **"Cómo fluye un proyecto"** con fases, base de verdad y trazabilidad de datos.
+
 ## [0.3.0] - 2026-11-29
 
 ### Added
