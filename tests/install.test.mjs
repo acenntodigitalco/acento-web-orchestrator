@@ -165,7 +165,18 @@ test("instalación limpia en modo full", () => {
     const res = runInstaller(["--mode=full", `--target=${tmp}`]);
     assert.equal(res.status, 0, `código de salida inesperado:\n${res.stdout}\n${res.stderr}`);
 
-    for (const expected of ["AGENTS.md", ".agents", "_templates", "_prompts", "master-skills", ".acento-manifest.json"]) {
+    for (const expected of [
+      "AGENTS.md",
+      ".agents",
+      "_templates",
+      "_prompts",
+      "master-skills",
+      ".acento-manifest.json",
+      ".agents/agents/analista-negocio.md",
+      ".agents/workflows/descubrimiento-cliente.md",
+      ".agents/workflows/actualizar-base-de-verdad.md",
+      "_templates/empresa.md.tpl"
+    ]) {
       assert.ok(fs.existsSync(path.join(tmp, expected)), `falta ${expected}`);
     }
 
