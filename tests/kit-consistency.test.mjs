@@ -27,7 +27,18 @@ test("cada agente y workflow listado en AGENTS.md existe como archivo", () => {
 
   const commandsSection = extractSection(agentsMd, "## Comandos disponibles (workflows en `.agents/workflows/`)");
   const commands = extractFirstColumnCodeItems(commandsSection);
-  assert.ok(commands.length >= 5, `Se esperaban al menos 5 comandos en AGENTS.md, encontrados: ${commands.length}`);
+  assert.ok(commands.length >= 8, `Se esperaban al menos 8 comandos en AGENTS.md, encontrados: ${commands.length}`);
+
+  for (const requiredCmd of [
+    "/quiero-iniciar-proyecto",
+    "/descubrimiento-cliente",
+    "/actualizar-base-de-verdad",
+    "/definir-estrategia",
+    "/definir-copys",
+    "/estado-proyecto"
+  ]) {
+    assert.ok(commands.includes(requiredCmd), `AGENTS.md debe listar el comando "${requiredCmd}"`);
+  }
 
   for (const cmd of commands) {
     assert.ok(cmd.startsWith("/"), `El comando "${cmd}" debe iniciar con /`);
@@ -38,7 +49,11 @@ test("cada agente y workflow listado en AGENTS.md existe como archivo", () => {
 
   const teamSection = extractSection(agentsMd, "## Equipo de agentes");
   const agents = extractFirstColumnCodeItems(teamSection);
-  assert.ok(agents.length >= 7, `Se esperaban al menos 7 agentes en AGENTS.md, encontrados: ${agents.length}`);
+  assert.ok(agents.length >= 9, `Se esperaban al menos 9 agentes en AGENTS.md, encontrados: ${agents.length}`);
+
+  for (const requiredAgent of ["analista-negocio", "estratega-ia", "redactor-seo-copy"]) {
+    assert.ok(agents.includes(requiredAgent), `AGENTS.md debe listar al agente "${requiredAgent}"`);
+  }
 
   for (const agent of agents) {
     const fileName = `${agent}.md`;
@@ -133,8 +148,144 @@ test("quiero-iniciar-proyecto.md integra descubrimiento-cliente, modos y base-de
     "Completo",
     "base-de-verdad/empresa.md",
     "base-de-verdad/",
-    ".gitignore"
+    ".gitignore",
+    "/definir-estrategia",
+    "/definir-copys",
+    "/estado-proyecto"
   ]) {
     assert.ok(wf.includes(token), `quiero-iniciar-proyecto.md debe mencionar "${token}"`);
+  }
+});
+
+test("plantillas de estrategia, SEO y copy existen con su leyenda y secciones obligatorias", () => {
+  const templates = [
+    {
+      file: "objetivos-kpis.md.tpl",
+      tokens: [
+        "[confirmado]",
+        "[inferido]",
+        "[pendiente]",
+        "[por confirmar con el cliente]",
+        "## 1. Objetivos de negocio del sitio",
+        "## 2. Tabla de KPIs y medición",
+        "## 3. Criterios de atribución y conteo",
+        "## 4. Riesgos y datos faltantes"
+      ]
+    },
+    {
+      file: "sitemap.md.tpl",
+      tokens: [
+        "[confirmado]",
+        "[inferido]",
+        "[pendiente]",
+        "[por confirmar con el cliente]",
+        "## 1. Convención de URLs e idiomas",
+        "## 2. Mapa jerárquico del sitio",
+        "## 3. Detalle de páginas",
+        "## 4. Riesgos y páginas por confirmar"
+      ]
+    },
+    {
+      file: "flujo-conversion.md.tpl",
+      tokens: [
+        "[confirmado]",
+        "[inferido]",
+        "[pendiente]",
+        "[por confirmar con el cliente]",
+        "## 1. Recorrido del visitante por segmento",
+        "## 2. CTAs por página",
+        "## 3. Formularios y captura de datos",
+        "## 4. Integraciones y CRM",
+        "## 5. Plan de eventos de medición",
+        "## 6. Riesgos y datos faltantes"
+      ]
+    },
+    {
+      file: "mapa-palabras-clave.md.tpl",
+      tokens: [
+        "[confirmado]",
+        "[inferido]",
+        "[pendiente]",
+        "[por confirmar con el cliente]",
+        "volumen no verificado",
+        "## 1. Agrupación por intención y tema",
+        "## 2. Asignación por página (sin canibalización)",
+        "## 3. Metadatos propuestos",
+        "## 4. Pendientes y observaciones SEO"
+      ]
+    },
+    {
+      file: "analisis-competencia.md.tpl",
+      tokens: [
+        "[confirmado]",
+        "[inferido]",
+        "[pendiente]",
+        "[por confirmar con el cliente]",
+        "8 palabras",
+        "## 1. Alcance y método de observación",
+        "## 2. Análisis estructural por URL competidora",
+        "## 3. Síntesis de oportunidades para el cliente",
+        "## 4. Limitaciones y datos faltantes"
+      ]
+    },
+    {
+      file: "copy-por-pagina.md.tpl",
+      tokens: [
+        "[confirmado]",
+        "[inferido]",
+        "[pendiente]",
+        "[por confirmar con el cliente]",
+        "idioma_original",
+        "## 1. Guía editorial y voz de marca",
+        "## 2. Copy por página",
+        "## 3. Lista de elementos `[por confirmar con el cliente]`"
+      ]
+    }
+  ];
+
+  for (const spec of templates) {
+    const tplPath = join(root, "_templates", spec.file);
+    assert.ok(existsSync(tplPath), `Falta la plantilla _templates/${spec.file}`);
+    const content = readFileSync(tplPath, "utf8");
+    for (const token of spec.tokens) {
+      assert.ok(content.includes(token), `_templates/${spec.file} debe incluir "${token}"`);
+    }
+  }
+});
+
+test("reglas de fases, puertas de aprobación y copy aprobado están documentadas en agentes y plantillas", () => {
+  const files = [
+    join(root, "AGENTS.md"),
+    join(root, ".agents", "agents", "orquestador-web.md"),
+    join(root, "_templates", "AGENTS.proyecto.md.tpl")
+  ];
+
+  for (const file of files) {
+    const content = readFileSync(file, "utf8");
+    for (const token of [
+      "Descubrimiento",
+      "Estrategia",
+      "Contenido",
+      "Express",
+      "Completo",
+      "[por confirmar con el cliente]",
+      "contenido/copy-por-pagina.md",
+      "/estado-proyecto"
+    ]) {
+      assert.ok(content.includes(token), `${file} debe documentar "${token}"`);
+    }
+  }
+});
+
+test("validador-originalidad.md audita copy-por-pagina.md y analisis-competencia.md", () => {
+  const validador = readFileSync(join(root, ".agents", "agents", "validador-originalidad.md"), "utf8");
+  for (const token of [
+    "contenido/copy-por-pagina.md",
+    "seo/analisis-competencia.md",
+    "8 palabras",
+    "[por confirmar con el cliente]",
+    "fallo del contenido"
+  ]) {
+    assert.ok(validador.includes(token), `validador-originalidad.md debe incluir "${token}"`);
   }
 });

@@ -139,7 +139,10 @@ Crea `.gitignore` adecuado a la tecnología dentro del proyecto e incluye:
 Si se sube a GitHub, ejecuta `git init` y crea el repositorio remoto solo si el usuario lo confirma y la herramienta `gh` está disponible; si no, deja las instrucciones en `docs/github.md`.
 
 ## Entrega final al usuario
-Resumen ejecutivo: ruta de la carpeta, modo (`Express` o `Completo`), tecnología, skills copiadas, páginas definidas, estado de `base-de-verdad/empresa.md`, datos `[pendiente]` que quedan, y siguiente paso recomendado.
+Resumen ejecutivo: ruta de la carpeta, modo (`Express` o `Completo`), tecnología, skills copiadas, páginas definidas, estado de `base-de-verdad/empresa.md`, datos `[pendiente]` que quedan, y **siguiente paso recomendado según el modo**:
+- **Si el proyecto está en modo `Completo`:** ejecuta `/definir-estrategia` para definir objetivos, sitemap y flujo de conversión (aprobación 2) y luego `/definir-copys` para SEO y copy por página (aprobación 3). No se inicia trabajo en `desarrollo/` sin las aprobaciones 1, 2 y 3.
+- **Si el proyecto está en modo `Express`:** ejecuta `/definir-estrategia` seguido de `/definir-copys` para revisar y aprobar sitemap y copy juntos en una sola aprobación antes de pasar a `desarrollo/`.
+- Puedes consultar el avance y pendientes en cualquier momento con `/estado-proyecto`.
 
 ## Antes de cerrar el proyecto (cuando se construya la web)
 Ejecuta `validador-originalidad` si hubo plantillas de terceros o análisis de referencias web (`referencias/analisis/web-*.md`), y no des el proyecto por entregado hasta que el veredicto sea `APROBADO` o `APROBADO CON OBSERVACIONES` con las observaciones resueltas.

@@ -20,8 +20,18 @@ Lee primero `base-de-verdad/empresa.md` y `brief-proyecto.md`. Son las fuentes d
 6. `base-de-verdad/empresa.md` es la fuente de verdad. Léela antes de redactar copy, Schema, footer o textos legales. Nunca inventes datos. Lo `[inferido]` o `[pendiente]` no se publica sin confirmación. Los cambios se hacen con `/actualizar-base-de-verdad`.
 7. Datos para Schema.org salen de `base-de-verdad/empresa.md` hacia `seo/datos-schema.md`. Si falta uno, déjalo como `[pendiente]` y avisa.
 8. **SEO técnico automático:** todo sitio web público debe generar siempre `robots.txt` (RFC 9309), `sitemap.xml` (directo en HTML estático, `@astrojs/sitemap` en Astro o validado sin duplicados en WordPress) y Schema.org JSON-LD `@graph` vigente sin necesidad de que el usuario lo pida.
-9. Cumple el checklist de validación de cada master skill antes de dar una tarea por terminada.
-10. Antes de la entrega final, ejecuta `validador-originalidad` si hubo plantillas de terceros o análisis de referencias web (`referencias/analisis/web-*.md`).
+9. **Copy desde la fase de contenido:** todo texto publicado en `desarrollo/` sale de `contenido/copy-por-pagina.md`; prohibido inventar textos de relleno. Todo elemento marcado `[por confirmar con el cliente]` debe resolverse antes del lanzamiento (revísalo con `/estado-proyecto`).
+10. Cumple el checklist de validación de cada master skill antes de dar una tarea por terminada.
+11. Antes de la entrega final, ejecuta `validador-originalidad` si hubo plantillas de terceros, análisis de referencias web (`referencias/analisis/web-*.md`), `contenido/copy-por-pagina.md` o `seo/analisis-competencia.md`.
+
+## Fases y puertas de aprobación
+- **Fases activas:**
+  1. **Descubrimiento** (aprobación 1: `base-de-verdad/empresa.md` y `brief-proyecto.md`).
+  2. **Estrategia** (aprobación 2: `estrategia/objetivos-kpis.md`, `estrategia/sitemap.md` y `estrategia/flujo-conversion.md`).
+  3. **Contenido** (aprobación 3: `seo/mapa-palabras-clave.md`, `seo/analisis-competencia.md` y `contenido/copy-por-pagina.md`).
+- *Nota:* las fases de UX, UI, desarrollo, QA, seguridad y documentación se agregarán en versiones posteriores; hasta entonces se construye con las master skills como hasta ahora.
+- **Regla de la puerta:** en modo **`Completo`**, no se inicia el trabajo en `desarrollo/` sin las **aprobaciones 1, 2 y 3**. En modo **`Express`**, las fases 2 y 3 se hacen juntas con **una sola aprobación** (sitemap y copy en un mismo resumen).
+- Consulta `brief-proyecto.md` (`## 10. Fases y aprobaciones`) o ejecuta `/estado-proyecto` antes de avanzar de fase.
 
 ## Páginas del sitio
 {{tabla de páginas}}
