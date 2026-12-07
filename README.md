@@ -111,22 +111,22 @@ Cada skill que se carga ocupa contexto del agente. Por eso cada proyecto recibe 
 | `master-animaciones` | 17,405 | 4,352 |
 | `master-astro-dev` | 11,759 | 2,940 |
 | `master-bootstrap-5` | 9,564 | 2,391 |
-| `master-copywriting` | 26,997 | 6,750 |
+| `master-copywriting` | 27,793 | 6,949 |
 | `master-cro` | 16,849 | 4,213 |
-| `master-seo-tecnico` | 23,356 | 5,839 |
+| `master-seo-tecnico` | 24,847 | 6,212 |
 | `master-tracking` | 15,175 | 3,794 |
 | `master-ux-ui` | 15,630 | 3,908 |
 | `master-woocommerce` | 17,060 | 4,265 |
 | `master-wp-custom` | 17,770 | 4,443 |
-| **Total (10 skills)** | **171,565** | **42,892** |
+| **Total (10 skills)** | **173,852** | **43,463** |
 
 | Perfil | Skills | Caracteres | Tokens aprox. |
 |---|---:|---:|---:|
-| `landing` | 6 | 115,412 | 28,853 |
-| `astro` | 7 | 127,171 | 31,793 |
-| `wordpress` | 6 | 115,777 | 28,945 |
-| `woocommerce` | 6 | 105,840 | 26,460 |
-| `bootstrap` | 6 | 107,571 | 26,893 |
+| `landing` | 6 | 117,699 | 29,425 |
+| `astro` | 7 | 129,458 | 32,365 |
+| `wordpress` | 6 | 118,064 | 29,516 |
+| `woocommerce` | 6 | 107,331 | 26,833 |
+| `bootstrap` | 6 | 109,858 | 27,465 |
 
 ---
 

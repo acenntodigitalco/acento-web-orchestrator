@@ -3,6 +3,14 @@
 Todos los cambios relevantes de este proyecto se documentan aquí.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado es [SemVer](https://semver.org/lang/es/).
 
+## [0.4.1] - 2026-12-07
+
+### Changed
+- `master-skills/master-seo-tecnico/SKILL.md`: incorpora diagnóstico previo de fallos de citación IA en 4 capas (integridad técnica, señal/ruido y *window truncation*, estructura/serialización en tablas y listas HTML semánticas SSR/SSG, y exclusión sistémica), refuerza la reparación estructural acotada para proteger tráfico *long-tail*, añade el antipatrón contra recetas GEO cosméticas y actualiza el checklist de validación.
+- `master-skills/master-copywriting/SKILL.md`: incorpora diagnóstico editorial previo y ediciones quirúrgicas mínimas en *Content Refresh* para citabilidad IA protegiendo *long-tail* y voz original, refuerza expectativas realistas frente a exclusión sistémica y estadísticas/citas cosméticas "para GEO", y actualiza antipatrones y checklist.
+- `CREDITS.md` y `THIRD_PARTY_NOTICES.md`: agregan la atribución y trazabilidad de la referencia conceptual de **AgentGEO** (`arXiv:2603.09296`, `zhihuat.github.io/agentgeo/`, `zhihuat/AgentGEO_Code`, Zhihua Tian et al., y cobertura de Search Engine Journal).
+- `README.md`, `VERSION` y `package.json`: actualizan la tabla de costos de contexto (`node scripts/skill-sizes.mjs`) y suben la versión a `0.4.1`.
+
 ## [0.4.0] - 2026-12-01
 
 ### Added

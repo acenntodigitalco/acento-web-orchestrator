@@ -61,6 +61,7 @@ description: >
 - Aplica *Expert Panel Scoring* tras los 7 barridos en páginas críticas (home, landings principales, pricing y lanzamientos): evalúa con 3–5 perfiles expertos en escala 1–10 con críticas accionables e itera hasta obtener `≥7` en todos los perfiles y promedio `≥8`.
 - Ejecuta *Content Refresh* en 6 pasadas sobre páginas existentes con tráfico a la baja, datos >12 meses o cambios de oferta: `1. Frescura → 2. Precisión → 3. Voz → 4. SEO editorial → 5. Prueba → 6. Estructura`.
 - Protege las señales vigentes de toda página que ya rankea: mantén intacta la URL, los anchors de encabezados enlazados y las secciones con tráfico propio; añade fecha visible de actualización y el año junto a cada cifra.
+- En *Content Refresh* orientado a visibilidad o citabilidad en motores IA, diagnostica primero el fallo editorial concreto frente a páginas citadas (intención divergente, entidades o contexto faltante, respuesta clave enterrada o dato caducado) y aplica ediciones quirúrgicas mínimas en lugar de reescribir la página entera, protegiendo el rendimiento *long-tail* y la voz original.
 
 ### 2.5 Humanización Estructural Anti-IA
 
@@ -123,7 +124,7 @@ description: >
 ### 3.4 Lenguaje de entregables y expectativas IA
 
 - Redacta entregables para negocio en lenguaje llano y directo; omite nombres de frameworks internos, autores o herramientas de auditoría.
-- Fija expectativas realistas sobre motores IA: una comparativa propia puede ganar citas, pero la recomendación de marca depende del consenso externo (reseñas, foros y analistas), y ningún texto garantiza rankings.
+- Fija expectativas realistas sobre motores IA: las mejoras editoriales acotadas ayudan cuando corrigen un vacío concreto de intención, claridad o estructura, pero añadir estadísticas o citas cosméticas apenas mueve la citabilidad; la recomendación de marca depende del consenso externo (reseñas, foros y analistas) y ningún texto garantiza citas ni rankings ante exclusión sistémica.
 
 ## 4. Antipatrones
 
@@ -131,7 +132,7 @@ description: >
 - Sobrescribir la voz real de un borrador (Modo B) con lenguaje corporativo genérico o tocar secciones no pedidas en un *Point-edit* (Modo C).
 - Reemplazar palabras prohibidas mediante sinónimos 1:1 en lugar de reescribir desde los hechos.
 - Publicar contrastes `"No es X, es Y"`, listas de negación `"Sin X, sin Y, sin Z"`, apilamientos tras coma, preguntas auto-respondidas, preámbulos escenificados, cierres cliché o rayas en copy corto.
-- Rellenar texto para alcanzar mínimos artificiales de palabras, insertar bloques artificiales "para GEO" o forzar keywords en atributos `alt` y encabezados.
+- Rellenar texto para alcanzar mínimos artificiales de palabras, insertar bloques artificiales, estadísticas de relleno o citas cosméticas "para GEO" sin responder a un vacío diagnosticado, reescribir páginas *long-tail* enteras sin diagnóstico previo o forzar keywords en atributos `alt` y encabezados.
 - Construir tablas comparativas con emojis `✅/❌`, precios sin fecha, ausencias sin confirmar, especulación sobre motivos del rival o CTAs agresivos sobre su descripción.
 - Sugerir servicios, categorías o FAQs que el negocio del cliente no ofrece.
 - Usar miedo, escasez o urgencia artificial que contradigan la voz de marca o carezcan de coste real comprobable.
@@ -150,7 +151,7 @@ description: >
 - [ ] Apertura *answer-first* (40–60 palabras), *Who / How / Why*, *Information Gain* concreto y legibilidad web (15–20 palabras/oración, 2–4 oraciones/párrafo).
 - [ ] `<title> ≤60` caracteres, `meta description` 130–150 caracteres en voz activa sin comillas dobles ni repetir marca, y `alt` descriptivo para accesibilidad.
 - [ ] Siete barridos completados con bucle de regresión en Modos A/B (o *Point-edit* quirúrgico en Modo C); *Expert Panel Scoring* (`≥7` todos, promedio `≥8`) aplicado en páginas críticas.
-- [ ] En *Content Refresh*: brecha SERP Top-5 analizada, 6 pasadas aplicadas y URL/anchors/secciones posicionadas protegidas.
+- [ ] En *Content Refresh*: brecha SERP Top-5 y fallo editorial diagnosticados, 6 pasadas con edición quirúrgica mínima (protegiendo *long-tail*, URL, anchors y secciones posicionadas) y cero relleno cosmético "para GEO".
 - [ ] Humanización completada desde hechos: Unicode invisible limpio (preservando ZWJ), cero patrones fuertes y *second-generation tells*, `0` rayas en copy corto / máx. `1–2` en largo (salvo muestra del autor), verificación factual de 4 pasos superada y modo archivo seguro respetado.
 - [ ] En comparativas BOFU: competidor confirmado, hechos y precios fechados (`"al [fecha]"`), *"no observado" ≠ "no lo tiene"*, costes ocultos y fortalezas del rival incluidos, tablas descriptivas sin `✅/❌` y lenguaje llano sin jerga interna.
 - [ ] Fronteras limpias: sin Schema JSON-LD, sin UX de formularios/popups/A-B testing ni código de tracking.

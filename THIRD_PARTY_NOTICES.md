@@ -2,7 +2,7 @@
 
 > **Aviso importante:** Este documento registra las fuentes de terceros identificadas durante la auditoría del kit, sus licencias consultadas y los avisos requeridos por cada licencia. **No constituye asesoría legal.**
 
-**Fecha de consulta y verificación:** `2026-11-29`  
+**Fecha de consulta y verificación:** `2026-11-29` *(actualizado el `2026-12-07` con la referencia conceptual de AgentGEO)*  
 **Evidencia revisada:** archivos de trazabilidad de la auditoría, archivos `LICENSE` / `NOTICE` / `package.json` / `SKILL.md` de la colección original del autor y consulta en línea de los repositorios en GitHub.  
 **Comparación textual (`diff` / coincidencia de líneas ≥ 45 caracteres):** se compararon las 10 master skills (y `master-copywriting/references/*`) contra los archivos originales. Todas las master skills están redactadas y sintetizadas en español: 8 de 10 presentan **0 líneas literales coincidentes**; `master-astro-dev` coincide en 3 líneas estándar de la API pública `astro:content` y `master-woocommerce` en 1 línea estándar de declaración HPOS (`FeaturesUtil::class`). Por tanto, el grado de uso corresponde a **ideas, reglas técnicas y estructura adaptadas en español**, salvo esas 4 líneas estándar de API.
 
@@ -34,6 +34,7 @@
 | 20 | `astrolicious/agent-skills` (`astro`) | https://github.com/astrolicious/agent-skills | `astrolicious` / frontmatter `Astro Team` | Licencia MIT declarada por el autor en el frontmatter; el repositorio no incluye archivo `LICENSE` (verificado el 2026-11-29) | 2026-11-29 | `master-astro-dev` | Idea y guía adaptadas en español (0 líneas literales) | Conservada *(licencia no confirmada por archivo `LICENSE`; ver borrador de issue)* |
 | 21 | `ConversionKit/conversion-tracking` *(referencia indirecta en `marketingskills`)* | https://github.com/ConversionKit/conversion-tracking | `ConversionKit` | Sin licencia explícita en la fuente | 2026-11-29 | `master-tracking` *(indirecta)* | Referencia conceptual, sin texto copiado (vs. 72 archivos: 0 shingles de 8 palabras, 0 títulos, solo 1 línea estándar `window.dataLayer.push({`) | Conservada como referencia conceptual, sin texto copiado y sin licencia explícita en la fuente |
 | 22 | `gsap` *(referenciado, no incluido)* | https://gsap.com | GreenSock / Webflow | `Standard 'no charge' license` (https://gsap.com/standard-license — propietario, no MIT) | 2026-11-29 | `master-animaciones` *(solo referencia de uso)* | No incluido en el repositorio; referenciado por CDN/npm | No incluido; referenciado por CDN/npm bajo su licencia Standard "No Charge" oficial (quien use GSAP es responsable de aceptar su licencia) |
+| 23 | `AgentGEO` (`arXiv:2603.09296`, `zhihuat.github.io/agentgeo`, `zhihuat/AgentGEO_Code`) | https://github.com/zhihuat/AgentGEO_Code | Zhihua Tian et al. | `MIT` *(repositorio de código upstream; paper académico en arXiv)* | 2026-12-07 | `master-seo-tecnico`, `master-copywriting` | Principios conceptuales de diagnóstico GEO y ediciones quirúrgicas sintetizados en español (0 líneas de código o texto copiadas; complementado con divulgación en Search Engine Journal) | Referencia conceptual / Compatible con MIT |
 
 ---
 
@@ -85,6 +86,7 @@ Los siguientes avisos de copyright corresponden a las fuentes bajo **MIT License
 - `freshtechbro/claudedesignskills`: `freshtechbro` (MIT)
 - `INSANE0777/Awwwards-mcp`: `INSANE0777` (MIT)
 - `sickn33/agentic-awesome-skills` (código/framework): `sickn33` y colaboradores (MIT)
+- `zhihuat/AgentGEO_Code` (fork de `Ch1nyzzz/AgentGEO`, solo referencia conceptual — sin código ni texto incluido): Zhihua Tian et al. (MIT)
 
 Texto de la Licencia MIT aplicable a las fuentes anteriores:
 

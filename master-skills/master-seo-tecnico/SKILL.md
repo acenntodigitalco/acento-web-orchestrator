@@ -50,6 +50,8 @@ Disallow: /
 - Emite la cabecera `Vary: Accept` si entregas una representación Markdown negociada en la misma URL canónica (o enlázala vía `<link rel="alternate" type="text/markdown">`).
 - Publica archivos en `/.well-known/*` solo si el servicio existe y enlaza todo recurso de descubrimiento (`llms.txt`, `openapi.json`, `/.well-known/*`) desde `<head>` o el footer de la página principal.
 - Exige árbol de accesibilidad limpio y `CLS ≤0.1` como prerrequisito P0 antes de cualquier capa agéntica avanzada.
+- Antes de recomendar cambios GEO sobre una URL, diagnostica en qué capa falla la citación: (1) **Integridad técnica** (bloqueo de bots, JS cliente o HTML no parseable), (2) **Señal/ruido y truncamiento de ventana** (*boilerplate*, navegación o bloques extensos que empujan hechos clave fuera del primer tramo de contexto), (3) **Estructura y serialización** (jerarquía de encabezados, listas y tablas HTML semánticas) o (4) **Exclusión sistémica** (autoridad o recuperación *upstream* no resoluble solo on-page).
+- Mantén alta relación señal/ruido en el HTML inicial: no entierres definiciones, precios, especificaciones ni respuestas clave tras *boilerplate* masivo o decoraciones, y serializa datos comparables en tablas o listas HTML semánticas (`<table>`, `<ul>`, `<dl>`) renderizadas en SSR/SSG.
 - Configura IndexNow con clave de `≥32` caracteres en `INDEXNOW_KEY_LOCATION` para Bing y Copilot, verifica la indexación en Brave Search para Claude, y restringe Google Indexing API exclusivamente a `JobPosting` y `BroadcastEvent`.
 
 ### 2.3 Schema.org JSON-LD (2026) y E-commerce
@@ -118,7 +120,7 @@ const safeJsonLd = JSON.stringify(schemaObject).replace(/</g, '\\u003c');
 - **Despliegue programático seguro:** publica páginas pSEO en lotes de `50–100` URLs con revisión manual del `5–10%` de muestra antes de escalar al siguiente lote.
 - **Comercio y capacidades agénticas (`/.well-known/ucp` y WebMCP / `document.modelContext`):** *(experimental, no verificado contra especificación oficial; no recomendar como práctica establecida).* Si el cliente pide explorarlos expresamente en un piloto, publica `/.well-known/ucp` únicamente con capacidades declaradas verificables (evitando `"1.0"` si se adopta versionado por fecha) y limita cualquier acción vía `document.modelContext` a acciones de alta intención con validación/permisos del servidor y confirmación humana explícita.
 - **Extensiones de sitemap:** habilita extensiones XML de Image, Video o News únicamente cuando el sitio publique esos activos y necesite metadatos dedicados.
-- **Extracción de respuestas:** coloca una respuesta directa *answer-first* de `40–60` palabras dentro del primer `30%` de las páginas informativas o técnicas sin sacrificar claridad humana.
+- **Extracción de respuestas y reparación quirúrgica GEO:** coloca una respuesta directa *answer-first* de `40–60` palabras dentro del primer `30%` de las páginas informativas o técnicas (evitando *window truncation*) sin sacrificar claridad humana; al optimizar páginas ya indexadas para motores IA, prioriza correcciones estructurales acotadas al fallo diagnosticado en lugar de reescrituras uniformes que puedan degradar el tráfico *long-tail*.
 - **Optimización empírica de rendimiento:** sigue el ciclo `Measure → Verify → Guard`, registra cada experimento con baseline y delta en `PERF.md`, y revierte cualquier cambio con impacto neutral o negativo.
 - **Seguridad en scripts de auditoría/drift:** usa TLS estricto, protección anti-SSRF al rastrear URLs y consultas parametrizadas si almacenas baselines en SQLite.
 
@@ -129,6 +131,7 @@ const safeJsonLd = JSON.stringify(schemaObject).replace(/</g, '\\u003c');
 - Bloquear rutas privadas solo con `robots.txt` en lugar de autenticación real de servidor.
 - Responder con `403` o challenges de bot a fetchers de usuario en `/cart` o `/checkout` o ante rate-limiting en lugar de `429 + Retry-After`.
 - Incluir archivos `.md` en `sitemap.xml` o vender `/llms.txt` como señal de ranking en Google.
+- Aplicar recetas GEO genéricas o cosméticas (añadir estadísticas o citas de relleno sin diagnóstico) ni prometer mejoras de citación IA cuando el bloqueo es de exclusión sistémica (autoridad o recuperación *upstream*).
 - Emitir JSON-LD en SSR sin escapar `<` (`\u003c`), o reportar ausencia de schema mirando solo `curl`/`web_fetch`.
 - Emitir marcado Schema.org que no coincida con el contenido visible, usar tipos deprecados en Schema.org (`Attorney` en lugar de `LegalService`), aplicar *self-serving review markup* en `LocalBusiness`/`Organization`, o prometer *rich results* en Google (o mejoras confirmadas en IA) con tipos sin resultado enriquecido (`FAQPage`, `HowTo`, `SearchAction`, `VehicleListing`, `SpecialAnnouncement`, `CourseInfo`, `EstimatedSalary`, `ClaimReview`).
 - Usar `AggregateOffer` para listados de Google Merchant, símbolos de moneda dentro de `price` o recomendar `/.well-known/ucp` y WebMCP como prácticas establecidas (son experimentales y no están verificados contra especificación oficial).
@@ -143,6 +146,7 @@ const safeJsonLd = JSON.stringify(schemaObject).replace(/</g, '\\u003c');
 - [ ] `robots.txt` usa `User-agent: *` permisivo + grupos RFC 9309 aprobados explícitamente por el cliente para entrenamiento IA; rutas privadas protegidas con auth servidor.
 - [ ] WAF devuelve `429 + Retry-After` en throttling y HTTP `200` en `/cart` y `/checkout` para fetchers de usuario; `/llms.txt` devuelve `404` si no existe y cero `.md` en `sitemap.xml`.
 - [ ] Todo archivo `/.well-known/*` publicado corresponde a un servicio activo y está enlazado desde `<head>` o footer; `Vary: Accept` presente si hay negociación Markdown.
+- [ ] Auditoría GEO diagnosticada por capa (integridad técnica, señal/ruido y *window truncation*, serialización en tablas/listas HTML semánticas y límite de exclusión sistémica), sin recetas GEO cosméticas.
 - [ ] JSON-LD válido en DOM renderizado, con escape `\u003c` en SSR, soporte `@graph`, coincidente con el contenido visible (incluido `FAQPage` si se usa de forma opcional), sin tipos deprecados en Schema.org (`Attorney`) ni *self-serving reviews* en `LocalBusiness`/`Organization`, y sin prometer *rich results* para tipos sin soporte visual en Google.
 - [ ] En e-commerce: `Product` + `Offer` (`price > 0`, ISO 4217, `availability`, `shippingDetails`, `hasMerchantReturnPolicy`, `hasAdultConsideration` si aplica), sin `<h1>` duplicado en variantes e `IPTC DigitalSourceType` en imágenes IA.
 - [ ] URLs `<100` chars minúsculas con guiones, slugs inmutables sin años, trailing slash consistente y canonicals sin conflictos con `noindex`/sitemap/`hreflang`.
