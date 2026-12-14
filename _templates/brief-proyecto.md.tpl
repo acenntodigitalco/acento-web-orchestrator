@@ -83,13 +83,15 @@ Estado: en arranque
 | 1 | {{url}} | `referencias/analisis/web-{{slug}}.md` | {{efecto en palabras propias}} | {{Home / Servicios / otra}} | {{CSS/WAAPI / GSAP}} | {{mínimo / moderado / destacado}} |
 
 ## 10. Fases y aprobaciones
-> **Nota de alcance:** las fases de UX, UI, desarrollo, QA, seguridad y documentación se agregan en versiones posteriores del kit.
+> **Nota de flujo:** las fases 1–4 preparan estrategia, copy y sistema visual (`diseno/DESIGN.md`); las fases 5–6 cubren construcción + edición visual (`/editar-visual`) y QA integral (`/auditar-web` + `validador-originalidad`).
 
 | Fase | Estado | Fecha de aprobación | Quién aprobó |
 |---|---|---|---|
 | Descubrimiento | {{pendiente / en borrador / aprobada}} | {{fecha o pendiente}} | {{nombre o pendiente}} |
 | Estrategia | {{pendiente / en curso / aprobada}} | {{fecha o pendiente}} | {{nombre o pendiente}} |
 | Contenido | {{pendiente / en curso / aprobada}} | {{fecha o pendiente}} | {{nombre o pendiente}} |
+| Sistema Visual (`diseno/DESIGN.md`) | {{pendiente / en borrador / aprobada}} | {{fecha o pendiente}} | {{nombre o pendiente}} |
+| QA Integral (`docs/auditoria-calidad.md`) | {{pendiente / en curso / aprobada}} | {{fecha o pendiente}} | {{nombre o pendiente}} |
 
 ## 11. Entrega
 - **GitHub:** {{sí/no, repo, cuenta, visibilidad (público/privado)}}

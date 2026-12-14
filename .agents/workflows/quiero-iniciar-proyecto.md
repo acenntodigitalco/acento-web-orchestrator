@@ -74,6 +74,7 @@ Con la confirmación, verifica o crea dentro de la carpeta del proyecto:
 │   └── empresa.md             (plantilla _templates/empresa.md.tpl rellenada en descubrimiento)
 ├── estrategia/                (artefactos de fase de estrategia)
 ├── contenido/                 (textos, fotos, logos y entregables de fase de contenido)
+├── diseno/                    (DESIGN.md generado en Fase 4 /definir-diseno)
 ├── .agents/
 │   └── skills/                (solo las master skills necesarias, copiadas)
 ├── referencias/
@@ -120,6 +121,7 @@ Siempre que se construya el código en `desarrollo/` de un sitio web público (s
 | Textos por redactar, reescribir, humanizar o páginas comparativas BOFU | `master-copywriting` *(copiar carpeta completa con `references/`)* |
 | Analítica, eventos, GA4, GTM, Google Ads, Meta Pixel/CAPI o Consent Mode v2 | `master-tracking` |
 | Animaciones destacadas, coreografía de scroll, GSAP o presupuesto de animación `moderado`/`destacado` | `master-animaciones` |
+| Video/secuencia de producto ligada al scroll/drag (solo si el brief lo justifica en lanzamiento o proyecto showcase Awwwards) | `master-motion-interactivo` |
 
 Copia cada carpeta completa (incluyendo `references/` si existe) desde `./master-skills/` hacia `<proyecto>/.agents/skills/`. Copia solo desde `./master-skills/`; nunca desde tu colección original de skills. Si una master skill no existe, avisa y sugiere ejecutar `/unificar-skills` primero; no inventes su contenido.
 
@@ -135,14 +137,22 @@ Crea `.gitignore` adecuado a la tecnología dentro del proyecto e incluye:
 - `# Base de verdad del negocio (por defecto excluida por contener datos privados del cliente)` seguido de `base-de-verdad/` *(omitir esta exclusión únicamente si el repositorio es privado y el usuario pidió explícitamente incluirla en la Ronda 6)*.
 - `referencias/plantillas-terceros/` (las plantillas compradas nunca se publican).
 - `referencias/analisis/_capturas/` (las capturas temporales nunca se publican).
+- Exclusiones temporales de edición visual local (`.impeccable/`):
+  - `**/.impeccable/config.local.json`
+  - `**/.impeccable/hook.cache.json`
+  - `**/.impeccable/hook.pending.json`
+  - `**/.impeccable/*.png`
+  - `**/.impeccable/review/`
+  - `**/.impeccable/questions/`
+  - `**/.impeccable/live/`
 
 Si se sube a GitHub, ejecuta `git init` y crea el repositorio remoto solo si el usuario lo confirma y la herramienta `gh` está disponible; si no, deja las instrucciones en `docs/github.md`.
 
 ## Entrega final al usuario
 Resumen ejecutivo: ruta de la carpeta, modo (`Express` o `Completo`), tecnología, skills copiadas, páginas definidas, estado de `base-de-verdad/empresa.md`, datos `[pendiente]` que quedan, y **siguiente paso recomendado según el modo**:
-- **Si el proyecto está en modo `Completo`:** ejecuta `/definir-estrategia` para definir objetivos, sitemap y flujo de conversión (aprobación 2) y luego `/definir-copys` para SEO y copy por página (aprobación 3). No se inicia trabajo en `desarrollo/` sin las aprobaciones 1, 2 y 3.
-- **Si el proyecto está en modo `Express`:** ejecuta `/definir-estrategia` seguido de `/definir-copys` para revisar y aprobar sitemap y copy juntos en una sola aprobación antes de pasar a `desarrollo/`.
-- Puedes consultar el avance y pendientes en cualquier momento con `/estado-proyecto`.
+- **Si el proyecto está en modo `Completo`:** ejecuta `/definir-estrategia` (aprobación 2), `/definir-copys` (aprobación 3) y `/definir-diseno` (aprobación 4) antes de programar en `desarrollo/`.
+- **Si el proyecto está en modo `Express`:** ejecuta `/definir-estrategia` seguido de `/definir-copys` para revisar y aprobar sitemap y copy juntos, y cierra rápido `/definir-diseno` antes de pasar a `desarrollo/`.
+- Puedes consultar el avance y pendientes en cualquier momento con `/estado-proyecto`, pulir secciones en navegador local con `/editar-visual` y validar antes de entregar con `/auditar-web`.
 
 ## Antes de cerrar el proyecto (cuando se construya la web)
-Ejecuta `validador-originalidad` si hubo plantillas de terceros o análisis de referencias web (`referencias/analisis/web-*.md`), y no des el proyecto por entregado hasta que el veredicto sea `APROBADO` o `APROBADO CON OBSERVACIONES` con las observaciones resueltas.
+Ejecuta **`/auditar-web`** (`auditor-calidad-web` + `validador-originalidad` cuando aplique) y no des el proyecto por entregado hasta no tener hallazgos **P0** abiertos y contar con veredicto aprobado.

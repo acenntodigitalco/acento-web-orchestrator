@@ -1,6 +1,6 @@
 # Acento Web Orchestrator
 
-**Sistema de agentes y 10 Master Skills modulares para diseñar y desarrollar sitios web enfocados en conversión, rendimiento real y SEO/GEO/AEO 2026.**
+**Sistema de agentes y 11 Master Skills modulares para diseñar y desarrollar sitios web enfocados en conversión, rendimiento real y SEO/GEO/AEO 2026.**
 
 Creado y compartido con la comunidad por **Acento Digital by Elkin De Ávila** — *Agencia de Marketing Digital especializada en convertir visitantes en clientes con sistemas que atraen, convierten, capturan y fidelizan.*
 
@@ -10,7 +10,7 @@ Creado y compartido con la comunidad por **Acento Digital by Elkin De Ávila** �
 
 Muchos proyectos con agentes de IA terminan con diseños genéricos, código heredado (dependencias pesadas innecesarias), choques entre frameworks (por ejemplo mezclar Tailwind con Bootstrap o cargar reglas de WordPress en proyectos Astro) y sitios bonitos que **no posicionan ni convierten**.
 
-**Acento Web Orchestrator** organiza el trabajo en un **equipo de 9 agentes** (1 orquestador principal y 8 subagentes) y **10 Master Skills separadas por capas**, de modo que cada proyecto recibe **solo las skills que realmente necesita**, sin contradicciones ni relleno.
+**Acento Web Orchestrator** organiza el trabajo en un **equipo de 10 agentes** (1 orquestador principal y 9 subagentes) y **11 Master Skills separadas por capas**, de modo que cada proyecto recibe **solo las skills que realmente necesita**, sin contradicciones ni relleno.
 
 ---
 
@@ -35,7 +35,7 @@ Este kit está pensado para personas que desarrollan sitios web o están aprendi
 ## Instalación rápida
 
 Clona este repositorio y ejecuta el instalador en tu sistema operativo. Ofrece **dos modos**:
-1. **Kit completo (recomendado):** instala el orquestador, 8 subagentes, 8 workflows (`/quiero-iniciar-proyecto`, `/descubrimiento-cliente`, `/actualizar-base-de-verdad`, `/definir-estrategia`, `/definir-copys`, `/estado-proyecto`, `/analizar-referencia`, `/unificar-skills`), plantillas y las 10 master skills.
+1. **Kit completo (recomendado):** instala el orquestador, 9 subagentes, 12 workflows (`/quiero-iniciar-proyecto`, `/descubrimiento-cliente`, `/actualizar-base-de-verdad`, `/definir-estrategia`, `/definir-copys`, `/definir-diseno`, `/editar-visual`, `/auditar-web`, `/retomar-proyecto`, `/estado-proyecto`, `/analizar-referencia`, `/unificar-skills`), plantillas y las 11 master skills.
 2. **Por perfil de stack:** copia únicamente las master skills necesarias dentro de `.agents/skills/` de un proyecto existente (`landing`, `astro`, `wordpress`, `woocommerce` o `bootstrap`).
 
 ### Multiplataforma (Node.js ≥ 18, sin dependencias externas)
@@ -98,7 +98,8 @@ node install.mjs --mode=full --target=./mi-orquestador --force
 | `master-copywriting` | Voz de marca, Voz del Cliente (VoC), edición *Seven Sweeps*, humanización estructural anti-IA (con `references/`) y comparativas BOFU. |
 | `master-cro` | Propuesta de valor en `<5s`, matriz de objeciones O/CO, ofertas honestas sin FOMO falso, formularios de 1 columna, pricing legible por humanos e IA y experimentación A/B rigurosa (ASA). |
 | `master-tracking` | `dataLayer` en `snake_case`, Consent Mode v2 (`denied` por defecto), atribución UTM/`fbclid`/`gclid` para Meta Ads y Google Ads, `data-price` numérico + moneda separada y deduplicación CAPI. |
-| `master-animaciones` | CSS/WAAPI primero y **GSAP + ScrollTrigger** profesional (Astro, React y WordPress) con `gsap.matchMedia()`, `prefers-reduced-motion` semántico y cero animaciones de layout. |
+| `master-animaciones` | CSS/WAAPI primero y **GSAP + ScrollTrigger** profesional (Astro, React y WordPress) con `gsap.matchMedia()`, `prefers-reduced-motion` semántico y cero animaciones de layout (incluye anexo condicional para React Bits en proyectos React/islas Astro). |
+| `master-motion-interactivo` *(opcional)* | Secuencias multimedia o video optimizado controlado por scroll/drag en lanzamientos de producto o proyectos showcase, con póster LCP inmediato, carga diferida y degradación ante `prefers-reduced-motion` / `hardwareConcurrency < 4`. |
 
 ---
 
@@ -108,22 +109,23 @@ Cada skill que se carga ocupa contexto del agente. Por eso cada proyecto recibe 
 
 | Skill | Caracteres | Tokens aprox. |
 |---|---:|---:|
-| `master-animaciones` | 17,405 | 4,352 |
+| `master-animaciones` | 18,338 | 4,585 |
 | `master-astro-dev` | 11,759 | 2,940 |
 | `master-bootstrap-5` | 9,564 | 2,391 |
 | `master-copywriting` | 27,793 | 6,949 |
 | `master-cro` | 16,849 | 4,213 |
+| `master-motion-interactivo` | 6,030 | 1,508 |
 | `master-seo-tecnico` | 24,847 | 6,212 |
 | `master-tracking` | 15,175 | 3,794 |
 | `master-ux-ui` | 15,630 | 3,908 |
 | `master-woocommerce` | 17,060 | 4,265 |
 | `master-wp-custom` | 17,770 | 4,443 |
-| **Total (10 skills)** | **173,852** | **43,463** |
+| **Total (11 skills)** | **180,815** | **45,204** |
 
 | Perfil | Skills | Caracteres | Tokens aprox. |
 |---|---:|---:|---:|
-| `landing` | 6 | 117,699 | 29,425 |
-| `astro` | 7 | 129,458 | 32,365 |
+| `landing` | 6 | 118,632 | 29,658 |
+| `astro` | 7 | 130,391 | 32,598 |
 | `wordpress` | 6 | 118,064 | 29,516 |
 | `woocommerce` | 6 | 107,331 | 26,833 |
 | `bootstrap` | 6 | 109,858 | 27,465 |
@@ -139,10 +141,13 @@ El kit sigue un flujo de agencia web por puertas de aprobación para que los age
 | 1. Descubrimiento *(aprobación 1)* | **Disponible** | `/quiero-iniciar-proyecto` ejecuta `/descubrimiento-cliente` (en modo `Express` o `Completo`). `orquestador-web` entrevista en rondas cortas, delega el análisis en `analista-negocio` y construye `base-de-verdad/empresa.md` + `brief-proyecto.md` con aprobación obligatoria. |
 | 2. Estrategia *(aprobación 2)* | **Disponible** (`/definir-estrategia`) | Delega en `estratega-ia` desde la base de verdad aprobada y genera `estrategia/objetivos-kpis.md`, `estrategia/sitemap.md` y `estrategia/flujo-conversion.md` (con eventos coherentes con `master-tracking`), con pausa hasta la aprobación 2. |
 | 3. Contenido *(aprobación 3)* | **Disponible** (`/definir-copys`) | Recoge palabras clave y competidores, delega en `redactor-seo-copy` (en lotes si supera 5 páginas) y genera `seo/mapa-palabras-clave.md`, `seo/analisis-competencia.md` y `contenido/copy-por-pagina.md`, con pausa hasta la aprobación 3. |
-| Fases siguientes *(versiones siguientes)* | **Hoja de ruta** | UX, UI, desarrollo, QA, seguridad, backend y documentación en versiones siguientes; hasta entonces el orquestador construye en `desarrollo/` con las master skills tomando los textos reales desde `contenido/copy-por-pagina.md`. |
+| 4. Sistema Visual *(aprobación 4 en `Completo`)* | **Disponible** (`/definir-diseno`) | Toma estrategia, copy y referencias para definir `diseno/DESIGN.md` (OKLCH en 3 capas, pares superficie/`-foreground`, tipografía, modo de superficie y direcciones estéticas anti-AI) antes de programar. |
+| 5. Desarrollo + Edición Visual Local | **Disponible** (`/editar-visual`) | Construye en `desarrollo/` con las master skills activas usando el copy aprobado y `diseno/DESIGN.md`, y permite pulir secciones puntuales en navegador local (Impeccable Live Mode con antes/después) o mediante comandos quirúrgicos. |
+| 6. QA Integral | **Disponible** (`/auditar-web`) | Delega en `auditor-calidad-web` (`impeccable detect`, `@axe-core/cli`, navegador desktop/móvil y rúbrica `comercial` o `awwwards`) generando `docs/auditoria-calidad.md` con lista P0/P1/P2 y coordinando `validador-originalidad`. |
+| Continuación / Rediseño | **Disponible** (`/retomar-proyecto`) | Analiza una web existente o a medias, detecta su stack, extrae `diseno/DESIGN.md` observado y propone continuarla o optimizarla para conversión sin romper URLs SEO ni tracking. |
 
 ### Modos `Express` vs. `Completo`, puertas de aprobación y limitaciones
-- **Puerta de entrada a `desarrollo/`:** en modo **`Completo`**, no se inicia el trabajo en `desarrollo/` sin las **aprobaciones 1, 2 y 3**. En modo **`Express`**, las fases 2 y 3 se ejecutan juntas con **una sola aprobación** (sitemap y copy en un mismo resumen). Con `/estado-proyecto` puedes consultar en máximo 12 líneas en qué fase está el proyecto y qué falta.
+- **Puerta de entrada a `desarrollo/`:** en modo **`Completo`**, no se inicia el trabajo en `desarrollo/` sin las **aprobaciones 1, 2, 3 y 4** (o confirmación rápida del sistema visual). En modo **`Express`**, las fases 2 y 3 se ejecutan juntas con **una sola aprobación** (sitemap y copy en un mismo resumen) seguida de un `diseno/DESIGN.md` ágil. Con `/estado-proyecto` puedes consultar en máximo 12 líneas en qué fase está el proyecto y qué falta.
 - **Resolución previa al lanzamiento:** todo dato o afirmación marcada `[por confirmar con el cliente]` debe resolverse antes de publicar el sitio.
 - **Limitaciones del flujo de contenido:**
   - **Sin volúmenes inventados:** si no entregas datos reales exportados de una herramienta SEO, el mapa registra literalmente `volumen no verificado`.
@@ -160,7 +165,7 @@ El kit sigue un flujo de agencia web por puertas de aprobación para que los age
 
 ## Equipo de agentes y workflows incluidos
 
-### Agentes (9 en total: 1 principal + 8 subagentes)
+### Agentes (10 en total: 1 principal + 9 subagentes)
 | Agente | Rol | Tipo |
 |---|---|---|
 | `orquestador-web` | Dirige la entrevista de arranque y descubrimiento en rondas cortas, crea la estructura del proyecto, escribe los archivos y coordina a los subagentes respetando las puertas de aprobación. | Principal |
@@ -170,10 +175,11 @@ El kit sigue un flujo de agencia web por puertas de aprobación para que los age
 | `auditor-skills` | Audita colecciones de skills para detectar duplicados y conflictos. | Subagente (solo lectura) |
 | `consolidador-skills` | Redacta master skills limpias desde una matriz aprobada. | Subagente (solo lectura) |
 | `analista-plantillas` | Convierte referencias visuales o plantillas compradas en especificaciones escritas **sin copiar código**. | Subagente (solo lectura) |
-| `analista-referencias-web` | Observa sitios de referencia de animación o interacción (hasta 3 páginas por sitio, o en modo manual), mide su costo de rendimiento y traduce la idea a una **Versión Acento** ligera, accesible y propia. | Subagente (solo lectura + navegador) |
+| `analista-referencias-web` | Observa sitios de referencia de animación o interacción (hasta 3 páginas por sitio, o en modo manual), ejecuta sondas de comportamiento por estados, mide su costo de rendimiento y traduce la idea a una **Versión Acento** ligera, accesible y propia. | Subagente (solo lectura + navegador) |
+| `auditor-calidad-web` | Audita sitios locales en `desarrollo/` (detector anti-slop `impeccable detect`, `@axe-core/cli`, navegador desktop/móvil y rúbrica `comercial` o `awwwards`) generando `docs/auditoria-calidad.md` con hallazgos P0/P1/P2. | Subagente (solo lectura + navegador + sandbox) |
 | `validador-originalidad` | Verifica antes de entregar que el código final es original, que `referencias/analisis/web-*.md` no contiene código ajeno y que `contenido/copy-por-pagina.md` / `seo/analisis-competencia.md` no copian competencia ni omiten `[por confirmar con el cliente]`. | Subagente (sandbox) |
 
-### Workflows disponibles (8 comandos)
+### Workflows disponibles (12 comandos)
 | Comando | Qué hace |
 |---|---|
 | `/quiero-iniciar-proyecto` | Entrevista de arranque por rondas (modo `Express` o `Completo`, stack, ejecución de `/descubrimiento-cliente`, SEO, referencias de diseño/animación y entrega), crea la carpeta del proyecto (`../<nombre>/`), genera `base-de-verdad/empresa.md`, `brief-proyecto.md`, `AGENTS.md`, `seo/` (con `datos-schema.md` desde `empresa.md`), `.gitignore`, copia solo las master skills necesarias e indica el siguiente paso según el modo. |
@@ -181,6 +187,10 @@ El kit sigue un flujo de agencia web por puertas de aprobación para que los age
 | `/actualizar-base-de-verdad` | Actualiza un dato en `base-de-verdad/empresa.md` con su estado y fuente, agrega la entrada al historial y lista los archivos del proyecto que podrían quedar desactualizados sin tocarlos por su cuenta. |
 | `/definir-estrategia` | Comprueba que `base-de-verdad/empresa.md` esté aprobada, delega en `estratega-ia`, genera `estrategia/objetivos-kpis.md`, `estrategia/sitemap.md` y `estrategia/flujo-conversion.md`, y espera la aprobación 2. |
 | `/definir-copys` | Verifica la estrategia aprobada (o el flujo `Express`), recoge palabras clave y URLs de competencia, delega en `redactor-seo-copy` (en lotes si hay más de 5 páginas), genera `seo/mapa-palabras-clave.md`, `seo/analisis-competencia.md` y `contenido/copy-por-pagina.md`, y espera la aprobación 3. |
+| `/definir-diseno` | Toma la base de verdad, estrategia, copy y referencias para generar `diseno/DESIGN.md` (OKLCH en 3 capas, tipografía y modo de superficie) antes de programar en `desarrollo/`. |
+| `/editar-visual` | Edita y pule secciones puntuales en navegador local (Impeccable Live Mode con clic y comparativa antes/después) o mediante comandos quirúrgicos respetando `diseno/DESIGN.md`. |
+| `/auditar-web` | Lanza QA integral en `localhost` (`auditor-calidad-web` + `validador-originalidad` si aplica) con rúbrica `comercial` o `awwwards` y guarda `docs/auditoria-calidad.md`. |
+| `/retomar-proyecto` | Analiza una web existente o a medias, detecta su stack real, extrae `diseno/DESIGN.md` observado y propone continuarla o rediseñarla sin romper URLs SEO ni tracking. |
 | `/estado-proyecto` | Resume en máximo 12 líneas la fase actual, aprobaciones, pendientes (`[pendiente]`, `[inferido]`, `[por confirmar con el cliente]`) y el siguiente paso recomendado. |
 | `/analizar-referencia` | Analiza una URL de referencia en cualquier momento del proyecto (con navegador o en modo manual), guarda `referencias/analisis/web-<slug>.md` y entrega un resumen de máximo 10 líneas. |
 | `/unificar-skills` *(avanzado / ejemplo)* | Muestra cómo se construyó el kit y permite auditar y consolidar nuevas skills que agregues en el futuro sin tocar los originales. |

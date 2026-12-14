@@ -24,6 +24,11 @@
 |---|---|---|---|---|
 | {{efecto}} | {{CSS / WAAPI / View Transitions / GSAP + ScrollTrigger / Lenis / WebGL / Lottie / otra}} | {{confirmado / probable / no confirmado}} | {{solo transform y opacity / provoca reflujo}} | {{peticiones observadas, comportamiento en scroll, estilos computados}} |
 
+### Sonda de comportamiento por estados (en palabras propias, sin selectores ni código)
+| Interacción / elemento | Disparador exacto | Secuencia y ritmo percibido | Interrumpibilidad y móvil (`390 px`) | Certeza |
+|---|---|---|---|---|
+| {{menú / hero / tarjeta / slider}} | {{clic / hover / scroll % / focus}} | {{orden de pasos, duración aprox., curva percibida}} | {{cómo cancela/revierte y cómo adapta a táctil}} | {{confirmado / probable / no confirmado}} |
+
 ## 4. Costo medido
 > **Nota:** los valores siguientes son números de referencia del sitio visitado en móvil emulado, **no objetivos del proyecto** (los objetivos del kit son `LCP ≤ 2.5 s`, `INP ≤ 200 ms`, `CLS ≤ 0.1`, `TBT ≤ 200 ms` y `JS < 200 KB`).
 

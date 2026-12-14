@@ -175,10 +175,15 @@ test("instalación limpia en modo full", () => {
       ".agents/agents/analista-negocio.md",
       ".agents/agents/estratega-ia.md",
       ".agents/agents/redactor-seo-copy.md",
+      ".agents/agents/auditor-calidad-web.md",
       ".agents/workflows/descubrimiento-cliente.md",
       ".agents/workflows/actualizar-base-de-verdad.md",
       ".agents/workflows/definir-estrategia.md",
       ".agents/workflows/definir-copys.md",
+      ".agents/workflows/definir-diseno.md",
+      ".agents/workflows/editar-visual.md",
+      ".agents/workflows/auditar-web.md",
+      ".agents/workflows/retomar-proyecto.md",
       ".agents/workflows/estado-proyecto.md",
       "_templates/empresa.md.tpl",
       "_templates/objetivos-kpis.md.tpl",
@@ -186,7 +191,10 @@ test("instalación limpia en modo full", () => {
       "_templates/flujo-conversion.md.tpl",
       "_templates/mapa-palabras-clave.md.tpl",
       "_templates/analisis-competencia.md.tpl",
-      "_templates/copy-por-pagina.md.tpl"
+      "_templates/copy-por-pagina.md.tpl",
+      "_templates/DESIGN.md.tpl",
+      "_templates/auditoria-calidad.md.tpl",
+      "master-skills/master-motion-interactivo/SKILL.md"
     ]) {
       assert.ok(fs.existsSync(path.join(tmp, expected)), `falta ${expected}`);
     }

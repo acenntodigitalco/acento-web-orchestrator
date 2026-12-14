@@ -9,7 +9,7 @@ description: Estándar de animaciones web CSS/WAAPI primero y GSAP profesional (
 
 - Diseña, implementa y audita animaciones web orientadas a explicar estado, jerarquía, continuidad y feedback sin sacrificar rendimiento ni accesibilidad.
 - Aplica este estándar a CSS nativo, Web Animations API (WAAPI), View Transitions y GSAP en proyectos Astro/Vanilla, React/Next.js y WordPress.
-- Delega tokens visuales de color, tipografía, espaciado y auditoría WCAG general a `master-ux-ui`.
+- Delega tokens visuales de color, tipografía, espaciado y auditoría WCAG general a `master-ux-ui`, y animaciones multimedia de video/frames ligadas al scroll (si el brief las justifica) a la skill opcional `master-motion-interactivo`.
 
 ## 2. Reglas obligatorias
 
@@ -146,6 +146,11 @@ useGSAP((_ctx, contextSafe) => {
 - Convierte primitivas SVG (`circle`, `rect`, `ellipse`, `line`) con `MorphSVGPlugin.convertToPath()` antes de hacer morph y ajusta `shapeIndex` si el trazo se cruza o invierte.
 - Usa `gsap.utils` (`clamp`, `mapRange`, `normalize`, `interpolate`, `snap`, `wrap`, `pipe`, `toArray`) omitiendo el último argumento para obtener funciones curried reutilizables en callbacks.
 - Pasa `true` como último argumento en `gsap.utils.random(min, max, snap, true)` cuando necesites una función generadora reutilizable.
+
+### 3.4 Anexo condicional: React Bits (solo React/Next.js o islas Astro)
+*Aplicar únicamente cuando el proyecto ya utilice React/Next.js o una isla interactiva justificada en Astro. Prohibido introducir React en sitios HTML/CSS estáticos o WordPress clásico solo por un componente animado.*
+- Puedes usar **React Bits** como catálogo opcional de referencia o componente base (eligiendo su variante CSS puro o Tailwind v4 acorde al sistema de estilos del proyecto).
+- Todo componente adoptado debe adaptarse a los tokens OKLCH de `diseno/DESIGN.md`, respetar el tope de **1–2 animaciones firma por página**, mantener el bundle dentro del presupuesto (`JS < 200KB`), evitar librerías pesadas o WebGL no justificado en el brief e implementar soporte real para `prefers-reduced-motion: reduce`.
 
 ## 4. Antipatrones
 

@@ -20,3 +20,12 @@ dist/
 
 # Capturas y grabaciones temporales de análisis de referencias web
 **/referencias/analisis/_capturas/
+
+# Archivos efímeros locales de edición visual (Impeccable Live Mode)
+**/.impeccable/config.local.json
+**/.impeccable/hook.cache.json
+**/.impeccable/hook.pending.json
+**/.impeccable/*.png
+**/.impeccable/review/
+**/.impeccable/questions/
+**/.impeccable/live/

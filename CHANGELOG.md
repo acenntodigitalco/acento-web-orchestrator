@@ -3,6 +3,21 @@
 Todos los cambios relevantes de este proyecto se documentan aquí.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado es [SemVer](https://semver.org/lang/es/).
 
+## [0.5.0] - 2026-12-14
+
+### Added
+- `.agents/workflows/definir-diseno.md` y `_templates/DESIGN.md.tpl`: Fase 4 (**Sistema Visual**) para generar `diseno/DESIGN.md` en tokens OKLCH de 3 capas, pares `superficie / -foreground`, modo de superficie (`Persuade`, `Operate`, `Read`, `Experience`) y catálogo curado de direcciones estéticas anti-AI antes de programar en `desarrollo/`.
+- `.agents/workflows/editar-visual.md`: soporte de edición visual local en navegador (**Impeccable Live Mode** con comparativa antes/después, `IMPECCABLE_LIVE_COPY_AGENT=chat` y `DO_NOT_TRACK=1`) y modo de pulido quirúrgico por comando sobre secciones puntuales.
+- `.agents/agents/auditor-calidad-web.md`, `.agents/workflows/auditar-web.md` y `_templates/auditoria-calidad.md.tpl`: Fase 6 (**QA Integral**) en 3 capas (`impeccable detect` sin LLM, `@axe-core/cli` efímero y navegador desktop/móvil) con rúbrica `comercial` (por defecto) o `awwwards` y lista priorizada **P0 / P1 / P2** en `docs/auditoria-calidad.md`.
+- `.agents/workflows/retomar-proyecto.md`: workflow para analizar webs existentes o a medias, detectar su stack real, extraer `diseno/DESIGN.md` (`observed` / `inferred`) y continuar o rediseñar orientado a conversión sin romper URLs SEO ni tracking.
+- `master-skills/master-motion-interactivo/SKILL.md`: skill opcional bajo demanda (sin 3D/Blender) para secuencias de imágenes o video corto ligado al scroll/drag en lanzamientos o piezas showcase, con póster LCP inmediato, carga diferida y degradación accesible.
+
+### Changed
+- `.agents/agents/analista-referencias-web.md` y `_templates/analisis-referencia.md.tpl`: añaden tabla de **sondas de comportamiento por estados** (disparador, secuencia/ritmo, interrumpibilidad y móvil) manteniendo prohibida la copia de código, clases o identidad visual.
+- `master-skills/master-animaciones/SKILL.md`: añade referencia a `master-motion-interactivo` y anexo condicional para usar **React Bits** exclusivamente en proyectos que ya utilicen React/Next.js o islas Astro.
+- `AGENTS.md`, `.agents/agents/orquestador-web.md`, `.agents/workflows/quiero-iniciar-proyecto.md`, `.agents/workflows/estado-proyecto.md`, `_templates/brief-proyecto.md.tpl` y `_templates/AGENTS.proyecto.md.tpl`: integran las Fases 4, 5 y 6, exclusiones `.impeccable/` en `.gitignore` y el flujo completo hasta QA integral.
+- `.gitignore`, `README.md`, `CREDITS.md`, `tests/kit-consistency.test.mjs`, `tests/install.test.mjs`, `VERSION` y `package.json`: actualizados a `0.5.0` (10 agentes, 12 workflows, 11 master skills y métricas de `scripts/skill-sizes.mjs`).
+
 ## [0.4.1] - 2026-12-07
 
 ### Changed

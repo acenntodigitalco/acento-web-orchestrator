@@ -14,6 +14,10 @@ Este archivo se carga como contexto base al abrir el orquestador en Antigravity 
 | `/actualizar-base-de-verdad` | Actualiza un dato en `base-de-verdad/empresa.md` con estado y fuente, registra el historial y lista qué archivos del proyecto podrían quedar desactualizados |
 | `/definir-estrategia` | Toma `base-de-verdad/empresa.md` aprobada y el brief, delega en `estratega-ia`, genera `estrategia/*` (objetivos/KPIs, sitemap y flujo de conversión) y espera la aprobación 2 |
 | `/definir-copys` | Verifica la estrategia, recoge palabras clave y URLs de competencia, delega en `redactor-seo-copy` (por lotes si supera 5 páginas), genera `seo/mapa-palabras-clave.md`, `seo/analisis-competencia.md` y `contenido/copy-por-pagina.md`, y espera la aprobación 3 |
+| `/definir-diseno` | Toma la base de verdad, estrategia y copys para definir el sistema visual (`diseno/DESIGN.md` en OKLCH + modo de superficie) antes de programar |
+| `/editar-visual` | Edita y pule secciones puntuales en navegador local (Impeccable Live Mode con comparativa antes/después) o mediante comandos quirúrgicos |
+| `/auditar-web` | Lanza QA integral (`auditor-calidad-web`: `impeccable detect`, `axe-core`, navegador desktop/móvil y rúbrica `comercial` o `awwwards`) y guarda `docs/auditoria-calidad.md` |
+| `/retomar-proyecto` | Analiza una web existente o a medias, extrae su `diseno/DESIGN.md` observado y propone cómo continuarla u optimizarla sin romper URLs ni tracking |
 | `/estado-proyecto` | Resume en máximo 12 líneas la fase actual, aprobaciones, pendientes (`[pendiente]`, `[inferido]`, `[por confirmar con el cliente]`) y el siguiente paso recomendado |
 | `/analizar-referencia` | Analiza una URL de referencia de animación o interacción con `analista-referencias-web` (o en modo manual), guarda `referencias/analisis/web-<slug>.md` y entrega un resumen breve |
 | `/unificar-skills` *(avanzado)* | Audita tu colección propia de skills en modo solo lectura, genera una matriz de coincidencias y, tras tu aprobación, consolida nuevas master skills |
@@ -28,7 +32,8 @@ Este archivo se carga como contexto base al abrir el orquestador en Antigravity 
 | `auditor-skills` | Lee skills de una categoría y devuelve coincidencias, conflictos y reglas únicas | Subagente (solo lectura) |
 | `consolidador-skills` | Redacta el borrador de una master skill a partir de la matriz aprobada | Subagente (solo lectura) |
 | `analista-plantillas` | Convierte una plantilla HTML de referencia en una especificación escrita SIN copiar código | Subagente (solo lectura) |
-| `analista-referencias-web` | Observa sitios web de referencia, mide su costo y traduce animaciones a una Versión Acento propia sin copiar código | Subagente (solo lectura + navegador) |
+| `analista-referencias-web` | Observa sitios web de referencia, realiza sondas de comportamiento, mide su costo y traduce animaciones a una Versión Acento propia sin copiar código | Subagente (solo lectura + navegador) |
+| `auditor-calidad-web` | Audita sitios locales en `desarrollo/` (detector anti-slop, WCAG 2.2 AA, navegador desktop/móvil y rúbrica `comercial` o `awwwards`) generando ranking P0/P1/P2 | Subagente (solo lectura + navegador + sandbox) |
 | `validador-originalidad` | Compara el código final contra la plantilla, audita `web-*.md`, y verifica `contenido/copy-por-pagina.md` y `seo/analisis-competencia.md` | Subagente (sandbox) |
 
 Los subagentes no invocan a otros subagentes. Solo el orquestador delega.
@@ -37,8 +42,11 @@ Los subagentes no invocan a otros subagentes. Solo el orquestador delega.
 1. **Fase 1 — Descubrimiento (aprobación 1):** `base-de-verdad/empresa.md` y `brief-proyecto.md`.
 2. **Fase 2 — Estrategia (aprobación 2):** `estrategia/objetivos-kpis.md`, `estrategia/sitemap.md` y `estrategia/flujo-conversion.md`.
 3. **Fase 3 — Contenido (aprobación 3):** `seo/mapa-palabras-clave.md`, `seo/analisis-competencia.md` y `contenido/copy-por-pagina.md`.
-- *Alcance actual:* las fases de UX, UI, desarrollo, QA, seguridad y documentación se agregarán en versiones posteriores; hasta entonces el orquestador construye con las master skills como hasta ahora.
-- **Regla de la puerta:** en modo **`Completo`**, no se inicia el trabajo en `desarrollo/` sin las **aprobaciones 1, 2 y 3**. En modo **`Express`**, las fases 2 y 3 se hacen juntas con **una sola aprobación** (sitemap y copy en un mismo resumen).
+4. **Fase 4 — Sistema Visual (`/definir-diseno`, aprobación 4 en modo `Completo`):** `diseno/DESIGN.md` (OKLCH, tipografía, modo de superficie y reglas de componentes).
+5. **Fase 5 — Desarrollo + Edición Visual Local (`/editar-visual`):** construcción en `desarrollo/` con las master skills activas, tomando textos de `contenido/copy-por-pagina.md` y tokens de `diseno/DESIGN.md`.
+6. **Fase 6 — QA Integral (`/auditar-web` + `validador-originalidad`):** auditoría en navegador (`docs/auditoria-calidad.md`) y validación de originalidad antes de entregar al cliente.
+- *Alcance:* seguridad avanzada y documentación de operación extendida pueden añadirse posteriormente según la complejidad del proyecto.
+- **Regla de la puerta:** en modo **`Completo`**, no se inicia el trabajo en `desarrollo/` sin las **aprobaciones 1, 2, 3 y 4** (o confirmación rápida del sistema visual). En modo **`Express`**, las fases 2 y 3 se hacen juntas con **una sola aprobación** (sitemap y copy en un mismo resumen) y `diseno/DESIGN.md` se valida de forma ágil al arrancar `desarrollo/`.
 - **Resolución previa al lanzamiento:** todo lo marcado `[por confirmar con el cliente]` debe resolverse antes del lanzamiento. El orquestador lo recuerda en `/estado-proyecto`.
 - **Copy obligatorio en desarrollo:** al construir en `desarrollo/`, el copy se toma de `contenido/copy-por-pagina.md`; prohibido inventar textos de relleno.
 

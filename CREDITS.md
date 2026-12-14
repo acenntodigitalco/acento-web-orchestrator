@@ -1,6 +1,6 @@
 # Créditos y Atribuciones
 
-**Acento Web Orchestrator** es una arquitectura modular de **10 master skills** en español, **adaptada e inspirada** en skills abiertas, guías de ingeniería y buenas prácticas compartidas por la comunidad en GitHub y en documentación oficial web.
+**Acento Web Orchestrator** es una arquitectura modular de **11 master skills** en español, **adaptada e inspirada** en skills abiertas, guías de ingeniería y buenas prácticas compartidas por la comunidad en GitHub y en documentación oficial web.
 
 El kit fue auditado, contrastado y sintetizado al español por **Acento Digital by Elkin De Ávila**. Para el detalle completo de licencias (SPDX), avisos de copyright, textos de licencia y fuentes pendientes de verificación o decisión del autor, consulta [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
@@ -8,7 +8,7 @@ El kit fue auditado, contrastado y sintetizado al español por **Acento Digital 
 
 ### UX/UI, Plataforma Web y Estilos
 - **[GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance)** (Google Chrome, Microsoft Edge, Mozilla Firefox y MDN teams, `Apache-2.0`) — *adaptado* para la regla *Web Platform First* y criterios Baseline en `master-ux-ui`.
-- **[pbakaus/impeccable](https://github.com/pbakaus/impeccable)** (Paul Bakaus / Renaissance Geek, Inc., `Apache-2.0`) — *adaptado* para modos de superficie, dirección visual y criterios de motion en `master-ux-ui` y `master-animaciones`.
+- **[pbakaus/impeccable](https://github.com/pbakaus/impeccable)** (Paul Bakaus / Renaissance Geek, Inc., `Apache-2.0`) — *adaptado* para modos de superficie, dirección visual y criterios de motion en `master-ux-ui` y `master-animaciones`, y referenciado en `/editar-visual` (Live Mode local) y `/auditar-web` (`impeccable detect` sin LLM).
 - **[anthropics/skills](https://github.com/anthropics/skills)** (Anthropic, `Apache-2.0`) — *inspirado y adaptado* en `frontend-design` para la estética anti-genérica en `master-ux-ui`.
 - **[nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)** (Next Level Builder, `MIT`) — *adaptado* para tokens, accesibilidad, formularios y voz de marca en `master-ux-ui` y `master-copywriting`.
 - **[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)** (Addy Osmani, `MIT`) — *adaptado* en accesibilidad WCAG 2.2 AA, ingeniería de UI y rendimiento (`accessibility-engineering`, `frontend-ui-engineering`, `performance-optimization`) en `master-ux-ui` y `master-seo-tecnico`.
@@ -34,9 +34,17 @@ El kit fue auditado, contrastado y sintetizado al español por **Acento Digital 
 - **[greensock/gsap-skills](https://github.com/greensock/gsap-skills)** (GreenSock, `MIT`) — *adaptado* para GSAP Core, Timelines, ScrollTrigger, plugins, React/frameworks y rendimiento en `master-animaciones`.
 - **[emilkowalski/skills](https://github.com/emilkowalski/skills)** (Emil Kowalski, `MIT`) — *adaptado* en `improve-animations` para curvas, escala de duraciones y microinteracciones en `master-animaciones`.
 - **[sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills)** (`sickn33` y colaboradores de la comunidad; texto bajo `CC-BY-4.0`, código bajo `MIT`) — *inspirado* en `antigravity-design-expert` para 3 criterios de rendimiento GPU en `master-animaciones`.
+- **[oil-oil/oil-motion](https://github.com/oil-oil/oil-motion)** (`oil-oil`) — *inspiración conceptual* (sin código copiado) para la skill opcional `master-motion-interactivo` (secuencias multimedia ligadas al scroll/drag con póster LCP y degradación accesible).
+
+### Sistema Visual, Edición Local y QA Integral (v0.5.0)
+- **[VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)** — *inspiración conceptual* para la estandarización de `diseno/DESIGN.md` en `_templates/DESIGN.md.tpl` y `/definir-diseno`.
+- **[Nutlope/hallmark](https://github.com/Nutlope/hallmark)** (Hassan El Mghari) — *inspiración conceptual* para ofrecer direcciones estéticas curadas en `/definir-diseno`.
+- **[Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)** — *inspiración conceptual* para continuar o rediseñar proyectos existentes en `/retomar-proyecto`.
+- **[juliobsz/skills](https://github.com/juliobsz/skills)** (Julio Barbosa) — *inspiración conceptual* (sin código copiado) para la rúbrica ponderada en navegador de `auditor-calidad-web` (`/auditar-web`).
 
 ## Software de terceros referenciado (no incluido)
 - **GSAP** ([https://gsap.com](https://gsap.com)) — **no incluido** en este repositorio; referenciado en `master-animaciones` para instalación por `npm` o carga por CDN (con versión fija exacta y SRI) bajo su licencia oficial *Standard "No Charge" License* ([https://gsap.com/standard-license](https://gsap.com/standard-license)). Quien use GSAP en un proyecto es responsable de aceptar su licencia.
+- **React Bits** ([https://github.com/DavidHDev/react-bits](https://github.com/DavidHDev/react-bits)) — **no incluido** en este repositorio; referenciado de forma condicional en `master-animaciones` únicamente como catálogo opcional para proyectos que ya usen React/Next.js o islas Astro.
 
 ## Estándares y documentación oficial consultada
 Además de los repositorios anteriores, las reglas toman como referencia la documentación pública de W3C/MDN Baseline, WCAG 2.2, Astro, WordPress Core, WooCommerce, RFC 9309, Google Search Central, Schema.org y principios estadísticos de la ASA.

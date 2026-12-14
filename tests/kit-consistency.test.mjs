@@ -27,7 +27,7 @@ test("cada agente y workflow listado en AGENTS.md existe como archivo", () => {
 
   const commandsSection = extractSection(agentsMd, "## Comandos disponibles (workflows en `.agents/workflows/`)");
   const commands = extractFirstColumnCodeItems(commandsSection);
-  assert.ok(commands.length >= 8, `Se esperaban al menos 8 comandos en AGENTS.md, encontrados: ${commands.length}`);
+  assert.ok(commands.length >= 12, `Se esperaban al menos 12 comandos en AGENTS.md, encontrados: ${commands.length}`);
 
   for (const requiredCmd of [
     "/quiero-iniciar-proyecto",
@@ -35,6 +35,10 @@ test("cada agente y workflow listado en AGENTS.md existe como archivo", () => {
     "/actualizar-base-de-verdad",
     "/definir-estrategia",
     "/definir-copys",
+    "/definir-diseno",
+    "/editar-visual",
+    "/auditar-web",
+    "/retomar-proyecto",
     "/estado-proyecto"
   ]) {
     assert.ok(commands.includes(requiredCmd), `AGENTS.md debe listar el comando "${requiredCmd}"`);
@@ -49,9 +53,9 @@ test("cada agente y workflow listado en AGENTS.md existe como archivo", () => {
 
   const teamSection = extractSection(agentsMd, "## Equipo de agentes");
   const agents = extractFirstColumnCodeItems(teamSection);
-  assert.ok(agents.length >= 9, `Se esperaban al menos 9 agentes en AGENTS.md, encontrados: ${agents.length}`);
+  assert.ok(agents.length >= 10, `Se esperaban al menos 10 agentes en AGENTS.md, encontrados: ${agents.length}`);
 
-  for (const requiredAgent of ["analista-negocio", "estratega-ia", "redactor-seo-copy"]) {
+  for (const requiredAgent of ["analista-negocio", "estratega-ia", "redactor-seo-copy", "auditor-calidad-web"]) {
     assert.ok(agents.includes(requiredAgent), `AGENTS.md debe listar al agente "${requiredAgent}"`);
   }
 
@@ -287,5 +291,16 @@ test("validador-originalidad.md audita copy-por-pagina.md y analisis-competencia
     "fallo del contenido"
   ]) {
     assert.ok(validador.includes(token), `validador-originalidad.md debe incluir "${token}"`);
+  }
+});
+
+test("plantillas y archivos de Fase 4-6 (DESIGN.md y QA) existen con su estructura", () => {
+  const designTpl = readFileSync(join(root, "_templates", "DESIGN.md.tpl"), "utf8");
+  for (const token of ["OKLCH", "Persuade", "Operate", "Read", "Experience", "observed", "proposed"]) {
+    assert.ok(designTpl.includes(token), `_templates/DESIGN.md.tpl debe incluir "${token}"`);
+  }
+  const auditTpl = readFileSync(join(root, "_templates", "auditoria-calidad.md.tpl"), "utf8");
+  for (const token of ["comercial", "awwwards", "P0", "P1", "P2", "impeccable detect", "@axe-core/cli"]) {
+    assert.ok(auditTpl.includes(token), `_templates/auditoria-calidad.md.tpl debe incluir "${token}"`);
   }
 });
